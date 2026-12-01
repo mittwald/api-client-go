@@ -84,6 +84,10 @@ import (
 //      enum:
 //        - "unknown"
 //      description: "An unknown error occurred."
+//    - type: "string"
+//      enum:
+//        - "private_key_is_certificate"
+//      description: "A certificate was provided instead of a private key."
 
 type CertificateErrorMessage struct {
 	AlternativeCertificateErrorMessageAlternative1  *CertificateErrorMessageAlternative1
@@ -104,6 +108,7 @@ type CertificateErrorMessage struct {
 	AlternativeCertificateErrorMessageAlternative16 *CertificateErrorMessageAlternative16
 	AlternativeCertificateErrorMessageAlternative17 *CertificateErrorMessageAlternative17
 	AlternativeCertificateErrorMessageAlternative18 *CertificateErrorMessageAlternative18
+	AlternativeCertificateErrorMessageAlternative19 *CertificateErrorMessageAlternative19
 }
 
 func (a *CertificateErrorMessage) MarshalJSON() ([]byte, error) {
@@ -160,6 +165,9 @@ func (a *CertificateErrorMessage) MarshalJSON() ([]byte, error) {
 	}
 	if a.AlternativeCertificateErrorMessageAlternative18 != nil {
 		return json.Marshal(a.AlternativeCertificateErrorMessageAlternative18)
+	}
+	if a.AlternativeCertificateErrorMessageAlternative19 != nil {
+		return json.Marshal(a.AlternativeCertificateErrorMessageAlternative19)
 	}
 	return []byte("null"), nil
 }
@@ -350,6 +358,16 @@ func (a *CertificateErrorMessage) UnmarshalJSON(input []byte) error {
 		}
 	}
 
+	reader.Reset(input)
+	var alternativeCertificateErrorMessageAlternative19 CertificateErrorMessageAlternative19
+	if err := dec.Decode(&alternativeCertificateErrorMessageAlternative19); err == nil {
+		//subtype: *generator.StringEnumType
+		if vErr := alternativeCertificateErrorMessageAlternative19.Validate(); vErr == nil {
+			a.AlternativeCertificateErrorMessageAlternative19 = &alternativeCertificateErrorMessageAlternative19
+			decodedAtLeastOnce = true
+		}
+	}
+
 	if !decodedAtLeastOnce {
 		return fmt.Errorf("could not unmarshal into any alternative for type %T", a)
 	}
@@ -411,6 +429,9 @@ func (a *CertificateErrorMessage) Validate() error {
 	if a.AlternativeCertificateErrorMessageAlternative18 != nil {
 		return a.AlternativeCertificateErrorMessageAlternative18.Validate()
 	}
+	if a.AlternativeCertificateErrorMessageAlternative19 != nil {
+		return a.AlternativeCertificateErrorMessageAlternative19.Validate()
+	}
 	return errors.New("no alternative set")
 }
 
@@ -468,6 +489,9 @@ func (a CertificateErrorMessage) String() string {
 	}
 	if a.AlternativeCertificateErrorMessageAlternative18 != nil {
 		return string(*a.AlternativeCertificateErrorMessageAlternative18)
+	}
+	if a.AlternativeCertificateErrorMessageAlternative19 != nil {
+		return string(*a.AlternativeCertificateErrorMessageAlternative19)
 	}
 	return "null"
 }

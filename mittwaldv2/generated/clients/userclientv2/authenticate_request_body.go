@@ -6,6 +6,11 @@ package userclientv2
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "captchaToken":
+//        type: "string"
+//        maxLength: 2048
+//        minLength: 1
+//        description: "The response token of a solved captcha challenge, as issued by the captcha widget of the login\nform. A missing, unsolved or already used token is rejected with `CaptchaVerificationFailed` (400).\n"
 //    "email":
 //        type: "string"
 //        description: "The users Email-Address."
@@ -20,8 +25,9 @@ package userclientv2
 
 // AuthenticateRequestBody models the JSON body of a 'user-authenticate' request
 type AuthenticateRequestBody struct {
-	Email    string `json:"email"`
-	Password string `json:"password"`
+	CaptchaToken *string `json:"captchaToken,omitempty"`
+	Email        string  `json:"email"`
+	Password     string  `json:"password"`
 }
 
 func (o *AuthenticateRequestBody) Validate() error {

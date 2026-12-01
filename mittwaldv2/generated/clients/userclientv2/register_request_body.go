@@ -12,6 +12,11 @@ import (
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "captchaToken":
+//        type: "string"
+//        maxLength: 2048
+//        minLength: 1
+//        description: "The response token of a solved captcha challenge, as issued by the captcha widget of the\nregistration form. An unsolved or already used token is rejected with `CaptchaVerificationFailed`.\n"
 //    "email":
 //        type: "string"
 //        format: "email"
@@ -28,9 +33,10 @@ import (
 
 // RegisterRequestBody models the JSON body of a 'user-register' request
 type RegisterRequestBody struct {
-	Email    string           `json:"email"`
-	Password string           `json:"password"`
-	Person   commonsv2.Person `json:"person"`
+	CaptchaToken *string          `json:"captchaToken,omitempty"`
+	Email        string           `json:"email"`
+	Password     string           `json:"password"`
+	Person       commonsv2.Person `json:"person"`
 }
 
 func (o *RegisterRequestBody) Validate() error {

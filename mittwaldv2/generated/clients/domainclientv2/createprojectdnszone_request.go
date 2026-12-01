@@ -20,7 +20,8 @@ import (
 // Creates a DNSZone for a verified Ingress in a Project. The service resolves
 // whether the domain is a root zone or a subzone and creates it accordingly. This
 // lets a project prepare DNS for a domain that is not yet hosted at mittwald once
-// ownership has been proven via a verified vHost.
+// ownership has been proven via a verified vHost. A subzone requires an existing
+// root zone that belongs to the same customer as the Project.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/dns-create-project-dns-zone

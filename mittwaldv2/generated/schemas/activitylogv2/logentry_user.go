@@ -10,17 +10,23 @@ import "fmt"
 // properties:
 //    "id":
 //        type: "string"
+//    "name":
+//        type: "string"
+//        description: "Description of the project API token. Only set for `scopedToken`."
 //    "type":
 //        type: "string"
 //        enum:
 //            - "user"
 //            - "extension"
+//            - "scopedToken"
+//        description: "`scopedToken` is a project API token acting as itself; its `id` is the token's ID.\n"
 // required:
 //    - "type"
 //    - "id"
 
 type LogEntryUser struct {
 	Id   string           `json:"id"`
+	Name *string          `json:"name,omitempty"`
 	Type LogEntryUserType `json:"type"`
 }
 

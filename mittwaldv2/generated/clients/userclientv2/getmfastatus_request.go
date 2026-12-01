@@ -14,6 +14,10 @@ import (
 //
 // Get your current multi factor auth status.
 //
+// Describes TOTP only. Passkeys are a second factor as well; `GET
+// /v2/users/self/passkeys` lists them, so
+// `confirmed: false` does not mean that you have no second factor.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-get-mfa-status
 type GetMFAStatusRequest struct {
 }

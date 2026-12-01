@@ -18,7 +18,10 @@ import (
 //    "email":
 //        type: "string"
 //        format: "email"
-//        description: "Email used by the invited user."
+//        description: "Mail address of the user. If `emailHidden` is true, this is the placeholder `hidden@contact-details.invalid`: only owners of the project and mittwald employees see member mail addresses."
+//    "emailHidden":
+//        type: "boolean"
+//        description: "True if `email` is a placeholder because the caller may not see the mail address of this member."
 //    "expiresAt":
 //        type: "string"
 //        format: "date-time"
@@ -46,7 +49,10 @@ import (
 //        description: "Date the projectMembership was created at."
 //    "mfa":
 //        type: "boolean"
-//        description: "MFA activated by the user."
+//        description: "Whether the user has MFA activated. If `mfaHidden` is true, this is `false` and does not reflect the user's MFA status: only owners of the project see it."
+//    "mfaHidden":
+//        type: "boolean"
+//        description: "True if `mfa` is a placeholder because the caller may not see the MFA status of this member."
 //    "projectId":
 //        type: "string"
 //        format: "uuid"
@@ -61,15 +67,16 @@ import (
 //    - "projectId"
 //    - "userId"
 //    - "role"
-//    - "inherited"
 //    - "email"
 //    - "mfa"
+//    - "inherited"
 //    - "firstName"
 //    - "lastName"
 
 type ProjectMembership struct {
 	AvatarRef   *string      `json:"avatarRef,omitempty"`
 	Email       string       `json:"email"`
+	EmailHidden *bool        `json:"emailHidden,omitempty"`
 	ExpiresAt   *time.Time   `json:"expiresAt,omitempty"`
 	FirstName   string       `json:"firstName"`
 	Id          string       `json:"id"`
@@ -78,6 +85,7 @@ type ProjectMembership struct {
 	LastName    string       `json:"lastName"`
 	MemberSince *time.Time   `json:"memberSince,omitempty"`
 	Mfa         bool         `json:"mfa"`
+	MfaHidden   *bool        `json:"mfaHidden,omitempty"`
 	ProjectId   string       `json:"projectId"`
 	Role        ProjectRoles `json:"role"`
 	UserId      string       `json:"userId"`

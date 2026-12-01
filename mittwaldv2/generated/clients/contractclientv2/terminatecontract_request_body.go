@@ -9,9 +9,11 @@ import "time"
 // properties:
 //    "explanation":
 //        type: "string"
+//        maxLength: 10000
 //        example: "The website for my temporary project is no longer needed"
 //    "reason":
 //        type: "string"
+//        maxLength: 1000
 //        description: "A reason for the termination can be given as plain text."
 //        example: "Projekt wird nicht mehr benötigt"
 //    "terminationTargetDate":

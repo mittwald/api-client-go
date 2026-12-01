@@ -8,7 +8,8 @@ package domainclientv2
 // properties:
 //    "zoneFile":
 //        type: "string"
-//        description: "Raw RFC-1035 zone file content to import."
+//        maxLength: 262144
+//        description: "Raw RFC-1035 zone file content to import, at most 256 KiB and 1000 distinct owner names."
 // required:
 //    - "zoneFile"
 // description: CreateDNSZoneFileImportRequestBody models the JSON body of a 'dns-create-dns-zone-file-import' request

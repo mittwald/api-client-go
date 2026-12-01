@@ -18,6 +18,7 @@ import (
 // The user is determined by the access token used.
 // Lighter weight route instead of getting all unread notifications and count
 // yourself.
+// The counts are computed from at most 500 unread notifications.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/notification/notifications-count-unread-notifications

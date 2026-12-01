@@ -8,8 +8,10 @@ package userclientv2
 // properties:
 //    "confirmed":
 //        type: "boolean"
+//        description: "TOTP has been confirmed and is active."
 //    "initialized":
 //        type: "boolean"
+//        description: "TOTP has been initialized."
 // required:
 //    - "initialized"
 //    - "confirmed"

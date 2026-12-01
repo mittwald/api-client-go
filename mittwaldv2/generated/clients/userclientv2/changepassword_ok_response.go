@@ -20,8 +20,8 @@ import "time"
 //        description: "Public token to identify yourself against the api gateway."
 // required:
 //    - "token"
-//    - "expires"
 //    - "refreshToken"
+//    - "expires"
 
 type ChangePasswordOKResponse struct {
 	Expires      time.Time `json:"expires"`

@@ -14,7 +14,7 @@ import (
 var _ = Describe("RegisterRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"email\":\"string\",\"password\":\"string\",\"person\":{\"firstName\":\"Ada\",\"lastName\":\"Lovelace\",\"title\":\"mr\"}}")
+			exampleJSON := []byte("{\"captchaToken\":\"string\",\"email\":\"string\",\"password\":\"string\",\"person\":{\"firstName\":\"Ada\",\"lastName\":\"Lovelace\",\"title\":\"mr\"}}")
 
 			sut := userclientv2.RegisterRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

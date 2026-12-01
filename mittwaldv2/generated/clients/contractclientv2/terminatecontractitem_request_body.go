@@ -9,6 +9,7 @@ import "time"
 // properties:
 //    "reason":
 //        type: "string"
+//        maxLength: 1000
 //        description: "A reason for the Termination can be given as plain text."
 //        example: "Server wird nicht mehr benötigt"
 //    "terminationTargetDate":

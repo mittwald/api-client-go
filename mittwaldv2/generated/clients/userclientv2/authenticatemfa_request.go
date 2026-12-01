@@ -18,6 +18,8 @@ import (
 //
 // Validate your second factor.
 //
+// Provide either `multiFactorCode` or `passkeyCredential` as second factor.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-authenticate-mfa
 type AuthenticateMFARequest struct {
 	Body       AuthenticateMFARequestBody

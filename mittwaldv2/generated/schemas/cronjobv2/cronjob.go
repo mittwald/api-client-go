@@ -35,6 +35,7 @@ import (
 //    "email":
 //        type: "string"
 //        format: "email"
+//        description: "Confirmed address that receives failure notifications."
 //    "failedExecutionAlertThreshold":
 //        type: "integer"
 //        minimum: 1
@@ -48,6 +49,7 @@ import (
 //    "nextExecutionTime":
 //        type: "string"
 //        format: "date-time"
+//    "notificationEmailVerification": {"$ref": "#/components/schemas/de.mittwald.v1.cronjob.NotificationEmailVerification"}
 //    "projectId":
 //        type: "string"
 //        format: "uuid"
@@ -80,25 +82,26 @@ import (
 //    - "failedExecutionAlertThreshold"
 
 type Cronjob struct {
-	Active                        bool                `json:"active"`
-	AppId                         string              `json:"appId"`
-	AppInstallationId             *string             `json:"appInstallationId,omitempty"`
-	ConcurrencyPolicy             *ConcurrencyPolicy  `json:"concurrencyPolicy,omitempty"`
-	CreatedAt                     time.Time           `json:"createdAt"`
-	Description                   string              `json:"description"`
-	Destination                   *CronjobDestination `json:"destination,omitempty"`
-	Email                         *string             `json:"email,omitempty"`
-	FailedExecutionAlertThreshold int64               `json:"failedExecutionAlertThreshold"`
-	Id                            string              `json:"id"`
-	Interval                      string              `json:"interval"`
-	LatestExecution               *CronjobExecution   `json:"latestExecution,omitempty"`
-	NextExecutionTime             *time.Time          `json:"nextExecutionTime,omitempty"`
-	ProjectId                     *string             `json:"projectId,omitempty"`
-	ShortId                       string              `json:"shortId"`
-	Target                        *CronjobTarget      `json:"target,omitempty"`
-	TimeZone                      *string             `json:"timeZone,omitempty"`
-	Timeout                       int64               `json:"timeout"`
-	UpdatedAt                     time.Time           `json:"updatedAt"`
+	Active                        bool                           `json:"active"`
+	AppId                         string                         `json:"appId"`
+	AppInstallationId             *string                        `json:"appInstallationId,omitempty"`
+	ConcurrencyPolicy             *ConcurrencyPolicy             `json:"concurrencyPolicy,omitempty"`
+	CreatedAt                     time.Time                      `json:"createdAt"`
+	Description                   string                         `json:"description"`
+	Destination                   *CronjobDestination            `json:"destination,omitempty"`
+	Email                         *string                        `json:"email,omitempty"`
+	FailedExecutionAlertThreshold int64                          `json:"failedExecutionAlertThreshold"`
+	Id                            string                         `json:"id"`
+	Interval                      string                         `json:"interval"`
+	LatestExecution               *CronjobExecution              `json:"latestExecution,omitempty"`
+	NextExecutionTime             *time.Time                     `json:"nextExecutionTime,omitempty"`
+	NotificationEmailVerification *NotificationEmailVerification `json:"notificationEmailVerification,omitempty"`
+	ProjectId                     *string                        `json:"projectId,omitempty"`
+	ShortId                       string                         `json:"shortId"`
+	Target                        *CronjobTarget                 `json:"target,omitempty"`
+	TimeZone                      *string                        `json:"timeZone,omitempty"`
+	Timeout                       int64                          `json:"timeout"`
+	UpdatedAt                     time.Time                      `json:"updatedAt"`
 }
 
 func (o *Cronjob) Validate() error {
@@ -125,6 +128,14 @@ func (o *Cronjob) Validate() error {
 		return o.LatestExecution.Validate()
 	}(); err != nil {
 		return fmt.Errorf("invalid property latestExecution: %w", err)
+	}
+	if err := func() error {
+		if o.NotificationEmailVerification == nil {
+			return nil
+		}
+		return o.NotificationEmailVerification.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property notificationEmailVerification: %w", err)
 	}
 	if err := func() error {
 		if o.Target == nil {

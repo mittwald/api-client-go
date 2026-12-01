@@ -19,7 +19,10 @@ package orderv2
 //    - "customerId"
 //    - "unlockLimit"
 //    - "reservationLimit"
+// description: "LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`."
+// deprecated: true
 
+// LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
 type LeadFyndrOrder struct {
 	CustomerId       string `json:"customerId"`
 	ReservationLimit int64  `json:"reservationLimit"`

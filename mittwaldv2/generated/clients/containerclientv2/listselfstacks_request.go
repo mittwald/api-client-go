@@ -13,7 +13,11 @@ import (
 // ListSelfStacksRequest models a request for the 'container-list-self-stacks'
 // operation. See [1] for more information.
 //
-// List Stacks belonging to the executing user.
+// List Stacks of the Projects in which the executing user is owner or external
+// member.
+//
+// Lists the Stacks of all Projects in which the executing user has the project
+// role `owner` or `external`.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-self-stacks

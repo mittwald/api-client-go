@@ -14,14 +14,16 @@ package conversationv2
 //                - "relocation"
 //                - "call"
 //                - "mailSendLimitIncrease"
+//                - "mittwaldMessage"
 //        "meta":
 //            oneOf:
 //                - {"$ref": "#/components/schemas/de.mittwald.v1.conversation.ServiceRequestRelocationPayload"}
 //                - {"$ref": "#/components/schemas/de.mittwald.v1.conversation.ServiceRequestMailSendLimitIncreasePayload"}
+//                - {"$ref": "#/components/schemas/de.mittwald.v1.conversation.ServiceRequestMittwaldMessagePayload"}
 //      required:
 //        - "messageContent"
 //        - "meta"
 
 // TODO: This schema could not be automatically generated
-// {"allOf":[{"$ref":"#/components/schemas/de.mittwald.v1.conversation.GenericServiceRequest"},{"properties":{"messageContent":{"enum":["relocation","call","mailSendLimitIncrease"],"type":"string"},"meta":{"oneOf":[{"$ref":"#/components/schemas/de.mittwald.v1.conversation.ServiceRequestRelocationPayload"},{"$ref":"#/components/schemas/de.mittwald.v1.conversation.ServiceRequestMailSendLimitIncreasePayload"}]}},"required":["messageContent","meta"],"type":"object"}]}
+// {"allOf":[{"$ref":"#/components/schemas/de.mittwald.v1.conversation.GenericServiceRequest"},{"properties":{"messageContent":{"enum":["relocation","call","mailSendLimitIncrease","mittwaldMessage"],"type":"string"},"meta":{"oneOf":[{"$ref":"#/components/schemas/de.mittwald.v1.conversation.ServiceRequestRelocationPayload"},{"$ref":"#/components/schemas/de.mittwald.v1.conversation.ServiceRequestMailSendLimitIncreasePayload"},{"$ref":"#/components/schemas/de.mittwald.v1.conversation.ServiceRequestMittwaldMessagePayload"}]}},"required":["messageContent","meta"],"type":"object"}]}
 type ServiceRequest = any

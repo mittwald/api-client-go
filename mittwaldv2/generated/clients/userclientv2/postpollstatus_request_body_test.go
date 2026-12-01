@@ -14,7 +14,7 @@ import (
 var _ = Describe("PostPollStatusRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"status\":\"completed\",\"userId\":\"string\"}")
+			exampleJSON := []byte("{\"status\":\"completed\",\"userId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\"}")
 
 			sut := userclientv2.PostPollStatusRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

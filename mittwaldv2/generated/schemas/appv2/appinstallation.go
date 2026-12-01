@@ -23,6 +23,9 @@ import (
 //    "autoUpdatesActivated":
 //        type: "boolean"
 //        description: "Whether automatic updates are activated."
+//    "autoUpdatesStoppedAfterFailure":
+//        type: "boolean"
+//        description: "Whether automatic updates were deactivated because an automatic update failed. Reset when automatic updates are activated again and not set by a manual deactivation, so it distinguishes a failure-induced stop from a deliberate deactivation."
 //    "createdAt":
 //        type: "string"
 //        format: "date-time"
@@ -47,7 +50,7 @@ import (
 //    "lastAutoUpdateFailedAt":
 //        type: "string"
 //        format: "date-time"
-//        description: "When the last automatic update failed. Automatic updates are deactivated after a failure. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; combine it with `autoUpdatesActivated` (e.g. only warn while that is false)."
+//        description: "When the last automatic update failed. The value is kept when automatic updates are activated again, so it does not indicate the current state on its own; see `autoUpdatesStoppedAfterFailure` for whether automatic updates are currently stopped because of a failure."
 //    "lastError":
 //        type: "string"
 //        description: "The last error that occurred during an update. Resets on success."
@@ -118,36 +121,37 @@ import (
 
 // An AppInstallation is a concrete manifestation of an App in a specific AppVersion.
 type AppInstallation struct {
-	AppExternalVersion      string                     `json:"appExternalVersion"`
-	AppId                   string                     `json:"appId"`
-	AppName                 string                     `json:"appName"`
-	AppVersion              VersionStatus              `json:"appVersion"`
-	AutoUpdatesActivated    *bool                      `json:"autoUpdatesActivated,omitempty"`
-	CreatedAt               time.Time                  `json:"createdAt"`
-	CustomDocumentRoot      *string                    `json:"customDocumentRoot,omitempty"`
-	DeletionRequested       *bool                      `json:"deletionRequested,omitempty"`
-	Description             string                     `json:"description"`
-	Disabled                bool                       `json:"disabled"`
-	Hostname                *string                    `json:"hostname,omitempty"`
-	Id                      string                     `json:"id"`
-	InstallationPath        string                     `json:"installationPath"`
-	LastAutoUpdateFailedAt  *time.Time                 `json:"lastAutoUpdateFailedAt,omitempty"`
-	LastError               *string                    `json:"lastError,omitempty"`
-	LinkedDatabases         []LinkedDatabase           `json:"linkedDatabases"`
-	LockedBy                map[string]LockPurpose     `json:"lockedBy,omitempty"`
-	Phase                   Phase                      `json:"phase"`
-	Ports                   []AppInstallationPortsItem `json:"ports,omitempty"`
-	ProjectDescription      string                     `json:"projectDescription"`
-	ProjectId               string                     `json:"projectId"`
-	ScreenshotId            *string                    `json:"screenshotId,omitempty"`
-	ScreenshotRef           *string                    `json:"screenshotRef,omitempty"`
-	ShortId                 string                     `json:"shortId"`
-	SourceAppInstallationId *string                    `json:"sourceAppInstallationId,omitempty"`
-	Staging                 *bool                      `json:"staging,omitempty"`
-	SystemSoftware          []InstalledSystemSoftware  `json:"systemSoftware"`
-	UpdateAvailable         bool                       `json:"updateAvailable"`
-	UpdatePolicy            AppUpdatePolicy            `json:"updatePolicy"`
-	UserInputs              []SavedUserInput           `json:"userInputs"`
+	AppExternalVersion             string                     `json:"appExternalVersion"`
+	AppId                          string                     `json:"appId"`
+	AppName                        string                     `json:"appName"`
+	AppVersion                     VersionStatus              `json:"appVersion"`
+	AutoUpdatesActivated           *bool                      `json:"autoUpdatesActivated,omitempty"`
+	AutoUpdatesStoppedAfterFailure *bool                      `json:"autoUpdatesStoppedAfterFailure,omitempty"`
+	CreatedAt                      time.Time                  `json:"createdAt"`
+	CustomDocumentRoot             *string                    `json:"customDocumentRoot,omitempty"`
+	DeletionRequested              *bool                      `json:"deletionRequested,omitempty"`
+	Description                    string                     `json:"description"`
+	Disabled                       bool                       `json:"disabled"`
+	Hostname                       *string                    `json:"hostname,omitempty"`
+	Id                             string                     `json:"id"`
+	InstallationPath               string                     `json:"installationPath"`
+	LastAutoUpdateFailedAt         *time.Time                 `json:"lastAutoUpdateFailedAt,omitempty"`
+	LastError                      *string                    `json:"lastError,omitempty"`
+	LinkedDatabases                []LinkedDatabase           `json:"linkedDatabases"`
+	LockedBy                       map[string]LockPurpose     `json:"lockedBy,omitempty"`
+	Phase                          Phase                      `json:"phase"`
+	Ports                          []AppInstallationPortsItem `json:"ports,omitempty"`
+	ProjectDescription             string                     `json:"projectDescription"`
+	ProjectId                      string                     `json:"projectId"`
+	ScreenshotId                   *string                    `json:"screenshotId,omitempty"`
+	ScreenshotRef                  *string                    `json:"screenshotRef,omitempty"`
+	ShortId                        string                     `json:"shortId"`
+	SourceAppInstallationId        *string                    `json:"sourceAppInstallationId,omitempty"`
+	Staging                        *bool                      `json:"staging,omitempty"`
+	SystemSoftware                 []InstalledSystemSoftware  `json:"systemSoftware"`
+	UpdateAvailable                bool                       `json:"updateAvailable"`
+	UpdatePolicy                   AppUpdatePolicy            `json:"updatePolicy"`
+	UserInputs                     []SavedUserInput           `json:"userInputs"`
 }
 
 func (o *AppInstallation) Validate() error {

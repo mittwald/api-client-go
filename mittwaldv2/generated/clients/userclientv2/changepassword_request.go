@@ -17,6 +17,9 @@ import (
 //
 // Change your password.
 //
+// If a second factor is set up, provide either `multiFactorCode` or
+// `passkeyCredential`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-change-password
 type ChangePasswordRequest struct {
 	Body ChangePasswordRequestBody

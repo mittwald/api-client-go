@@ -17,6 +17,7 @@ import (
 //    "concurrencyPolicy": {"$ref": "#/components/schemas/de.mittwald.v1.cronjob.ConcurrencyPolicy"}
 //    "description":
 //        type: "string"
+//        maxLength: 80
 //        example: "i am a cronjob"
 //    "destination":
 //        oneOf:
@@ -26,6 +27,7 @@ import (
 //    "email":
 //        type: "string"
 //        format: "email"
+//        description: "Notification address for failed executions. A new address only receives notifications after it was confirmed: it gets a verification mail and is returned as `notificationEmailVerification` until then, while the confirmed address keeps receiving them. Sending the confirmed or the pending address again changes nothing (the confirmed one withdraws a pending address); an empty string removes both. An address gets at most one verification mail per 10 minutes, across all cronjobs; a later one is sent when that time is over."
 //    "failedExecutionAlertThreshold":
 //        type: "integer"
 //        minimum: 0
