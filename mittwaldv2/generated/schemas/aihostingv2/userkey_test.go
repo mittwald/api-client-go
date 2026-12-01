@@ -14,7 +14,7 @@ import (
 var _ = Describe("UserKey", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"containerMeta\":{\"containerId\":\"string\",\"errorMessage\":\"string\",\"ingressId\":\"string\",\"stackId\":\"string\",\"status\":\"created\"},\"createdAt\":\"2006-01-02T15:04:05Z\",\"customerId\":\"string\",\"customerName\":\"string\",\"isBlocked\":true,\"key\":\"string\",\"keyId\":\"string\",\"models\":[\"string\"],\"name\":\"string\",\"planDescription\":\"string\",\"planId\":\"string\",\"projectId\":\"string\",\"projectName\":\"string\",\"rateLimit\":{\"allowedRequestsPerUnit\":42,\"unit\":\"minute\"},\"tokenUsage\":{\"planLimit\":42,\"used\":42}}")
+			exampleJSON := []byte("{\"containerMeta\":{\"containerId\":\"string\",\"errorMessage\":\"string\",\"ingressId\":\"string\",\"stackId\":\"string\",\"status\":\"created\"},\"createdAt\":\"2006-01-02T15:04:05Z\",\"customerId\":\"string\",\"customerName\":\"string\",\"isBlocked\":true,\"key\":\"string\",\"keyId\":\"string\",\"models\":[\"string\"],\"name\":\"string\",\"planDescription\":\"string\",\"planId\":\"string\",\"projectId\":\"string\",\"projectName\":\"string\",\"rateLimit\":{\"allowedRequestsPerUnit\":42,\"unit\":\"minute\"},\"tokenUsage\":{\"keyAvailable\":42,\"keyLimit\":42,\"planLimit\":42,\"used\":42}}")
 
 			sut := aihostingv2.UserKey{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

@@ -23,7 +23,7 @@ type Client interface {
 		ctx context.Context,
 		req DeprecatedChangeEmailRequest,
 		reqEditors ...func(req *http.Request) error,
-	) (*http.Response, error)
+	) (*any, *http.Response, error)
 	DeprecatedCheckToken(
 		ctx context.Context,
 		req DeprecatedCheckTokenRequest,
@@ -199,6 +199,11 @@ type Client interface {
 		req AuthenticateMFARequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*AuthenticateMFAResponse, *http.Response, error)
+	AuthenticatePasskey(
+		ctx context.Context,
+		req AuthenticatePasskeyRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*AuthenticatePasskeyResponse, *http.Response, error)
 	Authenticate(
 		ctx context.Context,
 		req AuthenticateRequest,
@@ -218,7 +223,7 @@ type Client interface {
 		ctx context.Context,
 		req ChangeEmailRequest,
 		reqEditors ...func(req *http.Request) error,
-	) (*http.Response, error)
+	) (*any, *http.Response, error)
 	ChangePassword(
 		ctx context.Context,
 		req ChangePasswordRequest,
@@ -264,6 +269,31 @@ type Client interface {
 		req CreateFeedbackRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*CreateFeedbackResponse, *http.Response, error)
+	CreatePasskeyChallenge(
+		ctx context.Context,
+		req CreatePasskeyChallengeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*signupv2.PasskeyChallenge, *http.Response, error)
+	CreatePasskeyConfirmationChallenge(
+		ctx context.Context,
+		req CreatePasskeyConfirmationChallengeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*signupv2.PasskeyChallenge, *http.Response, error)
+	CreatePasskeyRegistrationChallenge(
+		ctx context.Context,
+		req CreatePasskeyRegistrationChallengeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*CreatePasskeyRegistrationChallengeResponse, *http.Response, error)
+	ListPasskeys(
+		ctx context.Context,
+		req ListPasskeysRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*[]ListPasskeysResponseItem, *http.Response, error)
+	CreatePasskey(
+		ctx context.Context,
+		req CreatePasskeyRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*CreatePasskeyResponse, *http.Response, error)
 	ListSSHKeys(
 		ctx context.Context,
 		req ListSSHKeysRequest,
@@ -287,6 +317,16 @@ type Client interface {
 	DeleteAPIToken(
 		ctx context.Context,
 		req DeleteAPITokenRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
+	DeletePasskey(
+		ctx context.Context,
+		req DeletePasskeyRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
+	UpdatePasskey(
+		ctx context.Context,
+		req UpdatePasskeyRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
 	GetSSHKey(
@@ -464,6 +504,16 @@ type Client interface {
 		req VerifyRegistrationRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*VerifyRegistrationResponse, *http.Response, error)
+	ConfirmSecondFactor(
+		ctx context.Context,
+		req ConfirmSecondFactorRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*ConfirmSecondFactorResponse, *http.Response, error)
+	RequestSecondFactorCode(
+		ctx context.Context,
+		req RequestSecondFactorCodeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
 }
 type clientImpl struct {
 	client httpclient.RequestRunner
@@ -474,27 +524,41 @@ func NewClient(client httpclient.RequestRunner) Client {
 }
 
 // Change your Email-Address. Replaced by `PUT` `/v2/users/self/credentials/email`.
+//
+// If a second factor is set up, provide either `multiFactorCode` or `passkeyCredential`; without one the
+// route answers `202` with `SecondFactorRequired` and changes nothing. Without TOTP and passkeys your second
+// factor is a code mailed to you (`availableSecondFactors: ["email"]`): request it through
+// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat the request with the code as
+// `multiFactorCode`.
 func (c *clientImpl) DeprecatedChangeEmail(
 	ctx context.Context,
 	req DeprecatedChangeEmailRequest,
 	reqEditors ...func(req *http.Request) error,
-) (*http.Response, error) {
+) (*any, *http.Response, error) {
 	httpReq, err := req.BuildRequest(reqEditors...)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
 	if err != nil {
-		return httpRes, err
+		return nil, httpRes, err
 	}
 
 	if httpRes.StatusCode >= 400 {
 		err := httperr.ErrFromResponse(httpRes)
-		return httpRes, err
+		return nil, httpRes, err
 	}
 
-	return httpRes, nil
+	var response any
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		// A success status that the spec declares without a response body.
+		if errors.Is(err, io.EOF) {
+			return nil, httpRes, nil
+		}
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
 }
 
 // Check token for validity.
@@ -583,6 +647,11 @@ func (c *clientImpl) DeprecatedCreateIssue(
 }
 
 // Update an existing `ApiToken`. Replaced by `PUT` `/v2/users/{userId}/api-tokens/{apiTokenId}`.
+//
+// If a second factor is set up, the action needs a recent confirmation of it: without one the route
+// answers `403` with `type: SecondFactorNotConfirmed` and changes nothing (a `403` without that `type`
+// is a missing permission); call `POST /v2/users/self/credentials/actions/confirm-second-factor` and
+// repeat the request. Alternatively provide `multiFactorCode` or `passkeyCredential` with the request.
 func (c *clientImpl) DeprecatedEditAPIToken(
 	ctx context.Context,
 	req DeprecatedEditAPITokenRequest,
@@ -631,6 +700,11 @@ func (c *clientImpl) DeprecatedDeleteAPIToken(
 }
 
 // Edit a stored ssh-key. Replaced by `PUT` `/v2/users/self/ssh-keys/{sshKeyId}`.
+//
+// If a second factor is set up, the action needs a recent confirmation of it: without one the route
+// answers `403` with `type: SecondFactorNotConfirmed` and changes nothing (a `403` without that `type`
+// is a missing permission); call `POST /v2/users/self/credentials/actions/confirm-second-factor` and
+// repeat the request. Alternatively provide `multiFactorCode` or `passkeyCredential` with the request.
 func (c *clientImpl) DeprecatedEditSSHKey(
 	ctx context.Context,
 	req DeprecatedEditSSHKeyRequest,
@@ -1393,6 +1467,8 @@ func (c *clientImpl) RemovePhoneNumber(
 }
 
 // Validate your second factor.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as second factor.
 func (c *clientImpl) AuthenticateMFA(
 	ctx context.Context,
 	req AuthenticateMFARequest,
@@ -1414,6 +1490,40 @@ func (c *clientImpl) AuthenticateMFA(
 	}
 
 	var response AuthenticateMFAResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		// A success status that the spec declares without a response body.
+		if errors.Is(err, io.EOF) {
+			return nil, httpRes, nil
+		}
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Authenticate yourself with a passkey to get an access token.
+//
+// Create the challenge with `POST /passkey-challenges` first.
+func (c *clientImpl) AuthenticatePasskey(
+	ctx context.Context,
+	req AuthenticatePasskeyRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*AuthenticatePasskeyResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response AuthenticatePasskeyResponse
 	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
 		// A success status that the spec declares without a response body.
 		if errors.Is(err, io.EOF) {
@@ -1513,30 +1623,50 @@ func (c *clientImpl) GetOwnEmail(
 }
 
 // Change your Email-Address.
+//
+// If a second factor is set up, provide either `multiFactorCode` or `passkeyCredential`; without one the
+// route answers `202` with `SecondFactorRequired` and changes nothing. Without TOTP and passkeys your second
+// factor is a code mailed to you (`availableSecondFactors: ["email"]`): request it through
+// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat the request with the code as
+// `multiFactorCode`.
 func (c *clientImpl) ChangeEmail(
 	ctx context.Context,
 	req ChangeEmailRequest,
 	reqEditors ...func(req *http.Request) error,
-) (*http.Response, error) {
+) (*any, *http.Response, error) {
 	httpReq, err := req.BuildRequest(reqEditors...)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
 	if err != nil {
-		return httpRes, err
+		return nil, httpRes, err
 	}
 
 	if httpRes.StatusCode >= 400 {
 		err := httperr.ErrFromResponse(httpRes)
-		return httpRes, err
+		return nil, httpRes, err
 	}
 
-	return httpRes, nil
+	var response any
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		// A success status that the spec declares without a response body.
+		if errors.Is(err, io.EOF) {
+			return nil, httpRes, nil
+		}
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
 }
 
 // Change your password.
+//
+// If a second factor is set up, provide either `multiFactorCode` or `passkeyCredential`; without one the
+// route answers `202` with `SecondFactorRequired` and changes nothing. Without TOTP and passkeys your second
+// factor is a code mailed to you (`availableSecondFactors: ["email"]`): request it through
+// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat the request with the code as
+// `multiFactorCode`.
 func (c *clientImpl) ChangePassword(
 	ctx context.Context,
 	req ChangePasswordRequest,
@@ -1565,6 +1695,9 @@ func (c *clientImpl) ChangePassword(
 }
 
 // Get your current multi factor auth status.
+//
+// Describes TOTP only. Passkeys are a second factor as well; `GET /v2/users/self/passkeys` lists them, so
+// `confirmed: false` does not mean that you have no second factor.
 func (c *clientImpl) GetMFAStatus(
 	ctx context.Context,
 	req GetMFAStatusRequest,
@@ -1593,6 +1726,8 @@ func (c *clientImpl) GetMFAStatus(
 }
 
 // Reset RecoveryCodes for MFA.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
 func (c *clientImpl) ResetRecoverycodes(
 	ctx context.Context,
 	req ResetRecoverycodesRequest,
@@ -1649,6 +1784,8 @@ func (c *clientImpl) ConfirmMFA(
 }
 
 // Disable Multi Factor Authentication.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
 func (c *clientImpl) DisableMFA(
 	ctx context.Context,
 	req DisableMFARequest,
@@ -1725,6 +1862,11 @@ func (c *clientImpl) ListAPITokens(
 }
 
 // Create a new ApiToken.
+//
+// If a second factor is set up, the action needs a recent confirmation of it: without one the route
+// answers `403` with `type: SecondFactorNotConfirmed` and changes nothing (a `403` without that `type`
+// is a missing permission); call `POST /v2/users/self/credentials/actions/confirm-second-factor` and
+// repeat the request. Alternatively provide `multiFactorCode` or `passkeyCredential` with the request.
 func (c *clientImpl) CreateAPIToken(
 	ctx context.Context,
 	req CreateAPITokenRequest,
@@ -1780,6 +1922,158 @@ func (c *clientImpl) CreateFeedback(
 	return &response, httpRes, nil
 }
 
+// Create a challenge for a passkey login.
+//
+// The challenge is bound to the `Origin` header of the request.
+func (c *clientImpl) CreatePasskeyChallenge(
+	ctx context.Context,
+	req CreatePasskeyChallengeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*signupv2.PasskeyChallenge, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response signupv2.PasskeyChallenge
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Create a challenge to confirm an action with a passkey.
+//
+// The challenge is bound to the `Origin` header of the request and can be used once as `passkeyCredential`.
+func (c *clientImpl) CreatePasskeyConfirmationChallenge(
+	ctx context.Context,
+	req CreatePasskeyConfirmationChallengeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*signupv2.PasskeyChallenge, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response signupv2.PasskeyChallenge
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Create a challenge to register a new passkey.
+//
+// Confirm your identity with the password and, if a second factor is set up, with `multiFactorCode` or
+// `passkeyCredential`; without one the route answers `202` with `SecondFactorRequired`. Without TOTP and
+// passkeys your second factor is a code mailed to you (`availableSecondFactors: ["email"]`): request it through
+// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat the request with the code as
+// `multiFactorCode`.
+func (c *clientImpl) CreatePasskeyRegistrationChallenge(
+	ctx context.Context,
+	req CreatePasskeyRegistrationChallengeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*CreatePasskeyRegistrationChallengeResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response CreatePasskeyRegistrationChallengeResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Get your registered passkeys.
+func (c *clientImpl) ListPasskeys(
+	ctx context.Context,
+	req ListPasskeysRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*[]ListPasskeysResponseItem, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response []ListPasskeysResponseItem
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Register a new passkey.
+//
+// Create the challenge with `POST /users/self/passkey-registration-challenges` first.
+func (c *clientImpl) CreatePasskey(
+	ctx context.Context,
+	req CreatePasskeyRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*CreatePasskeyResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response CreatePasskeyResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
 // Get your stored ssh-keys.
 func (c *clientImpl) ListSSHKeys(
 	ctx context.Context,
@@ -1809,6 +2103,11 @@ func (c *clientImpl) ListSSHKeys(
 }
 
 // Store a new ssh-key.
+//
+// If a second factor is set up, the action needs a recent confirmation of it: without one the route
+// answers `403` with `type: SecondFactorNotConfirmed` and changes nothing (a `403` without that `type`
+// is a missing permission); call `POST /v2/users/self/credentials/actions/confirm-second-factor` and
+// repeat the request. Alternatively provide `multiFactorCode` or `passkeyCredential` with the request.
 func (c *clientImpl) CreateSSHKey(
 	ctx context.Context,
 	req CreateSSHKeyRequest,
@@ -1865,6 +2164,11 @@ func (c *clientImpl) GetAPIToken(
 }
 
 // Update an existing `ApiToken`.
+//
+// If a second factor is set up, the action needs a recent confirmation of it: without one the route
+// answers `403` with `type: SecondFactorNotConfirmed` and changes nothing (a `403` without that `type`
+// is a missing permission); call `POST /v2/users/self/credentials/actions/confirm-second-factor` and
+// repeat the request. Alternatively provide `multiFactorCode` or `passkeyCredential` with the request.
 func (c *clientImpl) EditAPIToken(
 	ctx context.Context,
 	req EditAPITokenRequest,
@@ -1892,6 +2196,56 @@ func (c *clientImpl) EditAPIToken(
 func (c *clientImpl) DeleteAPIToken(
 	ctx context.Context,
 	req DeleteAPITokenRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
+}
+
+// Delete a passkey.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
+func (c *clientImpl) DeletePasskey(
+	ctx context.Context,
+	req DeletePasskeyRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
+}
+
+// Rename a passkey.
+func (c *clientImpl) UpdatePasskey(
+	ctx context.Context,
+	req UpdatePasskeyRequest,
 	reqEditors ...func(req *http.Request) error,
 ) (*http.Response, error) {
 	httpReq, err := req.BuildRequest(reqEditors...)
@@ -1941,6 +2295,11 @@ func (c *clientImpl) GetSSHKey(
 }
 
 // Edit a stored ssh-key.
+//
+// If a second factor is set up, the action needs a recent confirmation of it: without one the route
+// answers `403` with `type: SecondFactorNotConfirmed` and changes nothing (a `403` without that `type`
+// is a missing permission); call `POST /v2/users/self/credentials/actions/confirm-second-factor` and
+// repeat the request. Alternatively provide `multiFactorCode` or `passkeyCredential` with the request.
 func (c *clientImpl) EditSSHKey(
 	ctx context.Context,
 	req EditSSHKeyRequest,
@@ -1989,6 +2348,12 @@ func (c *clientImpl) DeleteSSHKey(
 }
 
 // Delete your account and all your personal data.
+//
+// If a second factor is set up, provide either `multiFactorCode` or `passkeyCredential`; without one the
+// route answers `202` with `SecondFactorRequired` and changes nothing. Without TOTP and passkeys your second
+// factor is a code mailed to you (`availableSecondFactors: ["email"]`): request it through
+// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat the request with the code as
+// `multiFactorCode`.
 func (c *clientImpl) DeleteUser(
 	ctx context.Context,
 	req DeleteUserRequest,
@@ -2341,6 +2706,12 @@ func (c *clientImpl) UpdatePersonalInformation(
 }
 
 // Initialize Multi Factor Authentication. If successful, it needs to be confirmed, before usage of mfa.
+//
+// If a second factor is set up, provide either `multiFactorCode` or `passkeyCredential`; without one the
+// route answers `202` with `SecondFactorRequired` and changes nothing. Without TOTP and passkeys your second
+// factor is a code mailed to you (`availableSecondFactors: ["email"]`): request it through
+// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat the request with the code as
+// `multiFactorCode`.
 func (c *clientImpl) InitMFA(
 	ctx context.Context,
 	req InitMFARequest,
@@ -2692,7 +3063,13 @@ func (c *clientImpl) ResendVerificationEmail(
 	return httpRes, nil
 }
 
-// Check if a password is leaked.
+// Check if a password is leaked. Replaced by `GET` `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+//
+// Deprecated in favor of `GET` `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+// The replacement answers `text/plain` with `SUFFIX:COUNT` lines separated by CRLF instead of a
+// JSON array, and requires the path parameter to be exactly five hex characters. When the lookup
+// cannot be served, the replacement answers `200` with an empty body (fail open), while this
+// operation answers with an error.
 func (c *clientImpl) SearchedLeakedPasswordsByRange(
 	ctx context.Context,
 	req SearchedLeakedPasswordsByRangeRequest,
@@ -2846,4 +3223,71 @@ func (c *clientImpl) VerifyRegistration(
 		return nil, httpRes, err
 	}
 	return &response, httpRes, nil
+}
+
+// Confirm your second factor for the current session.
+//
+// Starts the confirmation window of your current session: for its duration, actions that answer
+// `403` with `type: SecondFactorNotConfirmed` pass without a second factor. Provide either
+// `multiFactorCode` or `passkeyCredential` (a body without one is a `ValidationError`); which of the two you
+// can use follows from your profile (`mfaDetails`) and your passkeys (`GET /v2/users/self/passkeys`). Without
+// TOTP and passkeys your second factor is a code mailed to you: request it through
+// `POST /v2/users/self/credentials/actions/request-second-factor-code` and send it as `multiFactorCode`. A
+// session that is no browser session (API token) answers `200` without `confirmedUntil`.
+func (c *clientImpl) ConfirmSecondFactor(
+	ctx context.Context,
+	req ConfirmSecondFactorRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*ConfirmSecondFactorResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response ConfirmSecondFactorResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Request the code that confirms your second factor by email.
+//
+// Without TOTP and passkeys your second factor is a code mailed to your verified email address. This route
+// mails it; send it as `multiFactorCode` to `POST /v2/users/self/credentials/actions/confirm-second-factor` or
+// with the request that answered `202` with `availableSecondFactors: ["email"]`. The code is valid for 15
+// minutes; at most one mail per minute is sent, a request within that minute answers `204` without a new mail
+// and the last code stays valid. The mail names the device and location the code was requested from (your
+// `User-Agent` and client IP). A session that is no browser session (API token) gets no mail.
+func (c *clientImpl) RequestSecondFactorCode(
+	ctx context.Context,
+	req RequestSecondFactorCodeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
 }

@@ -11,6 +11,7 @@ import (
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "accessProtection": {"$ref": "#/components/schemas/de.mittwald.v1.ingress.AccessProtection"}
 //    "dnsValidationErrors":
 //        type: "array"
 //        items:
@@ -78,6 +79,7 @@ import (
 //    - "ownership"
 
 type Ingress struct {
+	AccessProtection      *AccessProtection                `json:"accessProtection,omitempty"`
 	DnsValidationErrors   []IngressDNSValidationErrorsItem `json:"dnsValidationErrors"`
 	Hostname              string                           `json:"hostname"`
 	Id                    string                           `json:"id"`
@@ -93,6 +95,14 @@ type Ingress struct {
 }
 
 func (o *Ingress) Validate() error {
+	if err := func() error {
+		if o.AccessProtection == nil {
+			return nil
+		}
+		return o.AccessProtection.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property accessProtection: %w", err)
+	}
 	if o.DnsValidationErrors == nil {
 		return errors.New("property dnsValidationErrors is required, but not set")
 	}

@@ -15,6 +15,13 @@ import (
 //
 // Get a ContainerImageConfig.
 //
+// Resolves the given image reference and returns the configuration of the image.
+// An image that does not exist, cannot be accessed (e.g. a private image without
+// matching Registry credentials), or cannot be resolved returns `400` with a
+// validation error describing the cause; `404` is only returned for an unknown
+// Registry passed as `useCredentialsForRegistryId`. If the image's registry
+// rate-limits the request, `429` is returned and the request can be retried later.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-get-container-image-config
 type GetContainerImageConfigRequest struct {

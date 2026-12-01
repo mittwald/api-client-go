@@ -19,7 +19,10 @@ import (
 // # Update the password for a specific deliverybox
 //
 // This operation is deprecated. Use the PATCH
-// v2/delivery-boxes/{deliveryBoxId}/password endpoint instead.
+// v2/delivery-boxes/{deliveryBoxId}/password endpoint instead. Where the stage has
+// a leak check configured, a password that is known from a data leak is rejected
+// with 400 (`ValidationError`, `context.invalid: password_leaked`); the check
+// fails open when the leak service does not answer.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/deprecated-mail-deliverybox-update-password

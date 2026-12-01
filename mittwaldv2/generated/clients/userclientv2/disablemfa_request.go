@@ -17,6 +17,8 @@ import (
 //
 // Disable Multi Factor Authentication.
 //
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-disable-mfa
 type DisableMFARequest struct {
 	Body DisableMFARequestBody

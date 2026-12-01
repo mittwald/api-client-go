@@ -54,6 +54,11 @@ type Client interface {
 		req ReadAllNotificationsRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*ReadAllNotificationsResponse, *http.Response, error)
+	ResetNotificationSettings(
+		ctx context.Context,
+		req ResetNotificationSettingsRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
 	UpdateNotificationStatus(
 		ctx context.Context,
 		req UpdateNotificationStatusRequest,
@@ -176,6 +181,7 @@ func (c *clientImpl) AdjustNotificationMessageTypeSettings(
 //
 // The user is determined by the access token used.
 // Lighter weight route instead of getting all unread notifications and count yourself.
+// The counts are computed from at most 500 unread notifications.
 func (c *clientImpl) CountUnreadNotifications(
 	ctx context.Context,
 	req CountUnreadNotificationsRequest,
@@ -291,6 +297,32 @@ func (c *clientImpl) ReadAllNotifications(
 		return nil, httpRes, err
 	}
 	return &response, httpRes, nil
+}
+
+// Reset notification settings to their defaults.
+//
+// Removes all of the executing user's adjusted channel settings, so every message type uses its default channels again.
+func (c *clientImpl) ResetNotificationSettings(
+	ctx context.Context,
+	req ResetNotificationSettingsRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
 }
 
 // Update a notification's read status.

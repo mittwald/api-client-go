@@ -11,6 +11,9 @@ import (
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "authenticationDisabled":
+//        type: "boolean"
+//        description: "Whether logging in to the mailbox is disabled."
 //    "mailsystemSettings": {"$ref": "#/components/schemas/de.mittwald.v1.mail.MailsystemSettings"}
 //    "name":
 //        type: "string"
@@ -62,6 +65,7 @@ import (
 //            - "current"
 // required:
 //    - "name"
+//    - "authenticationDisabled"
 //    - "sendingEnabled"
 //    - "spamProtection"
 //    - "storageInBytes"
@@ -69,12 +73,13 @@ import (
 //    - "mailsystemSettings"
 
 type MailAddressMailbox struct {
-	MailsystemSettings MailsystemSettings               `json:"mailsystemSettings"`
-	Name               string                           `json:"name"`
-	PasswordUpdatedAt  time.Time                        `json:"passwordUpdatedAt"`
-	SendingEnabled     bool                             `json:"sendingEnabled"`
-	SpamProtection     MailAddressMailboxSpamProtection `json:"spamProtection"`
-	StorageInBytes     MailAddressMailboxStorageInBytes `json:"storageInBytes"`
+	AuthenticationDisabled bool                             `json:"authenticationDisabled"`
+	MailsystemSettings     MailsystemSettings               `json:"mailsystemSettings"`
+	Name                   string                           `json:"name"`
+	PasswordUpdatedAt      time.Time                        `json:"passwordUpdatedAt"`
+	SendingEnabled         bool                             `json:"sendingEnabled"`
+	SpamProtection         MailAddressMailboxSpamProtection `json:"spamProtection"`
+	StorageInBytes         MailAddressMailboxStorageInBytes `json:"storageInBytes"`
 }
 
 func (o *MailAddressMailbox) Validate() error {

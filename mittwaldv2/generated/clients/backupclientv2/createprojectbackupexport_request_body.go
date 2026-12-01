@@ -17,7 +17,7 @@ import "fmt"
 //        example: "tar"
 //    "password":
 //        type: "string"
-//        description: "Password to use to protect the archive."
+//        description: "Password to use to protect the archive. A password the leaked-password check reports as leaked is rejected; the check is best effort."
 //        example: "password"
 // required:
 //    - "format"

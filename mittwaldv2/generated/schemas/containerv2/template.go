@@ -112,11 +112,41 @@ import (
 //            properties:
 //                "dataSource":
 //                    type: "string"
+//                "dataType":
+//                    type: "string"
+//                    enum:
+//                        - "text"
+//                        - "boolean"
+//                        - "consent"
+//                        - "select"
+//                    description: "How the installer renders the input. Missing means text."
 //                "defaultValue":
 //                    type: "string"
+//                "description": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
+//                "errorMessage": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
+//                "format":
+//                    type: "string"
+//                    enum:
+//                        - "email"
+//                        - "password"
+//                        - "url"
+//                        - "textarea"
+//                    description: "Input format of a text input."
 //                "label": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //                "name":
 //                    type: "string"
+//                "options":
+//                    type: "array"
+//                    items:
+//                        type: "object"
+//                        properties:
+//                            "label": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
+//                            "value":
+//                                type: "string"
+//                        required:
+//                            - "value"
+//                            - "label"
+//                    description: "Options of a select input; their values match the enum of the validation schema."
 //                "positionMeta":
 //                    type: "object"
 //                    properties:
@@ -130,6 +160,7 @@ import (
 //                    type: "boolean"
 //                "validationSchema":
 //                    type: "string"
+//                    description: "JSON schema the value is validated against; values are always strings."
 //            required:
 //                - "name"
 //                - "required"

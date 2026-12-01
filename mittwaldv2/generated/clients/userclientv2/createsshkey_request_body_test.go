@@ -14,7 +14,7 @@ import (
 var _ = Describe("CreateSSHKeyRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"expiresAt\":\"2006-01-02T15:04:05Z\",\"publicKey\":\"ssh-rsa ...\"}")
+			exampleJSON := []byte("{\"expiresAt\":\"2006-01-02T15:04:05Z\",\"multiFactorCode\":\"123456\",\"passkeyCredential\":{\"challengeId\":\"6a1f0b1e-7d0c-4a43-9c1f-4f6c9b0f7a11\",\"credential\":{\"authenticatorAttachment\":\"platform\",\"clientExtensionResults\":{},\"id\":\"AN29uP9UVfVZ1X0WLKg3zA\",\"rawId\":\"AN29uP9UVfVZ1X0WLKg3zA\",\"response\":{\"authenticatorData\":\"string\",\"clientDataJSON\":\"string\",\"signature\":\"string\",\"userHandle\":\"string\"},\"type\":\"public-key\"}},\"publicKey\":\"ssh-rsa ...\"}")
 
 			sut := userclientv2.CreateSSHKeyRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

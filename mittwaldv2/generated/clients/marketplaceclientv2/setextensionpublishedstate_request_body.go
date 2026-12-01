@@ -6,6 +6,10 @@ package marketplaceclientv2
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "disableAllInstances":
+//        type: "boolean"
+//        description: "When withdrawing an extension, whether all of its instances are disabled as well. Disabled instances can no longer authenticate; they are enabled again when the extension is published again."
+//        default: false
 //    "published":
 //        type: "boolean"
 //        description: "Whether the extension should be publicly visible."
@@ -19,8 +23,9 @@ package marketplaceclientv2
 
 // SetExtensionPublishedStateRequestBody models the JSON body of a 'extension-set-extension-published-state' request
 type SetExtensionPublishedStateRequestBody struct {
-	Published bool    `json:"published"`
-	Reason    *string `json:"reason,omitempty"`
+	DisableAllInstances *bool   `json:"disableAllInstances,omitempty"`
+	Published           bool    `json:"published"`
+	Reason              *string `json:"reason,omitempty"`
 }
 
 func (o *SetExtensionPublishedStateRequestBody) Validate() error {

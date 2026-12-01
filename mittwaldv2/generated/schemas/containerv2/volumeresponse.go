@@ -23,7 +23,7 @@ import (
 //        type: "string"
 //    "orphaned":
 //        type: "boolean"
-//        description: "Whether the Volume is attached to a Stack."
+//        description: "Whether no service of the Stack mounts this Volume. An orphaned Volume still belongs to its Stack and keeps its data until it is deleted explicitly using `DELETE /v2/stacks/{stackId}/volumes/{volumeId}`.\n"
 //    "stackId":
 //        type: "string"
 //        format: "uuid"

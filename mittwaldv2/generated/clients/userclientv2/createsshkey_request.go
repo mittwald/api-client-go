@@ -17,6 +17,15 @@ import (
 //
 // Store a new ssh-key.
 //
+// If a second factor is set up, the action needs a recent confirmation of it:
+// without one the route
+// answers `403` with `type: SecondFactorNotConfirmed` and changes nothing (a `403`
+// without that `type`
+// is a missing permission); call `POST
+// /v2/users/self/credentials/actions/confirm-second-factor` and
+// repeat the request. Alternatively provide `multiFactorCode` or
+// `passkeyCredential` with the request.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-create-ssh-key
 type CreateSSHKeyRequest struct {
 	Body CreateSSHKeyRequestBody

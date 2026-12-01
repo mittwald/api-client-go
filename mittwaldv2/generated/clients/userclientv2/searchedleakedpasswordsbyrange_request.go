@@ -14,7 +14,18 @@ import (
 // 'user-searched-leaked-passwords-by-range' operation. See [1] for more
 // information.
 //
-// Check if a password is leaked.
+// Check if a password is leaked. Replaced by `GET`
+// `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+//
+// Deprecated in favor of `GET`
+// `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+// The replacement answers `text/plain` with `SUFFIX:COUNT` lines separated by CRLF
+// instead of a
+// JSON array, and requires the path parameter to be exactly five hex characters.
+// When the lookup
+// cannot be served, the replacement answers `200` with an empty body (fail open),
+// while this
+// operation answers with an error.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-searched-leaked-passwords-by-range

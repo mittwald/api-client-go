@@ -65,6 +65,9 @@ import (
 //    "mailbox":
 //        type: "object"
 //        properties:
+//            "authenticationDisabled":
+//                type: "boolean"
+//                description: "Whether logging in to the mailbox is disabled."
 //            "mailsystemSettings": {"$ref": "#/components/schemas/de.mittwald.v1.mail.MailsystemSettings"}
 //            "name":
 //                type: "string"
@@ -116,6 +119,7 @@ import (
 //                    - "current"
 //        required:
 //            - "name"
+//            - "authenticationDisabled"
 //            - "sendingEnabled"
 //            - "spamProtection"
 //            - "storageInBytes"

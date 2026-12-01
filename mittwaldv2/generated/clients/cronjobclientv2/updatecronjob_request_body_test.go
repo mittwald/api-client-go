@@ -14,7 +14,7 @@ import (
 var _ = Describe("UpdateCronjobRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"active\":true,\"concurrencyPolicy\":\"allow\",\"description\":\"i am a cronjob\",\"destination\":{\"url\":\"https://mydomain.com\"},\"email\":\"string\",\"failedExecutionAlertThreshold\":42,\"interval\":\"*/5 * * * *\",\"target\":{\"appInstallationId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"destination\":{\"url\":\"https://mydomain.com\"}},\"timeZone\":\"string\",\"timeout\":42}")
+			exampleJSON := []byte("{\"active\":true,\"concurrencyPolicy\":\"allow\",\"description\":\"i am a cronjob\",\"destination\":{\"failOnHttpError\":true,\"followRedirects\":true,\"headers\":[],\"hideProgress\":true,\"method\":\"GET\",\"showResponseHeaders\":true,\"url\":\"https://mydomain.com\"},\"email\":\"string\",\"failedExecutionAlertThreshold\":42,\"interval\":\"*/5 * * * *\",\"target\":{\"appInstallationId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"destination\":{\"failOnHttpError\":true,\"followRedirects\":true,\"headers\":[{\"name\":\"X-Cron-Source\",\"value\":\"nightly\"}],\"hideProgress\":true,\"method\":\"GET\",\"showResponseHeaders\":true,\"url\":\"https://mydomain.com\"}},\"timeZone\":\"string\",\"timeout\":42}")
 
 			sut := cronjobclientv2.UpdateCronjobRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
