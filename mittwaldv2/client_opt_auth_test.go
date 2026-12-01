@@ -81,7 +81,7 @@ var _ = Describe("Client authentication", func() {
 				http.MethodPost,
 				"/v2/authenticate",
 				httpclient_mock.WithStatus(http.StatusAccepted),
-				httpclient_mock.WithJSONResponse(map[string]any{"name": "SecondFactorRequired"}))
+				httpclient_mock.WithJSONResponse(map[string]any{"name": "SecondFactorRequired", "availableSecondFactors": []string{"totp"}}))
 
 			_, err := mittwaldv2.New(ctx, mittwaldv2.WithHTTPClient(runner), mittwaldv2.WithUsernamePassword("martin@foo.example", "secret"))
 
