@@ -8,11 +8,14 @@ package activitylogv2
 // properties:
 //    "notificationEmailConfigured":
 //        type: "boolean"
+//    "notificationEmailVerificationPending":
+//        type: "boolean"
 // required:
 //    - "notificationEmailConfigured"
 
 type CronjobNotificationEmailUpdatedChangesAfter struct {
-	NotificationEmailConfigured bool `json:"notificationEmailConfigured"`
+	NotificationEmailConfigured          bool  `json:"notificationEmailConfigured"`
+	NotificationEmailVerificationPending *bool `json:"notificationEmailVerificationPending,omitempty"`
 }
 
 func (o *CronjobNotificationEmailUpdatedChangesAfter) Validate() error {

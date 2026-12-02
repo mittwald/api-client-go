@@ -203,6 +203,11 @@ type Client interface {
 		req CancelScheduledDeletionRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
+	CheckAuthinfo2(
+		ctx context.Context,
+		req CheckAuthinfo2Request,
+		reqEditors ...func(req *http.Request) error,
+	) (*CheckAuthinfo2Response, *http.Response, error)
 	CheckDomainRegistrability(
 		ctx context.Context,
 		req CheckDomainRegistrabilityRequest,
@@ -1135,7 +1140,7 @@ func (c *clientImpl) ListDNSZones(
 
 // Create a DNSZone for a verified Ingress in a Project.
 //
-// Creates a DNSZone for a verified Ingress in a Project. The service resolves whether the domain is a root zone or a subzone and creates it accordingly. This lets a project prepare DNS for a domain that is not yet hosted at mittwald once ownership has been proven via a verified vHost.
+// Creates a DNSZone for a verified Ingress in a Project. The service resolves whether the domain is a root zone or a subzone and creates it accordingly. This lets a project prepare DNS for a domain that is not yet hosted at mittwald once ownership has been proven via a verified vHost. A subzone requires an existing root zone that belongs to the same customer as the Project.
 func (c *clientImpl) CreateProjectDNSZone(
 	ctx context.Context,
 	req CreateProjectDNSZoneRequest,
@@ -1393,6 +1398,36 @@ func (c *clientImpl) CancelScheduledDeletion(
 	}
 
 	return httpRes, nil
+}
+
+// Check if a Domain is eligible for AuthInfo2.
+//
+// Answers 200 with eligible = false and the reason when no AuthInfo2 can be requested for the domain. At most one reason is true. Answers 400 for a domain that is not a .de domain and 503 if DENIC is not reachable.
+func (c *clientImpl) CheckAuthinfo2(
+	ctx context.Context,
+	req CheckAuthinfo2Request,
+	reqEditors ...func(req *http.Request) error,
+) (*CheckAuthinfo2Response, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response CheckAuthinfo2Response
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
 }
 
 // Check if a Domain is available to register.
@@ -1902,6 +1937,8 @@ func (c *clientImpl) ListIngresses(
 }
 
 // Create an Ingress.
+//
+// A root Ingress (e.g. `example.com`) is created with `senderLoginProtection` enabled.
 func (c *clientImpl) CreateIngress(
 	ctx context.Context,
 	req CreateIngressRequest,

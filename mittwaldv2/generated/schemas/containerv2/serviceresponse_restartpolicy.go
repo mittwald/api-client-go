@@ -12,8 +12,10 @@ import "fmt"
 //    - "always"
 //    - "on-failure"
 //    - "unless-stopped"
+// description: "Restart policy of the container. `unless-stopped` currently behaves like `on-failure`.\n"
 // example: "always"
 
+// Restart policy of the container. `unless-stopped` currently behaves like `on-failure`.
 type ServiceResponseRestartPolicy string
 
 const ServiceResponseRestartPolicyNo ServiceResponseRestartPolicy = "no"

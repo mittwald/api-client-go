@@ -14,7 +14,7 @@ import (
 var _ = Describe("AuthenticateRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"email\":\"a.lovelace@example.com\",\"password\":\"string\"}")
+			exampleJSON := []byte("{\"captchaToken\":\"string\",\"email\":\"a.lovelace@example.com\",\"password\":\"string\"}")
 
 			sut := userclientv2.AuthenticateRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

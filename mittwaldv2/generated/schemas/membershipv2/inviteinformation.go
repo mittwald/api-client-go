@@ -8,7 +8,8 @@ package membershipv2
 // properties:
 //    "invitationToken":
 //        type: "string"
-//        description: "Token for authentication purposes."
+//        description: "No longer returned; the token reaches the invitee by mail only."
+//        deprecated: true
 //    "invitedBy":
 //        type: "string"
 //        format: "uuid"

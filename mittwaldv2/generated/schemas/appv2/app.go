@@ -17,6 +17,9 @@ import (
 //        type: "string"
 //    "name":
 //        type: "string"
+//    "stagingAllowed":
+//        type: "boolean"
+//        description: "Whether a staging AppInstallation can be created from an AppInstallation of this App."
 //    "tags":
 //        type: "array"
 //        items:
@@ -25,6 +28,7 @@ import (
 //    - "id"
 //    - "name"
 //    - "tags"
+//    - "stagingAllowed"
 // description: "An App is to be understood as a manifest for AppInstallations. E.g. 'WordPress' only exists inside our ecosystem, because there is an  App -Manifest for it."
 
 // An App is to be understood as a manifest for AppInstallations. E.g. 'WordPress' only exists inside our ecosystem, because there is an  App -Manifest for it.
@@ -33,6 +37,7 @@ type App struct {
 	Description        *TranslatedString  `json:"description,omitempty"`
 	Id                 string             `json:"id"`
 	Name               string             `json:"name"`
+	StagingAllowed     bool               `json:"stagingAllowed"`
 	Tags               []string           `json:"tags"`
 }
 

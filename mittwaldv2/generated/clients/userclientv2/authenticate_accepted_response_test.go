@@ -14,7 +14,7 @@ import (
 var _ = Describe("AuthenticateAcceptedResponse", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"name\":\"SecondFactorRequired\"}")
+			exampleJSON := []byte("{\"availableSecondFactors\":[\"totp\"],\"name\":\"SecondFactorRequired\",\"passkeyChallenge\":{\"challengeId\":\"6a1f0b1e-7d0c-4a43-9c1f-4f6c9b0f7a11\",\"options\":{\"allowCredentials\":[{\"id\":\"AN29uP9UVfVZ1X0WLKg3zA\",\"transports\":[\"string\"],\"type\":\"public-key\"}],\"challenge\":\"rcUa1634YUaCsBeasroTVudBb4jNSnKzTGzJ9EdLlrA\",\"extensions\":{},\"hints\":[\"string\"],\"rpId\":\"mittwald.de\",\"timeout\":300000,\"userVerification\":\"required\"}}}")
 
 			sut := userclientv2.AuthenticateAcceptedResponse{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

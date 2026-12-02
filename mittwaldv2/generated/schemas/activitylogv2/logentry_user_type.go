@@ -10,14 +10,18 @@ import "fmt"
 // enum:
 //    - "user"
 //    - "extension"
+//    - "scopedToken"
+// description: "`scopedToken` is a project API token acting as itself; its `id` is the token's ID.\n"
 
+// `scopedToken` is a project API token acting as itself; its `id` is the token's ID.
 type LogEntryUserType string
 
 const LogEntryUserTypeUser LogEntryUserType = "user"
 const LogEntryUserTypeExtension LogEntryUserType = "extension"
+const LogEntryUserTypeScopedToken LogEntryUserType = "scopedToken"
 
 func (e LogEntryUserType) Validate() error {
-	if e == LogEntryUserTypeUser || e == LogEntryUserTypeExtension {
+	if e == LogEntryUserTypeUser || e == LogEntryUserTypeExtension || e == LogEntryUserTypeScopedToken {
 		return nil
 	}
 	return fmt.Errorf("unexpected value for type %T: %s", e, e)

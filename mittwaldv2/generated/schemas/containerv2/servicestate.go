@@ -28,7 +28,7 @@ import "fmt"
 //        example: {"MYSQL_DATABASE": "my_db", "MYSQL_PASSWORD": "my_password", "MYSQL_ROOT_PASSWORD": "my_root_password", "MYSQL_USER": "my_user"}
 //    "image":
 //        type: "string"
-//        description: "The image to run, in the usual format also used by `docker run` and `docker compose`. When\nthe image is pulled from a private registry, make sure to create the registry first\nusing the `container-create-registry` endpoint (you can push the image later, although\nthe container will remain in a pending state until the image is actually available).\n\nThe appropriate registry is matched by hostname.\n"
+//        description: "The image, in the usual format also used by `docker run` and `docker compose`.\n"
 //        example: "mysql:8.0"
 //    "imageDigest":
 //        type: "string"
@@ -37,14 +37,14 @@ import "fmt"
 //        type: "array"
 //        items:
 //            type: "string"
-//        description: "Exposed ports. Follows the format `<public-port>:<container-port>/<protocol>`. Exposed ports can be accessed from other containers (or managed apps) within the same project. To expose a port publicly, connect it with an ingress resource.\n"
+//        description: "Ports exposed by this container, in the format `<port>/<protocol>` (`<port>` may be a range such as `8000-8010`). Exposed ports can be accessed from containers of the same Stack and from managed apps in the same project, but not from containers of other Stacks, and are not publicly reachable; to expose a port publicly, connect it with an ingress resource.\n"
 //        example: ["3306/tcp"]
 //    "volumes":
 //        type: "array"
 //        items:
 //            type: "string"
-//        description: "Volume mounts for this container. These items always follow the format `<volume>:<mountpoint>`. The `<volume>` may either be a named volume, or a file path in the (always present) project file system (which is shared among containers and managed apps within a project).\n"
-//        example: ["data:/var/lib/mysql:ro", "/home/p-XXXXX/html:/var/www"]
+//        description: "Volume mounts of this container in the format `<source>:<target>[:ro]`, where `<source>` is either the name of a Volume of this Stack or an absolute path in the project file system, and `<target>` is an absolute path inside the container. Read-only mounts are shown with an `:ro` suffix; requests currently cannot create them, but existing Services may contain them.\n"
+//        example: ["data:/var/lib/mysql", "/home/p-XXXXX/html:/var/www"]
 // required:
 //    - "image"
 

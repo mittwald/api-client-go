@@ -36,14 +36,15 @@ import (
 //            - "always"
 //            - "on-failure"
 //            - "unless-stopped"
+//        description: "Restart policy of the container. `unless-stopped` currently behaves like `on-failure`.\n"
 //        example: "always"
 //    "serviceName":
 //        type: "string"
 //        example: "mysql-db"
 //    "shortId":
 //        type: "string"
-//        description: "A short ID of the container. This is a unique identifier for the container within the project, and can be used to reference it in other API calls, or for SSH connections.\n"
-//        example: "c-12e4u6"
+//        description: "A short ID of the container, unique within the project. It can be used for SSH connections. API routes address services by `id`, not by `shortId`.\n"
+//        example: "c-XXXXXX"
 //    "stackId":
 //        type: "string"
 //        format: "uuid"

@@ -15,7 +15,10 @@ package orderv2
 // required:
 //    - "unlockLimit"
 //    - "reservationLimit"
+// description: "LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`."
+// deprecated: true
 
+// LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
 type LeadFyndrOrderPreview struct {
 	ReservationLimit int64 `json:"reservationLimit"`
 	UnlockLimit      int64 `json:"unlockLimit"`

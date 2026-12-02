@@ -199,6 +199,11 @@ type Client interface {
 		req AuthenticateMFARequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*AuthenticateMFAResponse, *http.Response, error)
+	AuthenticatePasskey(
+		ctx context.Context,
+		req AuthenticatePasskeyRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*AuthenticatePasskeyResponse, *http.Response, error)
 	Authenticate(
 		ctx context.Context,
 		req AuthenticateRequest,
@@ -264,6 +269,31 @@ type Client interface {
 		req CreateFeedbackRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*CreateFeedbackResponse, *http.Response, error)
+	CreatePasskeyChallenge(
+		ctx context.Context,
+		req CreatePasskeyChallengeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*signupv2.PasskeyChallenge, *http.Response, error)
+	CreatePasskeyConfirmationChallenge(
+		ctx context.Context,
+		req CreatePasskeyConfirmationChallengeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*signupv2.PasskeyChallenge, *http.Response, error)
+	CreatePasskeyRegistrationChallenge(
+		ctx context.Context,
+		req CreatePasskeyRegistrationChallengeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*CreatePasskeyRegistrationChallengeResponse, *http.Response, error)
+	ListPasskeys(
+		ctx context.Context,
+		req ListPasskeysRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*[]ListPasskeysResponseItem, *http.Response, error)
+	CreatePasskey(
+		ctx context.Context,
+		req CreatePasskeyRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*CreatePasskeyResponse, *http.Response, error)
 	ListSSHKeys(
 		ctx context.Context,
 		req ListSSHKeysRequest,
@@ -287,6 +317,16 @@ type Client interface {
 	DeleteAPIToken(
 		ctx context.Context,
 		req DeleteAPITokenRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
+	DeletePasskey(
+		ctx context.Context,
+		req DeletePasskeyRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
+	UpdatePasskey(
+		ctx context.Context,
+		req UpdatePasskeyRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
 	GetSSHKey(
@@ -1393,6 +1433,8 @@ func (c *clientImpl) RemovePhoneNumber(
 }
 
 // Validate your second factor.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as second factor.
 func (c *clientImpl) AuthenticateMFA(
 	ctx context.Context,
 	req AuthenticateMFARequest,
@@ -1414,6 +1456,40 @@ func (c *clientImpl) AuthenticateMFA(
 	}
 
 	var response AuthenticateMFAResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		// A success status that the spec declares without a response body.
+		if errors.Is(err, io.EOF) {
+			return nil, httpRes, nil
+		}
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Authenticate yourself with a passkey to get an access token.
+//
+// Create the challenge with `POST /passkey-challenges` first.
+func (c *clientImpl) AuthenticatePasskey(
+	ctx context.Context,
+	req AuthenticatePasskeyRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*AuthenticatePasskeyResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response AuthenticatePasskeyResponse
 	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
 		// A success status that the spec declares without a response body.
 		if errors.Is(err, io.EOF) {
@@ -1537,6 +1613,8 @@ func (c *clientImpl) ChangeEmail(
 }
 
 // Change your password.
+//
+// If a second factor is set up, provide either `multiFactorCode` or `passkeyCredential`.
 func (c *clientImpl) ChangePassword(
 	ctx context.Context,
 	req ChangePasswordRequest,
@@ -1565,6 +1643,9 @@ func (c *clientImpl) ChangePassword(
 }
 
 // Get your current multi factor auth status.
+//
+// Describes TOTP only. Passkeys are a second factor as well; `GET /v2/users/self/passkeys` lists them, so
+// `confirmed: false` does not mean that you have no second factor.
 func (c *clientImpl) GetMFAStatus(
 	ctx context.Context,
 	req GetMFAStatusRequest,
@@ -1593,6 +1674,8 @@ func (c *clientImpl) GetMFAStatus(
 }
 
 // Reset RecoveryCodes for MFA.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
 func (c *clientImpl) ResetRecoverycodes(
 	ctx context.Context,
 	req ResetRecoverycodesRequest,
@@ -1649,6 +1732,8 @@ func (c *clientImpl) ConfirmMFA(
 }
 
 // Disable Multi Factor Authentication.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
 func (c *clientImpl) DisableMFA(
 	ctx context.Context,
 	req DisableMFARequest,
@@ -1774,6 +1859,154 @@ func (c *clientImpl) CreateFeedback(
 	}
 
 	var response CreateFeedbackResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Create a challenge for a passkey login.
+//
+// The challenge is bound to the `Origin` header of the request.
+func (c *clientImpl) CreatePasskeyChallenge(
+	ctx context.Context,
+	req CreatePasskeyChallengeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*signupv2.PasskeyChallenge, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response signupv2.PasskeyChallenge
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Create a challenge to confirm an action with a passkey.
+//
+// The challenge is bound to the `Origin` header of the request and can be used once as `passkeyCredential`.
+func (c *clientImpl) CreatePasskeyConfirmationChallenge(
+	ctx context.Context,
+	req CreatePasskeyConfirmationChallengeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*signupv2.PasskeyChallenge, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response signupv2.PasskeyChallenge
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Create a challenge to register a new passkey.
+//
+// Confirm your identity with the password and, if a second factor is set up, with `multiFactorCode` or `passkeyCredential`.
+func (c *clientImpl) CreatePasskeyRegistrationChallenge(
+	ctx context.Context,
+	req CreatePasskeyRegistrationChallengeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*CreatePasskeyRegistrationChallengeResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response CreatePasskeyRegistrationChallengeResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Get your registered passkeys.
+func (c *clientImpl) ListPasskeys(
+	ctx context.Context,
+	req ListPasskeysRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*[]ListPasskeysResponseItem, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response []ListPasskeysResponseItem
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Register a new passkey.
+//
+// Create the challenge with `POST /users/self/passkey-registration-challenges` first.
+func (c *clientImpl) CreatePasskey(
+	ctx context.Context,
+	req CreatePasskeyRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*CreatePasskeyResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response CreatePasskeyResponse
 	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
 		return nil, httpRes, err
 	}
@@ -1912,6 +2145,56 @@ func (c *clientImpl) DeleteAPIToken(
 	return httpRes, nil
 }
 
+// Delete a passkey.
+//
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
+func (c *clientImpl) DeletePasskey(
+	ctx context.Context,
+	req DeletePasskeyRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
+}
+
+// Rename a passkey.
+func (c *clientImpl) UpdatePasskey(
+	ctx context.Context,
+	req UpdatePasskeyRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
+}
+
 // Get a specific stored ssh-key.
 func (c *clientImpl) GetSSHKey(
 	ctx context.Context,
@@ -1989,6 +2272,8 @@ func (c *clientImpl) DeleteSSHKey(
 }
 
 // Delete your account and all your personal data.
+//
+// If a second factor is set up, provide either `multiFactorCode` or `passkeyCredential`.
 func (c *clientImpl) DeleteUser(
 	ctx context.Context,
 	req DeleteUserRequest,
@@ -2692,7 +2977,13 @@ func (c *clientImpl) ResendVerificationEmail(
 	return httpRes, nil
 }
 
-// Check if a password is leaked.
+// Check if a password is leaked. Replaced by `GET` `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+//
+// Deprecated in favor of `GET` `/v2/compromised-password-hashes/ranges/{hashPrefix}`.
+// The replacement answers `text/plain` with `SUFFIX:COUNT` lines separated by CRLF instead of a
+// JSON array, and requires the path parameter to be exactly five hex characters. When the lookup
+// cannot be served, the replacement answers `200` with an empty body (fail open), while this
+// operation answers with an error.
 func (c *clientImpl) SearchedLeakedPasswordsByRange(
 	ctx context.Context,
 	req SearchedLeakedPasswordsByRangeRequest,

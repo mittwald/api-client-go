@@ -17,6 +17,8 @@ import (
 //
 // Reset RecoveryCodes for MFA.
 //
+// Provide either `multiFactorCode` or `passkeyCredential` as proof.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-reset-recoverycodes
 type ResetRecoverycodesRequest struct {

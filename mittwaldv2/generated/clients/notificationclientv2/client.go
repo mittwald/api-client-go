@@ -29,16 +29,21 @@ type Client interface {
 		req NewsletterUnsubscribeUserRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
-	AdjustNotificationMessageTypeSettings(
-		ctx context.Context,
-		req AdjustNotificationMessageTypeSettingsRequest,
-		reqEditors ...func(req *http.Request) error,
-	) (*http.Response, error)
 	CountUnreadNotifications(
 		ctx context.Context,
 		req CountUnreadNotificationsRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*CountUnreadNotificationsResponse, *http.Response, error)
+	GetNotificationSettingsOverrides(
+		ctx context.Context,
+		req GetNotificationSettingsOverridesRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*messagingv2.UserSettingsOverrides, *http.Response, error)
+	DeleteNotificationSettingsOverrides(
+		ctx context.Context,
+		req DeleteNotificationSettingsOverridesRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
 	GetNotificationSettings(
 		ctx context.Context,
 		req GetNotificationSettingsRequest,
@@ -54,6 +59,11 @@ type Client interface {
 		req ReadAllNotificationsRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*ReadAllNotificationsResponse, *http.Response, error)
+	UpdateNotificationSettingsOverrideForMessageType(
+		ctx context.Context,
+		req UpdateNotificationSettingsOverrideForMessageTypeRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
 	UpdateNotificationStatus(
 		ctx context.Context,
 		req UpdateNotificationStatusRequest,
@@ -148,34 +158,11 @@ func (c *clientImpl) NewsletterUnsubscribeUser(
 	return httpRes, nil
 }
 
-// Adjust notification settings for message type.
-func (c *clientImpl) AdjustNotificationMessageTypeSettings(
-	ctx context.Context,
-	req AdjustNotificationMessageTypeSettingsRequest,
-	reqEditors ...func(req *http.Request) error,
-) (*http.Response, error) {
-	httpReq, err := req.BuildRequest(reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-
-	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
-	if err != nil {
-		return httpRes, err
-	}
-
-	if httpRes.StatusCode >= 400 {
-		err := httperr.ErrFromResponse(httpRes)
-		return httpRes, err
-	}
-
-	return httpRes, nil
-}
-
 // Get the counts for unread notifications of the user.
 //
 // The user is determined by the access token used.
 // Lighter weight route instead of getting all unread notifications and count yourself.
+// The counts are computed from at most 500 unread notifications.
 func (c *clientImpl) CountUnreadNotifications(
 	ctx context.Context,
 	req CountUnreadNotificationsRequest,
@@ -201,6 +188,63 @@ func (c *clientImpl) CountUnreadNotifications(
 		return nil, httpRes, err
 	}
 	return &response, httpRes, nil
+}
+
+// Get the notification settings the executing user adjusted.
+//
+// Only channels the user explicitly chose a value for are listed, and every one of them is editable.
+// Message types and channels that are not listed follow the default from `GET /v2/notification-settings`.
+func (c *clientImpl) GetNotificationSettingsOverrides(
+	ctx context.Context,
+	req GetNotificationSettingsOverridesRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*messagingv2.UserSettingsOverrides, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response messagingv2.UserSettingsOverrides
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Delete all notification settings overrides.
+//
+// Removes all of the executing user's adjusted channel settings, so every message type uses its default channels again.
+func (c *clientImpl) DeleteNotificationSettingsOverrides(
+	ctx context.Context,
+	req DeleteNotificationSettingsOverridesRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
 }
 
 // Get notification settings for a user.
@@ -291,6 +335,30 @@ func (c *clientImpl) ReadAllNotifications(
 		return nil, httpRes, err
 	}
 	return &response, httpRes, nil
+}
+
+// Update the notification settings override of a message type.
+func (c *clientImpl) UpdateNotificationSettingsOverrideForMessageType(
+	ctx context.Context,
+	req UpdateNotificationSettingsOverrideForMessageTypeRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
 }
 
 // Update a notification's read status.

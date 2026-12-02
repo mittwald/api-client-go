@@ -17,6 +17,9 @@ import (
 //
 // Delete your account and all your personal data.
 //
+// If a second factor is set up, provide either `multiFactorCode` or
+// `passkeyCredential`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-delete-user
 type DeleteUserRequest struct {
 	Body DeleteUserRequestBody

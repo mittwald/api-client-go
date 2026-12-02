@@ -10,11 +10,41 @@ import "fmt"
 // properties:
 //    "dataSource":
 //        type: "string"
+//    "dataType":
+//        type: "string"
+//        enum:
+//            - "text"
+//            - "boolean"
+//            - "consent"
+//            - "select"
+//        description: "How the installer renders the input. Missing means text."
 //    "defaultValue":
 //        type: "string"
+//    "description": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
+//    "errorMessage": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
+//    "format":
+//        type: "string"
+//        enum:
+//            - "email"
+//            - "password"
+//            - "url"
+//            - "textarea"
+//        description: "Input format of a text input."
 //    "label": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //    "name":
 //        type: "string"
+//    "options":
+//        type: "array"
+//        items:
+//            type: "object"
+//            properties:
+//                "label": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
+//                "value":
+//                    type: "string"
+//            required:
+//                - "value"
+//                - "label"
+//        description: "Options of a select input; their values match the enum of the validation schema."
 //    "positionMeta":
 //        type: "object"
 //        properties:
@@ -28,15 +58,21 @@ import "fmt"
 //        type: "boolean"
 //    "validationSchema":
 //        type: "string"
+//        description: "JSON schema the value is validated against; values are always strings."
 // required:
 //    - "name"
 //    - "required"
 
 type TemplateUserInputsItem struct {
 	DataSource       *string                             `json:"dataSource,omitempty"`
+	DataType         *TemplateUserInputsItemDataType     `json:"dataType,omitempty"`
 	DefaultValue     *string                             `json:"defaultValue,omitempty"`
+	Description      *TemplateTranslatedString           `json:"description,omitempty"`
+	ErrorMessage     *TemplateTranslatedString           `json:"errorMessage,omitempty"`
+	Format           *TemplateUserInputsItemFormat       `json:"format,omitempty"`
 	Label            *TemplateTranslatedString           `json:"label,omitempty"`
 	Name             string                              `json:"name"`
+	Options          []TemplateUserInputsItemOptionsItem `json:"options,omitempty"`
 	PositionMeta     *TemplateUserInputsItemPositionMeta `json:"positionMeta,omitempty"`
 	Required         bool                                `json:"required"`
 	ValidationSchema *string                             `json:"validationSchema,omitempty"`
@@ -44,12 +80,59 @@ type TemplateUserInputsItem struct {
 
 func (o *TemplateUserInputsItem) Validate() error {
 	if err := func() error {
+		if o.DataType == nil {
+			return nil
+		}
+		return o.DataType.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property dataType: %w", err)
+	}
+	if err := func() error {
+		if o.Description == nil {
+			return nil
+		}
+		return o.Description.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property description: %w", err)
+	}
+	if err := func() error {
+		if o.ErrorMessage == nil {
+			return nil
+		}
+		return o.ErrorMessage.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property errorMessage: %w", err)
+	}
+	if err := func() error {
+		if o.Format == nil {
+			return nil
+		}
+		return o.Format.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property format: %w", err)
+	}
+	if err := func() error {
 		if o.Label == nil {
 			return nil
 		}
 		return o.Label.Validate()
 	}(); err != nil {
 		return fmt.Errorf("invalid property label: %w", err)
+	}
+	if err := func() error {
+		if o.Options == nil {
+			return nil
+		}
+		return func() error {
+			for i := range o.Options {
+				if err := o.Options[i].Validate(); err != nil {
+					return fmt.Errorf("item %d is invalid %w", i, err)
+				}
+			}
+			return nil
+		}()
+	}(); err != nil {
+		return fmt.Errorf("invalid property options: %w", err)
 	}
 	if err := func() error {
 		if o.PositionMeta == nil {

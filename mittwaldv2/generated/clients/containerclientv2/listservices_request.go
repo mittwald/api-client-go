@@ -21,8 +21,14 @@ import (
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-services
 type ListServicesRequest struct {
-	ProjectID        string
-	StackID          *string
+	ProjectID string
+	StackID   *string
+	// Status of a Service. `creating`: the Service was declared and has not reported a
+	// status yet. `starting`: the container is being started. `running`: the container
+	// is ready. `stopping`: the container is being stopped or terminated. `stopped`:
+	// the container was stopped or has exited. `error`: the container or its image is
+	// in an error state; see the Service's `message` for details. `unspecified`: the
+	// cluster currently reports no decisive condition for the container.
 	Status           *containerv2.ServiceStatus
 	RequiresRecreate *bool
 	SearchTerm       *string

@@ -14,7 +14,7 @@ import (
 var _ = Describe("ChangePasswordRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"multiFactorCode\":\"123456\",\"newPassword\":\"string\",\"oldPassword\":\"string\"}")
+			exampleJSON := []byte("{\"multiFactorCode\":\"123456\",\"newPassword\":\"string\",\"oldPassword\":\"string\",\"passkeyCredential\":{\"challengeId\":\"6a1f0b1e-7d0c-4a43-9c1f-4f6c9b0f7a11\",\"credential\":{\"authenticatorAttachment\":\"platform\",\"clientExtensionResults\":{},\"id\":\"AN29uP9UVfVZ1X0WLKg3zA\",\"rawId\":\"AN29uP9UVfVZ1X0WLKg3zA\",\"response\":{\"authenticatorData\":\"string\",\"clientDataJSON\":\"string\",\"signature\":\"string\",\"userHandle\":\"string\"},\"type\":\"public-key\"}}}")
 
 			sut := userclientv2.ChangePasswordRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

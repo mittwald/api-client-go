@@ -2,6 +2,7 @@ package mittwaldv2
 
 import (
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/aihostingclientv2"
+	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/aissistantclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/appclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/articleclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/backupclientv2"
@@ -13,7 +14,7 @@ import (
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/databaseclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/domainclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/fileclientv2"
-	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/leadfyndrclientv2"
+	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/hibpclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/licenseclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/mailclientv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/clients/marketplaceclientv2"
@@ -53,9 +54,10 @@ type Client interface {
 	Relocation() relocationclientv2.Client
 	Marketplace() marketplaceclientv2.Client
 	Misc() miscclientv2.Client
-	LeadFyndr() leadfyndrclientv2.Client
 	AIHosting() aihostingclientv2.Client
+	AIssistant() aissistantclientv2.Client
 	License() licenseclientv2.Client
+	Hibp() hibpclientv2.Client
 }
 type clientImpl struct {
 	client httpclient.RequestRunner
@@ -149,14 +151,18 @@ func (c *clientImpl) Misc() miscclientv2.Client {
 	return miscclientv2.NewClient(c.client)
 }
 
-func (c *clientImpl) LeadFyndr() leadfyndrclientv2.Client {
-	return leadfyndrclientv2.NewClient(c.client)
-}
-
 func (c *clientImpl) AIHosting() aihostingclientv2.Client {
 	return aihostingclientv2.NewClient(c.client)
 }
 
+func (c *clientImpl) AIssistant() aissistantclientv2.Client {
+	return aissistantclientv2.NewClient(c.client)
+}
+
 func (c *clientImpl) License() licenseclientv2.Client {
 	return licenseclientv2.NewClient(c.client)
+}
+
+func (c *clientImpl) Hibp() hibpclientv2.Client {
+	return hibpclientv2.NewClient(c.client)
 }

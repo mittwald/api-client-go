@@ -17,6 +17,10 @@ import (
 //
 // Update the password for a MailAddress.
 //
+// Where the stage has a leak check configured, a password that is known from a
+// data leak is rejected with 400 (`ValidationError`, `context.invalid:
+// password_leaked`); the check fails open when the leak service does not answer.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-mail-address-password
 type UpdateMailAddressPasswordRequest struct {

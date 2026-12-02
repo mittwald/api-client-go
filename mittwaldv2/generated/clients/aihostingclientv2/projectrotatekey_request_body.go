@@ -9,7 +9,7 @@ package aihostingclientv2
 //    "gracePeriod":
 //        type: "string"
 //        pattern: "^\\d+[smhd]$"
-//        description: "How long the old secret keeps working alongside the new one, as a number followed by s, m, h or d. Omit to invalidate the old secret immediately."
+//        description: "How long the old secret keeps working alongside the new one, as a number followed by s, m, h or d, at most 7d. Omit to invalidate the old secret immediately."
 //        example: "24h"
 // description: ProjectRotateKeyRequestBody models the JSON body of a 'ai-hosting-project-rotate-key' request
 

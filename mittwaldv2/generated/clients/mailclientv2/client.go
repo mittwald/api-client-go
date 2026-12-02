@@ -242,7 +242,7 @@ func (c *clientImpl) DeprecatedUpdateDescription(
 
 // Update the password for a specific deliverybox
 //
-// This operation is deprecated. Use the PATCH v2/delivery-boxes/{deliveryBoxId}/password endpoint instead.
+// This operation is deprecated. Use the PATCH v2/delivery-boxes/{deliveryBoxId}/password endpoint instead. Where the stage has a leak check configured, a password that is known from a data leak is rejected with 400 (`ValidationError`, `context.invalid: password_leaked`); the check fails open when the leak service does not answer.
 func (c *clientImpl) DeprecatedUpdatePassword(
 	ctx context.Context,
 	req DeprecatedUpdatePasswordRequest,
@@ -472,7 +472,7 @@ func (c *clientImpl) UpdateMailAddressForwardAddresses(
 
 // Update the password for a MailAddress.
 //
-// This operation is deprecated. Use the PATCH v2/mail-addresses/{mailAddressId}/password endpoint instead.
+// This operation is deprecated. Use the PATCH v2/mail-addresses/{mailAddressId}/password endpoint instead. Where the stage has a leak check configured, a password that is known from a data leak is rejected with 400 (`ValidationError`, `context.invalid: password_leaked`); the check fails open when the leak service does not answer.
 func (c *clientImpl) DeprecatedUpdateMailAddressPassword(
 	ctx context.Context,
 	req DeprecatedUpdateMailAddressPasswordRequest,
@@ -497,6 +497,8 @@ func (c *clientImpl) DeprecatedUpdateMailAddressPassword(
 }
 
 // Update the password for a MailAddress.
+//
+// Where the stage has a leak check configured, a password that is known from a data leak is rejected with 400 (`ValidationError`, `context.invalid: password_leaked`); the check fails open when the leak service does not answer.
 func (c *clientImpl) UpdateMailAddressPassword(
 	ctx context.Context,
 	req UpdateMailAddressPasswordRequest,
@@ -699,6 +701,8 @@ func (c *clientImpl) ListDeliveryBoxes(
 }
 
 // Create a DeliveryBox.
+//
+// Where the stage has a leak check configured, a password that is known from a data leak is rejected with 400 (`ValidationError`, `context.invalid: password_leaked`); the check fails open when the leak service does not answer.
 func (c *clientImpl) CreateDeliverybox(
 	ctx context.Context,
 	req CreateDeliveryboxRequest,
@@ -755,6 +759,8 @@ func (c *clientImpl) ListMailAddresses(
 }
 
 // Create a MailAddress.
+//
+// Where the stage has a leak check configured, a mailbox password that is known from a data leak is rejected with 400 (`ValidationError`, `context.invalid: password_leaked`); the check fails open when the leak service does not answer.
 func (c *clientImpl) CreateMailAddress(
 	ctx context.Context,
 	req CreateMailAddressRequest,
@@ -1125,6 +1131,8 @@ func (c *clientImpl) UpdateDeliveryBoxDescription(
 }
 
 // Update the password of a DeliveryBox.
+//
+// Where the stage has a leak check configured, a password that is known from a data leak is rejected with 400 (`ValidationError`, `context.invalid: password_leaked`); the check fails open when the leak service does not answer.
 func (c *clientImpl) UpdateDeliveryBoxPassword(
 	ctx context.Context,
 	req UpdateDeliveryBoxPasswordRequest,

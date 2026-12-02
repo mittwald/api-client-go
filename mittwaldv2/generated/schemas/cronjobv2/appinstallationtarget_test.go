@@ -14,7 +14,7 @@ import (
 var _ = Describe("AppInstallationTarget", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"appInstallationId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"destination\":{\"url\":\"https://mydomain.com\"}}")
+			exampleJSON := []byte("{\"appInstallationId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"destination\":{\"failOnHttpError\":true,\"followRedirects\":true,\"headers\":[{\"name\":\"X-Cron-Source\",\"value\":\"nightly\"}],\"hideProgress\":true,\"method\":\"GET\",\"showResponseHeaders\":true,\"url\":\"https://mydomain.com\"}}")
 
 			sut := cronjobv2.AppInstallationTarget{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

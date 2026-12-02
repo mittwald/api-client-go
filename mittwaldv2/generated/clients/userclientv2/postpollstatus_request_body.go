@@ -16,6 +16,7 @@ import "fmt"
 //            - "ignored"
 //    "userId":
 //        type: "string"
+//        format: "uuid"
 // required:
 //    - "userId"
 //    - "status"

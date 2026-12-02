@@ -12,6 +12,7 @@ import (
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/membershipv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/projectv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/storagespacev2"
+	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/usagemetricsv2"
 	"github.com/mittwald/api-client-go/pkg/httpclient"
 	"github.com/mittwald/api-client-go/pkg/httperr"
 )
@@ -22,6 +23,11 @@ type Client interface {
 		req DeprecatedLeaveProjectRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
+	DeprecatedMetricsPassthrough(
+		ctx context.Context,
+		req DeprecatedMetricsPassthroughRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*map[string]any, *http.Response, error)
 	DeprecatedUpdateProjectDescription(
 		ctx context.Context,
 		req DeprecatedUpdateProjectDescriptionRequest,
@@ -137,6 +143,16 @@ type Client interface {
 		req GetSelfMembershipForProjectRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*membershipv2.ProjectMembership, *http.Response, error)
+	GetServerUsageMetricsBreakdown(
+		ctx context.Context,
+		req GetServerUsageMetricsBreakdownRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*usagemetricsv2.GetServerUsageBreakdownResponse, *http.Response, error)
+	GetServerUsageMetrics(
+		ctx context.Context,
+		req GetServerUsageMetricsRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*usagemetricsv2.GetUsageResponse, *http.Response, error)
 	GetServer(
 		ctx context.Context,
 		req GetServerRequest,
@@ -147,6 +163,16 @@ type Client interface {
 		req UpdateServerRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
+	GetUsageMetricsBreakdown(
+		ctx context.Context,
+		req GetUsageMetricsBreakdownRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*usagemetricsv2.GetProjectUsageBreakdownResponse, *http.Response, error)
+	GetUsageMetrics(
+		ctx context.Context,
+		req GetUsageMetricsRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*usagemetricsv2.GetUsageResponse, *http.Response, error)
 	ListCustomerProjects(
 		ctx context.Context,
 		req ListCustomerProjectsRequest,
@@ -240,6 +266,38 @@ func (c *clientImpl) DeprecatedLeaveProject(
 	}
 
 	return httpRes, nil
+}
+
+// Removed metrics passthrough; use the usage-metrics routes instead.
+//
+// This route used to proxy the metrics Grafana and no longer serves data. Every authenticated request answers `410 Gone`.
+// Use `GET /v2/projects/{projectId}/usage-metrics`, `GET /v2/projects/{projectId}/usage-metrics/breakdown`,
+// `GET /v2/servers/{serverId}/usage-metrics` or `GET /v2/servers/{serverId}/usage-metrics/breakdown` instead.
+func (c *clientImpl) DeprecatedMetricsPassthrough(
+	ctx context.Context,
+	req DeprecatedMetricsPassthroughRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*map[string]any, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response map[string]any
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
 }
 
 // Update a Project's description.
@@ -842,6 +900,62 @@ func (c *clientImpl) GetSelfMembershipForProject(
 	return &response, httpRes, nil
 }
 
+// Get a usage-metrics breakdown for a server.
+func (c *clientImpl) GetServerUsageMetricsBreakdown(
+	ctx context.Context,
+	req GetServerUsageMetricsBreakdownRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*usagemetricsv2.GetServerUsageBreakdownResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response usagemetricsv2.GetServerUsageBreakdownResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Get usage metrics for a server.
+func (c *clientImpl) GetServerUsageMetrics(
+	ctx context.Context,
+	req GetServerUsageMetricsRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*usagemetricsv2.GetUsageResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response usagemetricsv2.GetUsageResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
 // Get a Server.
 func (c *clientImpl) GetServer(
 	ctx context.Context,
@@ -892,6 +1006,62 @@ func (c *clientImpl) UpdateServer(
 	}
 
 	return httpRes, nil
+}
+
+// Get a usage-metrics breakdown for a project.
+func (c *clientImpl) GetUsageMetricsBreakdown(
+	ctx context.Context,
+	req GetUsageMetricsBreakdownRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*usagemetricsv2.GetProjectUsageBreakdownResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response usagemetricsv2.GetProjectUsageBreakdownResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Get usage metrics for a project.
+func (c *clientImpl) GetUsageMetrics(
+	ctx context.Context,
+	req GetUsageMetricsRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*usagemetricsv2.GetUsageResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response usagemetricsv2.GetUsageResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
 }
 
 // List Projects belonging to a Customer.

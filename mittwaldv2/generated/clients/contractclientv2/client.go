@@ -61,11 +61,6 @@ type Client interface {
 		req GetDetailOfContractByDomainRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*contractv2.Contract, *http.Response, error)
-	GetDetailOfContractByLeadFyndr(
-		ctx context.Context,
-		req GetDetailOfContractByLeadFyndrRequest,
-		reqEditors ...func(req *http.Request) error,
-	) (*contractv2.Contract, *http.Response, error)
 	GetDetailOfContractByLicense(
 		ctx context.Context,
 		req GetDetailOfContractByLicenseRequest,
@@ -104,6 +99,11 @@ type Client interface {
 	DeprecatedGetDetailOfContractByAIHosting(
 		ctx context.Context,
 		req DeprecatedGetDetailOfContractByAIHostingRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*contractv2.Contract, *http.Response, error)
+	DeprecatedGetDetailOfContractByLeadFyndr(
+		ctx context.Context,
+		req DeprecatedGetDetailOfContractByLeadFyndrRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*contractv2.Contract, *http.Response, error)
 	DeprecatedGetNextTerminationDateForItem(
@@ -442,34 +442,6 @@ func (c *clientImpl) GetDetailOfContractByDomain(
 	return &response, httpRes, nil
 }
 
-// Return the Contract for the given LeadFyndrProfile.
-func (c *clientImpl) GetDetailOfContractByLeadFyndr(
-	ctx context.Context,
-	req GetDetailOfContractByLeadFyndrRequest,
-	reqEditors ...func(req *http.Request) error,
-) (*contractv2.Contract, *http.Response, error) {
-	httpReq, err := req.BuildRequest(reqEditors...)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
-	if err != nil {
-		return nil, httpRes, err
-	}
-
-	if httpRes.StatusCode >= 400 {
-		err := httperr.ErrFromResponse(httpRes)
-		return nil, httpRes, err
-	}
-
-	var response contractv2.Contract
-	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
-		return nil, httpRes, err
-	}
-	return &response, httpRes, nil
-}
-
 // Return the Contract for the given License.
 func (c *clientImpl) GetDetailOfContractByLicense(
 	ctx context.Context,
@@ -673,6 +645,36 @@ func (c *clientImpl) ListContracts(
 func (c *clientImpl) DeprecatedGetDetailOfContractByAIHosting(
 	ctx context.Context,
 	req DeprecatedGetDetailOfContractByAIHostingRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*contractv2.Contract, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response contractv2.Contract
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Return the Contract for the given LeadFyndrProfile.
+//
+// This route is deprecated. The product was discontinued.
+func (c *clientImpl) DeprecatedGetDetailOfContractByLeadFyndr(
+	ctx context.Context,
+	req DeprecatedGetDetailOfContractByLeadFyndrRequest,
 	reqEditors ...func(req *http.Request) error,
 ) (*contractv2.Contract, *http.Response, error) {
 	httpReq, err := req.BuildRequest(reqEditors...)
