@@ -11,7 +11,10 @@ package orderv2
 //        example: 7900
 // required:
 //    - "totalPrice"
+// description: "LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`."
+// deprecated: true
 
+// LeadFyndr is discontinued and can no longer be ordered or changed. Requests fail with `LeadFyndrDiscontinued`.
 type LeadFyndrOrderPreviewResponse struct {
 	TotalPrice float64 `json:"totalPrice"`
 }

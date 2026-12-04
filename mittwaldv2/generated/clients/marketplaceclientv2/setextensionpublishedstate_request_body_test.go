@@ -14,7 +14,7 @@ import (
 var _ = Describe("SetExtensionPublishedStateRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"published\":true,\"reason\":\"string\"}")
+			exampleJSON := []byte("{\"disableAllInstances\":true,\"published\":true,\"reason\":\"string\"}")
 
 			sut := marketplaceclientv2.SetExtensionPublishedStateRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

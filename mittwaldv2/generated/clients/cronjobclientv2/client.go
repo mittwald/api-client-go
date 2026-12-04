@@ -69,6 +69,16 @@ type Client interface {
 		req DeprecatedUpdateCronjobAppIDRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
+	ResendNotificationEmailVerification(
+		ctx context.Context,
+		req ResendNotificationEmailVerificationRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
+	VerifyNotificationEmail(
+		ctx context.Context,
+		req VerifyNotificationEmailRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
 }
 type clientImpl struct {
 	client httpclient.RequestRunner
@@ -354,6 +364,58 @@ func (c *clientImpl) DeprecatedReplaceCronjobAppInstallationID(
 func (c *clientImpl) DeprecatedUpdateCronjobAppID(
 	ctx context.Context,
 	req DeprecatedUpdateCronjobAppIDRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
+}
+
+// Resend the verification mail for the notification email of a Cronjob.
+//
+// Sends a new verification mail to the pending notification email. The link of the previous mail stops working. A new mail can be requested 10 minutes after the previous one at the earliest; earlier requests are answered with 429.
+func (c *clientImpl) ResendNotificationEmailVerification(
+	ctx context.Context,
+	req ResendNotificationEmailVerificationRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
+}
+
+// Confirm the notification email of a Cronjob.
+//
+// Confirms a pending notification email with the token from the verification mail. Afterwards failed executions are reported to this address. Callable without authentication; the token is the authorization.
+func (c *clientImpl) VerifyNotificationEmail(
+	ctx context.Context,
+	req VerifyNotificationEmailRequest,
 	reqEditors ...func(req *http.Request) error,
 ) (*http.Response, error) {
 	httpReq, err := req.BuildRequest(reqEditors...)

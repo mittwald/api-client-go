@@ -13,12 +13,21 @@ import (
 
 var _ = Describe("InitMFAResponse", func() {
 	When("unmarshaling from JSON", func() {
-		It("should unmarshal", func() {
+		It("should unmarshal into AlternativeInitMFAOKResponse", func() {
 			exampleJSON := []byte("{\"barcode\":\"string\",\"url\":\"otpauth://totp/mStudio:test@gmail.com?algorithm=SHA1\\u0026digits=6\\u0026issuer=mStudio\\u0026period=30\\u0026secret=HTXT7KJFVNAJUPYWQRWMNVQE5AF5YZI2\"}")
 
 			sut := userclientv2.InitMFAResponse{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
 			Expect(sut.Validate()).To(Succeed())
+			Expect(sut.AlternativeInitMFAOKResponse).NotTo(BeNil())
+		})
+		It("should unmarshal into AlternativeInitMFAAcceptedResponse", func() {
+			exampleJSON := []byte("null")
+
+			sut := userclientv2.InitMFAResponse{}
+			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
+			Expect(sut.Validate()).To(Succeed())
+			Expect(sut.AlternativeInitMFAAcceptedResponse).NotTo(BeNil())
 		})
 	})
 })

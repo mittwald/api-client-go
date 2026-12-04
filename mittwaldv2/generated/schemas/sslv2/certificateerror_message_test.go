@@ -157,5 +157,13 @@ var _ = Describe("CertificateErrorMessage", func() {
 			Expect(sut.Validate()).To(Succeed())
 			Expect(sut.AlternativeCertificateErrorMessageAlternative18).NotTo(BeNil())
 		})
+		It("should unmarshal into AlternativeCertificateErrorMessageAlternative19", func() {
+			exampleJSON := []byte("\"private_key_is_certificate\"")
+
+			sut := sslv2.CertificateErrorMessage{}
+			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
+			Expect(sut.Validate()).To(Succeed())
+			Expect(sut.AlternativeCertificateErrorMessageAlternative19).NotTo(BeNil())
+		})
 	})
 })

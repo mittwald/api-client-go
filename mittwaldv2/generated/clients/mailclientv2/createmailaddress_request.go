@@ -17,6 +17,10 @@ import (
 //
 // Create a MailAddress.
 //
+// Where the stage has a leak check configured, a mailbox password that is known
+// from a data leak is rejected with 400 (`ValidationError`, `context.invalid:
+// password_leaked`); the check fails open when the leak service does not answer.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-create-mail-address
 type CreateMailAddressRequest struct {

@@ -82,6 +82,10 @@ import "fmt"
 //              enum:
 //                - "unknown"
 //              description: "An unknown error occurred."
+//            - type: "string"
+//              enum:
+//                - "private_key_is_certificate"
+//              description: "A certificate was provided instead of a private key."
 // required:
 //    - "message"
 

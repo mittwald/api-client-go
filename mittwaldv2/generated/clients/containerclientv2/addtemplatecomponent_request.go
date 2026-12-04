@@ -19,6 +19,11 @@ import (
 //
 // Add a template component to a Stack.
 //
+// Adds the Services and Volumes of a Container Template of type `component` to the
+// Stack. Returns `400` if the Template is not of type `component` or the user
+// inputs are invalid, `404` if the Template does not exist, and `412` while a
+// template installation of the Stack is still in progress.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-add-template-component
 type AddTemplateComponentRequest struct {

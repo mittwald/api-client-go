@@ -105,6 +105,11 @@ type Client interface {
 		req RotateSecretForExtensionInstanceRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*RotateSecretForExtensionInstanceResponse, *http.Response, error)
+	DeprecatedDryRunWebhook(
+		ctx context.Context,
+		req DeprecatedDryRunWebhookRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*DeprecatedDryRunWebhookResponse, *http.Response, error)
 	AuthenticateInstance(
 		ctx context.Context,
 		req AuthenticateInstanceRequest,
@@ -200,11 +205,6 @@ type Client interface {
 		req DisableExtensionInstanceRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
-	DryRunWebhook(
-		ctx context.Context,
-		req DryRunWebhookRequest,
-		reqEditors ...func(req *http.Request) error,
-	) (*DryRunWebhookResponse, *http.Response, error)
 	EnableExtensionInstance(
 		ctx context.Context,
 		req EnableExtensionInstanceRequest,
@@ -853,6 +853,36 @@ func (c *clientImpl) RotateSecretForExtensionInstance(
 	return &response, httpRes, nil
 }
 
+// Dry run a webhook with random or given values.
+//
+// Do not call /v2/contributors/{contributorId}/extensions/{extensionId}/extension-instances/{extensionInstanceId}/actions/dry-run/{webhookKind}. This feature is deactivated.
+func (c *clientImpl) DeprecatedDryRunWebhook(
+	ctx context.Context,
+	req DeprecatedDryRunWebhookRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*DeprecatedDryRunWebhookResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response DeprecatedDryRunWebhookResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
 // Authenticate your external application using the extensionInstanceSecret.
 func (c *clientImpl) AuthenticateInstance(
 	ctx context.Context,
@@ -1371,34 +1401,6 @@ func (c *clientImpl) DisableExtensionInstance(
 	}
 
 	return httpRes, nil
-}
-
-// Dry run a webhook with random or given values.
-func (c *clientImpl) DryRunWebhook(
-	ctx context.Context,
-	req DryRunWebhookRequest,
-	reqEditors ...func(req *http.Request) error,
-) (*DryRunWebhookResponse, *http.Response, error) {
-	httpReq, err := req.BuildRequest(reqEditors...)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
-	if err != nil {
-		return nil, httpRes, err
-	}
-
-	if httpRes.StatusCode >= 400 {
-		err := httperr.ErrFromResponse(httpRes)
-		return nil, httpRes, err
-	}
-
-	var response DryRunWebhookResponse
-	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
-		return nil, httpRes, err
-	}
-	return &response, httpRes, nil
 }
 
 // Enable an ExtensionInstance.

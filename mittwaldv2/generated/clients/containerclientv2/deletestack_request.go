@@ -15,6 +15,11 @@ import (
 //
 // Delete a Stack.
 //
+// Deletes the Stack including all of its Services and Volumes. **The data stored
+// in the Stack's Volumes is deleted permanently.** Files in the project file
+// system that are bind-mounted into Services are not affected. To keep a Volume's
+// data, back it up before deleting the Stack.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-delete-stack
 type DeleteStackRequest struct {

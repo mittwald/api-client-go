@@ -14,7 +14,7 @@ import (
 var _ = Describe("CronjobUrl", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"url\":\"https://mydomain.com\"}")
+			exampleJSON := []byte("{\"failOnHttpError\":true,\"followRedirects\":true,\"headers\":[{\"name\":\"X-Cron-Source\",\"value\":\"nightly\"}],\"hideProgress\":true,\"method\":\"GET\",\"showResponseHeaders\":true,\"url\":\"https://mydomain.com\"}")
 
 			sut := cronjobv2.CronjobUrl{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

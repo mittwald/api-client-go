@@ -111,6 +111,31 @@ import (
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.BackupDeleted"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.GenericAction"}
 //    "aggregate": {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.AggregateReference"}
+//    "credential":
+//        type: "object"
+//        properties:
+//            "apiTokenName":
+//                type: "string"
+//                description: "Last known name of the API token, including removed or expired tokens."
+//            "id":
+//                type: "string"
+//            "kind":
+//                type: "string"
+//                enum:
+//                    - "unknown"
+//                    - "userSession"
+//                    - "apiToken"
+//                    - "scopedToken"
+//                    - "extensionInstance"
+//                    - "extensionSession"
+//                    - "serviceToken"
+//                    - "atrek"
+//                    - "classicIdentity"
+//        required:
+//            - "kind"
+//            - "id"
+//        description: "Credential used to execute the action. Null for historical events or actions without\nrequest credentials. Clients must treat unknown kind values like unknown.\n"
+//        nullable: true
 //    "dateTime":
 //        type: "string"
 //        format: "date-time"
@@ -138,6 +163,7 @@ import (
 type LogEntry struct {
 	Action       any                   `json:"action"`
 	Aggregate    AggregateReference    `json:"aggregate"`
+	Credential   *LogEntryCredential   `json:"credential,omitempty"`
 	DateTime     time.Time             `json:"dateTime"`
 	Impersonator *LogEntryImpersonator `json:"impersonator,omitempty"`
 	User         *LogEntryUser         `json:"user,omitempty"`
@@ -146,6 +172,14 @@ type LogEntry struct {
 func (o *LogEntry) Validate() error {
 	if err := o.Aggregate.Validate(); err != nil {
 		return fmt.Errorf("invalid property aggregate: %w", err)
+	}
+	if err := func() error {
+		if o.Credential == nil {
+			return nil
+		}
+		return o.Credential.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property credential: %w", err)
 	}
 	if err := func() error {
 		if o.Impersonator == nil {

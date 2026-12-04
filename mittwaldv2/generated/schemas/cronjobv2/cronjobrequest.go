@@ -22,6 +22,7 @@ import "fmt"
 //    "concurrencyPolicy": {"$ref": "#/components/schemas/de.mittwald.v1.cronjob.ConcurrencyPolicy"}
 //    "description":
 //        type: "string"
+//        maxLength: 80
 //        example: "i am a cronjob"
 //    "destination":
 //        oneOf:

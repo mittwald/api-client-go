@@ -14,7 +14,10 @@ import "fmt"
 //    - "creating"
 //    - "starting"
 //    - "stopping"
+//    - "unspecified"
+// description: "Status of a Service. `creating`: the Service was declared and has not reported a status yet. `starting`: the container is being started. `running`: the container is ready. `stopping`: the container is being stopped or terminated. `stopped`: the container was stopped or has exited. `error`: the container or its image is in an error state; see the Service's `message` for details. `unspecified`: the cluster currently reports no decisive condition for the container.\n"
 
+// Status of a Service. `creating`: the Service was declared and has not reported a status yet. `starting`: the container is being started. `running`: the container is ready. `stopping`: the container is being stopped or terminated. `stopped`: the container was stopped or has exited. `error`: the container or its image is in an error state; see the Service's `message` for details. `unspecified`: the cluster currently reports no decisive condition for the container.
 type ServiceStatus string
 
 const ServiceStatusRunning ServiceStatus = "running"
@@ -23,9 +26,10 @@ const ServiceStatusError ServiceStatus = "error"
 const ServiceStatusCreating ServiceStatus = "creating"
 const ServiceStatusStarting ServiceStatus = "starting"
 const ServiceStatusStopping ServiceStatus = "stopping"
+const ServiceStatusUnspecified ServiceStatus = "unspecified"
 
 func (e ServiceStatus) Validate() error {
-	if e == ServiceStatusRunning || e == ServiceStatusStopped || e == ServiceStatusError || e == ServiceStatusCreating || e == ServiceStatusStarting || e == ServiceStatusStopping {
+	if e == ServiceStatusRunning || e == ServiceStatusStopped || e == ServiceStatusError || e == ServiceStatusCreating || e == ServiceStatusStarting || e == ServiceStatusStopping || e == ServiceStatusUnspecified {
 		return nil
 	}
 	return fmt.Errorf("unexpected value for type %T: %s", e, e)
