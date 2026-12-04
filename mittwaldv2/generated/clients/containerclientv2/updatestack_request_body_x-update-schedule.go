@@ -8,18 +8,21 @@ package containerclientv2
 // properties:
 //    "cron":
 //        type: "string"
-//        example: "* * * * *"
+//        description: "Cron expression with five fields (minute, hour, day of month, month, day of week)."
+//        example: "0 3 * * *"
 //    "timezone":
 //        type: "string"
-//        description: "Valid timezones can be retrieved via GET /v2/time-zones"
+//        description: "IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`."
 //        example: "Europe/Berlin"
 // required:
 //    - "cron"
-// description: "Schedule for automatic image updates of this stack. Set to `null` to remove the\nschedule; omit the property to leave it unchanged.\n"
+// description: "Schedule for automatic image updates of this stack. At each scheduled time, the image of\nevery Service is pulled like with `POST /v2/stacks/{stackId}/services/{serviceId}/actions/pull`,\nso Services with a new image digest are recreated. Set to `null` to remove the schedule; omit\nthe property to leave it unchanged.\n"
 // nullable: true
 
-// Schedule for automatic image updates of this stack. Set to `null` to remove the
-// schedule; omit the property to leave it unchanged.
+// Schedule for automatic image updates of this stack. At each scheduled time, the image of
+// every Service is pulled like with `POST /v2/stacks/{stackId}/services/{serviceId}/actions/pull`,
+// so Services with a new image digest are recreated. Set to `null` to remove the schedule; omit
+// the property to leave it unchanged.
 type UpdateStackRequestBodyXUpdateSchedule struct {
 	Cron     string  `json:"cron"`
 	Timezone *string `json:"timezone,omitempty"`

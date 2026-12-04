@@ -12,7 +12,9 @@ package containerv2
 //        type: "string"
 //    "step":
 //        type: "string"
+// description: "Hints for arranging the input in a multi-step form: `step` and the optional `section` group inputs, `index` orders them.\n"
 
+// Hints for arranging the input in a multi-step form: `step` and the optional `section` group inputs, `index` orders them.
 type TemplateUserInputsItemPositionMeta struct {
 	Index   *int64  `json:"index,omitempty"`
 	Section *string `json:"section,omitempty"`

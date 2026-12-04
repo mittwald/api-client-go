@@ -13,6 +13,7 @@ import "fmt"
 //        properties:
 //            "templateId":
 //                type: "string"
+//                description: "ID of a Container Template (`GET /v2/container-templates`)."
 //                example: "postgres"
 //            "userInputs":
 //                type: "array"
@@ -28,9 +29,10 @@ import "fmt"
 //                    required:
 //                        - "name"
 //                        - "value"
-//                description: "Values for template user inputs. Missing optional values are filled from template defaults."
+//                description: "Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.\n"
 //        required:
 //            - "templateId"
+//        description: "The Template's Services and Volumes are added to the Stack and its domains are configured afterwards. A Service whose name already exists in the Stack is added with the suffix `_` and six random characters; the response does not report the new name, but the added Services carry the Template's ID as `templateId`. A Service name that differs from an existing one only in case results in `400`. For Templates with `deliveryBoxes`, the Services are added asynchronously while the Stack's `status` is `templateInstalling`.\n"
 // required:
 //    - "templateConfig"
 

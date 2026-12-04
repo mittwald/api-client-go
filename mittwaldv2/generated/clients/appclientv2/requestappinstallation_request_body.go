@@ -31,7 +31,6 @@ import (
 //    - "appVersionId"
 //    - "description"
 //    - "userInputs"
-//    - "updatePolicy"
 // description: RequestAppinstallationRequestBody models the JSON body of a 'app-request-appinstallation' request
 
 // RequestAppinstallationRequestBody models the JSON body of a 'app-request-appinstallation' request
@@ -40,12 +39,17 @@ type RequestAppinstallationRequestBody struct {
 	Description      string                                 `json:"description"`
 	InstallationPath *string                                `json:"installationPath,omitempty"`
 	SystemSoftware   map[string]appv2.DesiredSystemSoftware `json:"systemSoftware,omitempty"`
-	UpdatePolicy     appv2.AppUpdatePolicy                  `json:"updatePolicy"`
+	UpdatePolicy     *appv2.AppUpdatePolicy                 `json:"updatePolicy,omitempty"`
 	UserInputs       []appv2.SavedUserInput                 `json:"userInputs"`
 }
 
 func (o *RequestAppinstallationRequestBody) Validate() error {
-	if err := o.UpdatePolicy.Validate(); err != nil {
+	if err := func() error {
+		if o.UpdatePolicy == nil {
+			return nil
+		}
+		return o.UpdatePolicy.Validate()
+	}(); err != nil {
 		return fmt.Errorf("invalid property updatePolicy: %w", err)
 	}
 	if o.UserInputs == nil {

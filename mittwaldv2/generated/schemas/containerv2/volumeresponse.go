@@ -33,6 +33,7 @@ import (
 //    "storageUsageInBytesSetAt":
 //        type: "string"
 //        format: "date-time"
+//        description: "Time at which `storageUsageInBytes` was last updated. The usage is only updated when it changed by at least 100 KB, or at least every 12 days; until the first measurement, this is the creation time of the Volume.\n"
 // required:
 //    - "id"
 //    - "stackId"

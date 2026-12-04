@@ -15,6 +15,11 @@ import (
 //
 // Restart a started Service.
 //
+// Restarts the container with its current configuration; pending changes are not
+// applied (use the recreate action for that). Returns `412` while the Service is
+// `creating` or `starting`, or if the Stack is disabled or suspended (see the
+// Stack's `disabled`).
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-restart-service
 type RestartServiceRequest struct {

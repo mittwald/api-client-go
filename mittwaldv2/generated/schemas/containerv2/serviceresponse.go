@@ -15,6 +15,7 @@ import (
 //    "deployedState": {"$ref": "#/components/schemas/de.mittwald.v1.container.ServiceState"}
 //    "description":
 //        type: "string"
+//        description: "Human-readable description of the Service (`x-description` in requests); defaults to the service name.\n"
 //        example: "MySQL DB"
 //    "id":
 //        type: "string"
@@ -29,6 +30,7 @@ import (
 //        format: "uuid"
 //    "requiresRecreate":
 //        type: "boolean"
+//        description: "Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest.\n"
 //    "restartPolicy":
 //        type: "string"
 //        enum:
@@ -36,7 +38,7 @@ import (
 //            - "always"
 //            - "on-failure"
 //            - "unless-stopped"
-//        description: "Restart policy of the container. `unless-stopped` currently behaves like `on-failure`.\n"
+//        description: "Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.\n"
 //        example: "always"
 //    "serviceName":
 //        type: "string"

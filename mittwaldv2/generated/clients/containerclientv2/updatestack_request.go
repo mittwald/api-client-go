@@ -18,6 +18,22 @@ import (
 //
 // Create, update or delete Services or Volumes belonging to a Stack.
 //
+// Partially updates a Stack; only the properties contained in the request body are
+// changed. A Service in `services` that does not exist yet is created and deployed
+// immediately; a Service set to `{}` is deleted. For an existing Service, every
+// property that is sent replaces the stored value completely (e.g. sending
+// `environment` with one variable removes all other variables, and `deploy`
+// replaces all resource limits), while omitted properties are left unchanged.
+// Changes to the image, ports, volumes, environment, entrypoint or command of an
+// existing Service are stored in its `pendingState` and only applied to the
+// running container when it is recreated (`recreate=true`, or `POST
+// /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`); until then the
+// Service has `requiresRecreate: true`. Description, resource limits and restart
+// policy are not tracked in `pendingState` and are passed to the cluster right
+// away. Volumes are created if missing, but never removed. Returns `412` while the
+// Stack's `status` is `templateInstalling`, or if a Service mounts a named Volume
+// that does not exist.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-update-stack
 type UpdateStackRequest struct {

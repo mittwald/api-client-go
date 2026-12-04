@@ -8,6 +8,7 @@ import "encoding/json"
 // This data type was generated from the following JSON schema:
 // allOf:
 //    - {"$ref": "#/components/schemas/de.mittwald.v1.container.SetRegistryCredentials"}
+// description: "Set to `null` to remove the credentials; omit it to keep them unchanged."
 // nullable: true
 
 // UpdateRegistryCredentials is a wrapper around SetRegistryCredentials, which

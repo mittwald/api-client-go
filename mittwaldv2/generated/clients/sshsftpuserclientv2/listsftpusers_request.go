@@ -15,6 +15,12 @@ import (
 //
 // Get all SFTPUsers for a Project.
 //
+// Lists the project's SFTP users. A client connects on port 22 with `sftp
+// <userName>@<projectShortId>@ssh.<clusterId>.<clusterDomain>`: take `userName`
+// from the returned user and `shortId`, `clusterId` and `clusterDomain` from `GET
+// /v2/projects/{projectId}` (`project-get-project`). Example: `sftp
+// sftp-a1b2c3@p-d4e5f6@ssh.espelkamp.project.host`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ssh/sftp
 // user/sftp-user-list-sftp-users
 type ListSFTPUsersRequest struct {

@@ -22,8 +22,10 @@ import "fmt"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.app.DefaultCronjob"}
 //    "docRoot":
 //        type: "string"
+//        description: "Default document root, relative to the installation path of an AppInstallation."
 //    "docRootUserEditable":
 //        type: "boolean"
+//        description: "Whether the document root of an AppInstallation in this version can be changed via `customDocumentRoot`."
 //    "externalVersion":
 //        type: "string"
 //    "id":

@@ -14,6 +14,7 @@ import (
 // properties:
 //    "amountPaid":
 //        type: "number"
+//        description: "Recorded settlement amount in euro cents (500 means EUR 5.00).\nCalculated as totalGross minus the accounting open amount.\n"
 //        example: 500
 //    "cancellation": {"$ref": "#/components/schemas/de.mittwald.v1.invoice.Cancellation"}
 //    "cancellationOf":
@@ -58,6 +59,7 @@ import (
 //            - "REISSUE"
 //            - "CORRECTION"
 //            - "CANCELLATION"
+//        description: "REGULAR is a standard invoice. REISSUE is a replacement for a\ncancelled invoice. CORRECTION is a credit document selected when the\ngross total is negative, including corrections or partial\ncancellations. CANCELLATION is the separate document reversing a\ncancelled invoice, with the original amounts negated and\ncancellationOf pointing to the original invoice. CANCELLATIONs\nare also possible for CORRECTION documents.\n"
 //    "paymentSettings": {"$ref": "#/components/schemas/de.mittwald.v1.invoice.PaymentSettings"}
 //    "pdfId":
 //        type: "string"
@@ -76,11 +78,14 @@ import (
 //            - "PAID"
 //            - "PARTIALLY_PAID"
 //            - "OVERPAID"
+//        description: "NEW: deprecated and not used anymore. CONFIRMED: The default state of an invoice.\nDENIED: deprecated and not used anymore.\nPAID/PARTIALLY_PAID/OVERPAID follow the open amount: zero sets PAID;\nfor non-negative totals, open at/above total stays CONFIRMED,\notherwise PARTIALLY_PAID, negative OVERPAID; negative totals\nmirrored.\n"
 //    "totalGross":
 //        type: "number"
+//        description: "Total including VAT in euro cents (595 means EUR 5.95). Credit and cancellation documents can have negative totals."
 //        example: 595
 //    "totalNet":
 //        type: "number"
+//        description: "Total excluding VAT in euro cents (500 means EUR 5.00)."
 //        example: 500
 //    "vatId":
 //        type: "string"

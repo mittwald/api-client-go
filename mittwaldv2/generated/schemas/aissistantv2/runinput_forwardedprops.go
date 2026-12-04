@@ -29,7 +29,7 @@ import "fmt"
 //    "contractVersion":
 //        type: "number"
 //        enum:
-//            - 1
+//            - 3
 //    "model":
 //        type: "string"
 //        enum:

@@ -16,6 +16,9 @@ import (
 //
 // List Registries belonging to a Project.
 //
+// Registries are returned in no defined order. New Projects get Registries for
+// `index.docker.io`, `ghcr.io` and `registry.gitlab.com` without credentials.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-registries
 type ListRegistriesRequest struct {

@@ -48,6 +48,8 @@ import (
 //        format: "date-time"
 //    "userName":
 //        type: "string"
+//        description: "Login name, generated with an `sftp-` prefix and unique among live users. Clients log in as `<userName>@<projectShortId>` against `ssh.<clusterId>.<clusterDomain>` on port 22, with the project's `shortId`, `clusterId` and `clusterDomain` from `GET /v2/projects/{projectId}`."
+//        example: "sftp-a1b2c3"
 // required:
 //    - "id"
 //    - "projectId"

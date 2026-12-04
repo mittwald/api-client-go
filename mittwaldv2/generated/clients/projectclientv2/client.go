@@ -405,6 +405,8 @@ func (c *clientImpl) DeprecatedStoragespaceReplaceServerNotificationThreshold(
 }
 
 // Accept a ProjectInvite.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); accepting an expired invite fails with 404, as it does once the invite is removed.
 func (c *clientImpl) AcceptProjectInvite(
 	ctx context.Context,
 	req AcceptProjectInviteRequest,
@@ -429,6 +431,8 @@ func (c *clientImpl) AcceptProjectInvite(
 }
 
 // List Invites belonging to a Project.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired invites are not listed.
 func (c *clientImpl) ListInvitesForProject(
 	ctx context.Context,
 	req ListInvitesForProjectRequest,
@@ -589,6 +593,8 @@ func (c *clientImpl) DeleteProjectAvatar(
 }
 
 // Get a ProjectInvite.
+//
+// A pending invite expires 30 days after its last invite mail (see `expiresAt`); an expired invite is not found.
 func (c *clientImpl) GetProjectInvite(
 	ctx context.Context,
 	req GetProjectInviteRequest,
@@ -845,6 +851,8 @@ func (c *clientImpl) DeleteServerAvatar(
 }
 
 // Get a ProjectInvite by token.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); an expired invite is not found.
 func (c *clientImpl) GetProjectTokenInvite(
 	ctx context.Context,
 	req GetProjectTokenInviteRequest,
@@ -1149,6 +1157,8 @@ func (c *clientImpl) ListProjectActivities(
 }
 
 // List ProjectInvites belonging to the executing user.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired invites are not listed.
 func (c *clientImpl) ListProjectInvites(
 	ctx context.Context,
 	req ListProjectInvitesRequest,

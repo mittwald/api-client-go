@@ -30,8 +30,10 @@ import "time"
 //    - "priceInCents"
 //    - "isBookingStopped"
 //    - "isDeletionScheduled"
+// description: "A variant of an extension's price plan."
 
-type MonthlyPricePlanStrategyItem struct {
+// A variant of an extension's price plan.
+type ExtensionVariant struct {
 	DeletionDeadline    *time.Time `json:"deletionDeadline,omitempty"`
 	Description         *string    `json:"description,omitempty"`
 	IsBookingStopped    bool       `json:"isBookingStopped"`
@@ -41,6 +43,6 @@ type MonthlyPricePlanStrategyItem struct {
 	PriceInCents        int64      `json:"priceInCents"`
 }
 
-func (o *MonthlyPricePlanStrategyItem) Validate() error {
+func (o *ExtensionVariant) Validate() error {
 	return nil
 }

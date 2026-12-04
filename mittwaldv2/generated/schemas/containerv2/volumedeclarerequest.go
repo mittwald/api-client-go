@@ -8,6 +8,7 @@ package containerv2
 // properties:
 //    "name":
 //        type: "string"
+//        description: "Ignored; the volume name is the key of the `volumes` map."
 //        example: "mysql-volume"
 // required:
 //    - "name"

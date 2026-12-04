@@ -162,7 +162,7 @@ func (c *clientImpl) ListChats(
 
 // Run the AIssistant on a chat and stream its answer.
 //
-// The response streams one AG-UI event per SSE `data:` frame, each a `de.mittwald.v1.aissistant.RunEvent`. A run ends with `RUN_FINISHED`, or with `RUN_ERROR` when it fails. A client tool call ends the run without an answer, and the client executes the call and starts a new run whose resume answers the interrupt. The chat does not need to be saved before it is run.
+// The response streams one AG-UI event per SSE `data:` frame, each a `de.mittwald.v1.aissistant.RunEvent`. A run ends with `RUN_FINISHED`, or with `RUN_ERROR` when it fails. A client tool call ends the run without an answer, and the client executes the call and starts a new run whose resume answers the interrupt. The chat does not need to be saved before it is run. A refusal before the stream starts answers a JSON error whose `type` names the cause: `AISSISTANT_CONTRACT_VERSION_OUTDATED`, `AISSISTANT_TRANSCRIPT_TOO_LONG`, `AISSISTANT_THREAD_ID_MISMATCH`, `AISSISTANT_INVALID_REQUEST`, `AISSISTANT_UNAUTHENTICATED`, `AISSISTANT_PERMISSION_DENIED` or `AISSISTANT_RUN_CAPACITY`; `message` stays human text. A request body over the route's byte limit is the gateway's 413 without a `type`.
 func (c *clientImpl) RunChat(
 	ctx context.Context,
 	req RunChatRequest,

@@ -10,6 +10,7 @@ import "fmt"
 // properties:
 //    "dataSource":
 //        type: "string"
+//        description: "Hint for clients where to source suggested values from; not evaluated by the API."
 //    "dataType":
 //        type: "string"
 //        enum:
@@ -20,6 +21,7 @@ import "fmt"
 //        description: "How the installer renders the input. Missing means text."
 //    "defaultValue":
 //        type: "string"
+//        description: "Value that is used when no value is provided for this input."
 //    "description": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //    "errorMessage": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //    "format":
@@ -33,6 +35,7 @@ import "fmt"
 //    "label": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //    "name":
 //        type: "string"
+//        description: "Name of the input, used as `templateConfig.userInputs[].name` when installing the Template and as `${name}` placeholder in `dockerCompose`.\n"
 //    "options":
 //        type: "array"
 //        items:
@@ -54,11 +57,13 @@ import "fmt"
 //                type: "string"
 //            "step":
 //                type: "string"
+//        description: "Hints for arranging the input in a multi-step form: `step` and the optional `section` group inputs, `index` orders them.\n"
 //    "required":
 //        type: "boolean"
+//        description: "Whether a value must be provided when installing the Template. An input with a `defaultValue` never has to be provided.\n"
 //    "validationSchema":
 //        type: "string"
-//        description: "JSON schema the value is validated against; values are always strings."
+//        description: "JSON Schema, encoded as a JSON string, that the input's value (always a string) must satisfy when installing the Template.\n"
 // required:
 //    - "name"
 //    - "required"

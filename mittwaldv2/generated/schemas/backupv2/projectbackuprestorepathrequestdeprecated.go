@@ -12,10 +12,11 @@ package backupv2
 //        default: false
 //    "sourcePath":
 //        type: "string"
+//        description: "Absolute path inside the backup that should be restored. If targetPath is not set, the source path is also the target and may have at most 32 path segments."
 //        example: "/html/mainApp/config/"
 //    "targetPath":
 //        type: "string"
-//        description: "Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here."
+//        description: "Target path where the source path should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments."
 //        example: "/html/mainApp"
 // required:
 //    - "sourcePath"

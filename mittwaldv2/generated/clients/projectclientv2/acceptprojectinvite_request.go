@@ -17,6 +17,10 @@ import (
 //
 // Accept a ProjectInvite.
 //
+// An invite expires 30 days after its last invite mail (see `expiresAt`);
+// accepting an expired invite fails with 404, as it does once the invite is
+// removed.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-accept-project-invite
 type AcceptProjectInviteRequest struct {

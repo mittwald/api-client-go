@@ -17,10 +17,11 @@ import "errors"
 //        items:
 //            type: "string"
 //        minItems: 1
+//        description: "Absolute paths inside the backup that should be restored. If targetRestorePath is not set, each source path is also the target and may have at most 32 path segments."
 //        example: ["/html/mainApp/config/", "/html/assets/"]
 //    "targetRestorePath":
 //        type: "string"
-//        description: "Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here."
+//        description: "Target path where the source paths should be restored to. If not set, the target path will be determined to equal the origin source. The target path should always be a folder, no files allowed here. It may have at most 32 path segments."
 //        example: "/html/mainApp"
 // required:
 //    - "sourcePaths"

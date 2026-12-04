@@ -15,6 +15,9 @@ import (
 //
 // List Invites belonging to a Project.
 //
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired
+// invites are not listed.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-list-invites-for-project
 type ListInvitesForProjectRequest struct {

@@ -14,7 +14,7 @@ import (
 var _ = Describe("ContractPartner", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"contractPartner\":{\"address\":{\"addressPrefix\":\"c/o Ada Lovelace\",\"city\":\"Espelkamp\",\"countryCode\":\"DE\",\"houseNumber\":\"4-6\",\"street\":\"Königsberger Straße\",\"zip\":\"32339\"},\"company\":\"mittwald\",\"email\":\"a.lovelace@example.com\",\"firstName\":\"Ada\",\"lastName\":\"Lovelace\"},\"createdAt\":\"2006-01-02T15:04:05Z\",\"extensionId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"extensionInstanceId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"parentCustomerId\":\"string\"}")
+			exampleJSON := []byte("{\"contractPartner\":{\"address\":{\"addressPrefix\":\"c/o Ada Lovelace\",\"city\":\"Espelkamp\",\"countryCode\":\"DE\",\"houseNumber\":\"4-6\",\"street\":\"Königsberger Straße\",\"zip\":\"32339\"},\"company\":\"mittwald\",\"email\":\"a.lovelace@example.com\",\"firstName\":\"Ada\",\"lastName\":\"Lovelace\"},\"createdAt\":\"2006-01-02T15:04:05Z\",\"extensionId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"extensionInstanceId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"parentCustomerId\":\"string\",\"pricingDetails\":{\"isDowngradeAllowed\":true,\"isUpgradeAllowed\":true},\"projectId\":\"string\",\"variantKey\":\"string\"}")
 
 			sut := marketplacev2.ContractPartner{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

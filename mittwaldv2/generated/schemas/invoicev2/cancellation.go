@@ -11,11 +11,13 @@ import "time"
 //    "cancellationId":
 //        type: "string"
 //        format: "uuid"
+//        description: "The ID of the cancellation document, not the original invoice."
 //    "cancelledAt":
 //        type: "string"
 //        format: "date-time"
 //    "correctionNumber":
 //        type: "string"
+//        description: "The invoice number assigned to the cancellation document, not the original document."
 //        example: "RG1234567"
 //    "pdfId":
 //        type: "string"
@@ -32,7 +34,11 @@ import "time"
 //    - "correctionNumber"
 //    - "cancelledAt"
 //    - "cancellationId"
+// description: "Details of the cancellation document. cancellationId is the reversing\nCANCELLATION document; its cancellationOf points to the original. Can\nbe absent for a short while just after creation.\n"
 
+// Details of the cancellation document. cancellationId is the reversing
+// CANCELLATION document; its cancellationOf points to the original. Can
+// be absent for a short while just after creation.
 type Cancellation struct {
 	CancellationId   string    `json:"cancellationId"`
 	CancelledAt      time.Time `json:"cancelledAt"`

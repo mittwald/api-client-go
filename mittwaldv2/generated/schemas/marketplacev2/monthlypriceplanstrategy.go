@@ -5,31 +5,7 @@ package marketplacev2
 
 // This data type was generated from the following JSON schema:
 // type: "array"
-// items:
-//    type: "object"
-//    properties:
-//        "deletionDeadline":
-//            type: "string"
-//            format: "date-time"
-//        "description":
-//            type: "string"
-//        "isBookingStopped":
-//            type: "boolean"
-//            description: "If a variant is no longer bookable the existing extension instances will not be removed but no new ones can be created."
-//        "isDeletionScheduled":
-//            type: "boolean"
-//        "key":
-//            type: "string"
-//        "name":
-//            type: "string"
-//        "priceInCents":
-//            type: "integer"
-//            description: "The monthly price in Euro Cents before tax."
-//    required:
-//        - "key"
-//        - "priceInCents"
-//        - "isBookingStopped"
-//        - "isDeletionScheduled"
+// items: {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionVariant"}
 // description: "A price plan with (multiple) variants, including different prices for different included service descriptions"
 
-type MonthlyPricePlanStrategy []MonthlyPricePlanStrategyItem
+type MonthlyPricePlanStrategy []ExtensionVariant

@@ -12,7 +12,7 @@ package containerv2
 //        example: "username"
 //    "valid":
 //        type: "boolean"
-//        description: "Status of the credentials."
+//        description: "Whether the registry accepted the stored credentials at the last check. Credentials are checked when they are set and re-checked once a day.\n"
 //        example: true
 // required:
 //    - "username"

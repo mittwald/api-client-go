@@ -14,6 +14,7 @@ import "fmt"
 //    "linkText": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //    "status":
 //        type: "string"
+//        description: "Severity of the alert as defined by the Template (free-form)."
 // required:
 //    - "status"
 //    - "heading"

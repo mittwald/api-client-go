@@ -20,16 +20,17 @@ import (
 //    "services":
 //        type: "object"
 //        additionalProperties: {"$ref": "#/components/schemas/de.mittwald.v1.container.ServiceRequest"}
-//        description: "A set of containers that should be started in this stack. The key is the service name,\nwhich is relevant for network connectivity: containers of the same stack can resolve a\ncontainer by its service name alone, and managed apps in the same project can resolve it as\n`<serviceName>.<prefix>`, where `<prefix>` is the stack's `prefix`. Containers of other\nstacks cannot communicate with it.\n\nTo **delete** an existing container from a stack using a `PUT` request, simply omit\nit from the request body. Using a `PATCH` request, set it to an empty object `{}`.\n\nKeys must be strings of max 63 characters.\n"
+//        description: "A set of containers that should be started in this stack. The key is the service name,\nwhich is relevant for network connectivity: containers of the same stack can resolve a\ncontainer by its service name alone, and managed apps in the same project can resolve it as\n`<serviceName>.<prefix>`, where `<prefix>` is the stack's `prefix`. Containers of other\nstacks cannot communicate with it.\n\nTo **delete** an existing container from a stack using a `PUT` request, simply omit\nit from the request body. Using a `PATCH` request, set it to an empty object `{}`.\n\nKeys must match `^[a-zA-Z0-9][a-zA-Z0-9_.-]+$` (2 to 63 characters) and are case-insensitive:\nservice names are stored in lowercase, a key that differs from an existing service name only in\ncase refers to that service, and two keys that differ only in case are rejected.\n"
 //    "updateSchedule":
 //        type: "object"
 //        properties:
 //            "cron":
 //                type: "string"
-//                example: "* * * * *"
+//                description: "Cron expression with five fields (minute, hour, day of month, month, day of week)."
+//                example: "0 3 * * *"
 //            "timezone":
 //                type: "string"
-//                description: "Valid timezones can be retrieved via GET /v2/time-zones"
+//                description: "IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`."
 //                example: "Europe/Berlin"
 //        required:
 //            - "cron"
@@ -39,7 +40,7 @@ import (
 //    "volumes":
 //        type: "object"
 //        additionalProperties: {"$ref": "#/components/schemas/de.mittwald.v1.container.VolumeRequest"}
-//        description: "A set of named volumes that should exist in this stack, keyed by volume name. Missing\nvolumes are created. Volumes are never removed by this request (for safety): a volume that is\nleft out stays part of the stack and keeps its data. To delete a volume, use the\n`DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.\n"
+//        description: "A set of named volumes that should exist in this stack, keyed by volume name (matching the same\npattern as service names, up to 800 characters). Missing\nvolumes are created. Volumes are never removed by this request (for safety): a volume that is\nleft out stays part of the stack and keeps its data. To delete a volume, use the\n`DELETE /v2/stacks/{stackId}/volumes/{volumeId}` endpoint.\n"
 //    "x-description":
 //        type: "string"
 //        description: "Description of the stack."
@@ -49,14 +50,15 @@ import (
 //        properties:
 //            "cron":
 //                type: "string"
-//                example: "* * * * *"
+//                description: "Cron expression with five fields (minute, hour, day of month, month, day of week)."
+//                example: "0 3 * * *"
 //            "timezone":
 //                type: "string"
-//                description: "Valid timezones can be retrieved via GET /v2/time-zones"
+//                description: "IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`."
 //                example: "Europe/Berlin"
 //        required:
 //            - "cron"
-//        description: "Schedule for automatic image updates of this stack. Set to `null` to remove the\nschedule; omit the property to leave it unchanged.\n"
+//        description: "Schedule for automatic image updates of this stack. At each scheduled time, the image of\nevery Service is pulled like with `POST /v2/stacks/{stackId}/services/{serviceId}/actions/pull`,\nso Services with a new image digest are recreated. Set to `null` to remove the schedule; omit\nthe property to leave it unchanged.\n"
 //        nullable: true
 // description: UpdateStackRequestBody models the JSON body of a 'container-update-stack' request
 

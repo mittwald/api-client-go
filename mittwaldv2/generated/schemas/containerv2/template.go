@@ -15,9 +15,23 @@ import (
 //        type: "array"
 //        items:
 //            type: "string"
+//        description: "Free-form category names; the `category` filter of `GET /v2/container-templates` matches them exactly.\n"
+//    "deliveryBoxes":
+//        type: "array"
+//        items:
+//            type: "object"
+//            properties:
+//                "purpose":
+//                    type: "string"
+//            required:
+//                - "purpose"
+//        description: "Outbound mailboxes the Template needs. When a Template with delivery boxes is installed, one mailbox per purpose is created first and its credentials are passed to the Services, so the Services are created asynchronously; the Stack's `status` is `templateInstalling` until then.\n"
 //    "description": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //    "developer":
 //        type: "string"
+//    "dockerCompose":
+//        type: "string"
+//        description: "Docker Compose file of the Template as stored in its repository. Placeholders such as `${HOST}` are replaced with the values of `userInputs` (or of inputs provided by the platform) when the Template is installed. Only returned by `GET /v2/container-templates/{templateId}`.\n"
 //    "domains":
 //        type: "array"
 //        items:
@@ -25,16 +39,21 @@ import (
 //            properties:
 //                "port":
 //                    type: "string"
+//                    description: "Container port of that Service the domain is routed to."
 //                "purpose":
 //                    type: "string"
+//                    description: "Identifier of the domain within the Template."
 //                "service":
 //                    type: "string"
+//                    description: "Name of the Service in `dockerCompose` the domain is routed to."
 //                "userInput":
 //                    type: "string"
+//                    description: "Name of the user input (see `userInputs`) whose value is the domain."
 //            required:
 //                - "userInput"
 //                - "service"
 //                - "port"
+//        description: "Domains that are configured when the Template is installed.\n"
 //    "help":
 //        type: "object"
 //        properties:
@@ -49,6 +68,7 @@ import (
 //                        "linkText": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //                        "status":
 //                            type: "string"
+//                            description: "Severity of the alert as defined by the Template (free-form)."
 //                    required:
 //                        - "status"
 //                        - "heading"
@@ -66,8 +86,10 @@ import (
 //                        - "value"
 //    "iconUrl":
 //        type: "string"
+//        description: "URL of the Template's icon. Usually a path relative to the API base URL that is served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`; may also be an absolute URL.\n"
 //    "id":
 //        type: "string"
+//        description: "Identifier of the Template, used as `templateConfig.templateId` when installing it.\n"
 //    "license":
 //        type: "object"
 //        properties:
@@ -90,8 +112,10 @@ import (
 //            properties:
 //                "bg":
 //                    type: "string"
+//                    description: "Path of the background image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.\n"
 //                "screenshot":
 //                    type: "string"
+//                    description: "Path of the screenshot image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.\n"
 //                "text": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //            required:
 //                - "bg"
@@ -105,6 +129,7 @@ import (
 //        enum:
 //            - "component"
 //            - "standalone"
+//        description: "`standalone` Templates are installed as a new Stack using `POST /v2/projects/{projectId}/stacks` with `templateConfig`. `component` Templates are added to an existing Stack using `POST /v2/stacks/{stackId}/actions/add-template-component`.\n"
 //    "userInputs":
 //        type: "array"
 //        items:
@@ -112,6 +137,7 @@ import (
 //            properties:
 //                "dataSource":
 //                    type: "string"
+//                    description: "Hint for clients where to source suggested values from; not evaluated by the API."
 //                "dataType":
 //                    type: "string"
 //                    enum:
@@ -122,6 +148,7 @@ import (
 //                    description: "How the installer renders the input. Missing means text."
 //                "defaultValue":
 //                    type: "string"
+//                    description: "Value that is used when no value is provided for this input."
 //                "description": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //                "errorMessage": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //                "format":
@@ -135,6 +162,7 @@ import (
 //                "label": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 //                "name":
 //                    type: "string"
+//                    description: "Name of the input, used as `templateConfig.userInputs[].name` when installing the Template and as `${name}` placeholder in `dockerCompose`.\n"
 //                "options":
 //                    type: "array"
 //                    items:
@@ -156,11 +184,13 @@ import (
 //                            type: "string"
 //                        "step":
 //                            type: "string"
+//                    description: "Hints for arranging the input in a multi-step form: `step` and the optional `section` group inputs, `index` orders them.\n"
 //                "required":
 //                    type: "boolean"
+//                    description: "Whether a value must be provided when installing the Template. An input with a `defaultValue` never has to be provided.\n"
 //                "validationSchema":
 //                    type: "string"
-//                    description: "JSON schema the value is validated against; values are always strings."
+//                    description: "JSON Schema, encoded as a JSON string, that the input's value (always a string) must satisfy when installing the Template.\n"
 //            required:
 //                - "name"
 //                - "required"
@@ -182,29 +212,46 @@ import (
 //    - "iconUrl"
 
 type Template struct {
-	Categories      []string                  `json:"categories"`
-	Description     TemplateTranslatedString  `json:"description"`
-	Developer       string                    `json:"developer"`
-	Domains         []TemplateDomainsItem     `json:"domains,omitempty"`
-	Help            *TemplateHelp             `json:"help,omitempty"`
-	IconUrl         string                    `json:"iconUrl"`
-	Id              string                    `json:"id"`
-	License         *TemplateLicense          `json:"license,omitempty"`
-	ManifestVersion string                    `json:"manifestVersion"`
-	Name            TemplateTranslatedString  `json:"name"`
-	Repository      *string                   `json:"repository,omitempty"`
-	Screenshots     []TemplateScreenshotsItem `json:"screenshots,omitempty"`
-	SupportLink     *string                   `json:"supportLink,omitempty"`
-	Tagline         TemplateTranslatedString  `json:"tagline"`
-	Type            TemplateType              `json:"type"`
-	UserInputs      []TemplateUserInputsItem  `json:"userInputs,omitempty"`
-	Version         string                    `json:"version"`
-	Website         *string                   `json:"website,omitempty"`
+	Categories      []string                    `json:"categories"`
+	DeliveryBoxes   []TemplateDeliveryBoxesItem `json:"deliveryBoxes,omitempty"`
+	Description     TemplateTranslatedString    `json:"description"`
+	Developer       string                      `json:"developer"`
+	DockerCompose   *string                     `json:"dockerCompose,omitempty"`
+	Domains         []TemplateDomainsItem       `json:"domains,omitempty"`
+	Help            *TemplateHelp               `json:"help,omitempty"`
+	IconUrl         string                      `json:"iconUrl"`
+	Id              string                      `json:"id"`
+	License         *TemplateLicense            `json:"license,omitempty"`
+	ManifestVersion string                      `json:"manifestVersion"`
+	Name            TemplateTranslatedString    `json:"name"`
+	Repository      *string                     `json:"repository,omitempty"`
+	Screenshots     []TemplateScreenshotsItem   `json:"screenshots,omitempty"`
+	SupportLink     *string                     `json:"supportLink,omitempty"`
+	Tagline         TemplateTranslatedString    `json:"tagline"`
+	Type            TemplateType                `json:"type"`
+	UserInputs      []TemplateUserInputsItem    `json:"userInputs,omitempty"`
+	Version         string                      `json:"version"`
+	Website         *string                     `json:"website,omitempty"`
 }
 
 func (o *Template) Validate() error {
 	if o.Categories == nil {
 		return errors.New("property categories is required, but not set")
+	}
+	if err := func() error {
+		if o.DeliveryBoxes == nil {
+			return nil
+		}
+		return func() error {
+			for i := range o.DeliveryBoxes {
+				if err := o.DeliveryBoxes[i].Validate(); err != nil {
+					return fmt.Errorf("item %d is invalid %w", i, err)
+				}
+			}
+			return nil
+		}()
+	}(); err != nil {
+		return fmt.Errorf("invalid property deliveryBoxes: %w", err)
 	}
 	if err := o.Description.Validate(); err != nil {
 		return fmt.Errorf("invalid property description: %w", err)

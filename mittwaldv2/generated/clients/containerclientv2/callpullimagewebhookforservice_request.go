@@ -16,10 +16,12 @@ import (
 //
 // Call a Service pull-image webhook.
 //
-// Calls the pull-image webhook endpoint for a Service using a webhook token.
-//
-// Like the pull action, this is rejected with `412 Precondition Failed` while the
-// Stack is disabled or suspended.
+// Calls the pull-image webhook endpoint for a Service using a webhook token. The
+// Service is identified by the token. The call behaves like `POST
+// /v2/stacks/{stackId}/services/{serviceId}/actions/pull`: if the registry has a
+// new digest for the Service's image, the Service is recreated with it; otherwise
+// nothing happens. Returns `401` for an invalid or rotated token and, like the
+// pull action, `412` while the Stack is disabled or suspended.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-call-pull-image-webhook-for-service

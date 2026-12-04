@@ -74,6 +74,8 @@ func NewClient(client httpclient.RequestRunner) Client {
 }
 
 // Get all SFTPUsers for a Project.
+//
+// Lists the project's SFTP users. A client connects on port 22 with `sftp <userName>@<projectShortId>@ssh.<clusterId>.<clusterDomain>`: take `userName` from the returned user and `shortId`, `clusterId` and `clusterDomain` from `GET /v2/projects/{projectId}` (`project-get-project`). Example: `sftp sftp-a1b2c3@p-d4e5f6@ssh.espelkamp.project.host`.
 func (c *clientImpl) ListSFTPUsers(
 	ctx context.Context,
 	req ListSFTPUsersRequest,
@@ -206,6 +208,8 @@ func (c *clientImpl) UpdateSFTPUser(
 }
 
 // Get all SSHUsers for a Project.
+//
+// Lists the project's SSH users. A client connects on port 22 with `ssh <userName>@<targetShortId>@ssh.<clusterId>.<clusterDomain>`: take `userName` from the returned user and `clusterId` and `clusterDomain` from `GET /v2/projects/{projectId}` (`project-get-project`). `<targetShortId>` selects where the session lands: the short ID of an app installation from `GET /v2/projects/{projectId}/app-installations` opens the project host, the `shortId` of a running container service from `GET /v2/projects/{projectId}/stacks` (`services[].shortId`) opens that container. Example: `ssh ssh-a1b2c3@a-d4e5f6@ssh.espelkamp.project.host`.
 func (c *clientImpl) ListSSHUsers(
 	ctx context.Context,
 	req ListSSHUsersRequest,

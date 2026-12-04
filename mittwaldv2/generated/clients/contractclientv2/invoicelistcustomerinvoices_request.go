@@ -15,6 +15,15 @@ import (
 //
 // List Invoices of a Customer.
 //
+// Lists the customer's invoices, including corrections, reissues and
+// cancellation documents.
+//
+// Sorted by invoiceNumber descending by default; sort without order sorts
+// ascending, so send order=desc for descending. Paged with limit and skip
+// or page; pagination data is in the X-Pagination-* headers.
+// X-Pagination-TotalCount counts all customer-visible invoices of the
+// requested types and ignores status and search.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/contract/invoice-list-customer-invoices
 type InvoiceListCustomerInvoicesRequest struct {

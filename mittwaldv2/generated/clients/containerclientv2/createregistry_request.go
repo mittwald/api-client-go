@@ -19,6 +19,11 @@ import (
 //
 // Create a Registry.
 //
+// The registry must be publicly reachable (hosts on internal or private networks
+// are refused), and credentials, if given, must be accepted by it; otherwise `400`
+// is returned. Returns `409` if the Project already has a Registry with the same
+// `uri`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-create-registry
 type CreateRegistryRequest struct {
