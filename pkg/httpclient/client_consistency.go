@@ -1,6 +1,7 @@
 package httpclient
 
 import (
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
@@ -20,7 +21,8 @@ type eventualConsistencyClient struct {
 // as documented in [1] to a client.
 //
 // The returned client is safe for concurrent use. It remembers the newest event
-// ID it has seen in any response, and uses that ID for all subsequent requests.
+// ID it has seen in a response to a mutating request, and uses that ID for all
+// subsequent requests.
 //
 // [1]: https://developer.mittwald.de/docs/v2/api/intro/#eventual-consistency
 func NewEventualConsistentClient(inner RequestRunner) RequestRunner {
@@ -87,17 +89,68 @@ func (e *eventualConsistencyClient) Do(request *http.Request) (*http.Response, e
 	}
 
 	if eventId != "" && (response.StatusCode == 403 || response.StatusCode == 404) && httputil.CanRetry(request) {
-		request.Header.Set("If-Event-Reached", eventId)
+		retryRequest, ok := cloneRequestForRetry(request)
+		if !ok {
+			return response, nil
+		}
 
-		response, err = e.inner.Do(request)
+		retryRequest.Header.Set("If-Event-Reached", eventId)
+
+		// The first response is discarded; drain and close its body, so the
+		// underlying connection can be reused.
+		_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, maxDrainBytes))
+		_ = response.Body.Close()
+
+		response, err = e.inner.Do(retryRequest)
 		if err != nil {
 			return response, err
 		}
 	}
 
-	if etag := response.Header.Get("ETag"); etag != "" {
-		e.observeEventId(etag)
+	// The API only returns event IDs for mutating requests. Ignore ETags on
+	// other responses, since those may be regular HTTP cache validators.
+	if isMutating(request) {
+		if etag := response.Header.Get("ETag"); etag != "" {
+			e.observeEventId(etag)
+		}
 	}
 
-	return response, err
+	return response, nil
+}
+
+// maxDrainBytes limits how much of a discarded response body is read before
+// closing it. Larger bodies are not worth reading just to reuse the connection.
+const maxDrainBytes = 64 << 10
+
+// cloneRequestForRetry creates a copy of request that can be sent again. The
+// original request's body has already been consumed by the first attempt, so
+// the copy gets a fresh body from request.GetBody. If the request has a body
+// that cannot be recreated, the request cannot be retried.
+func cloneRequestForRetry(request *http.Request) (*http.Request, bool) {
+	retryRequest := request.Clone(request.Context())
+
+	if request.Body == nil || request.Body == http.NoBody {
+		return retryRequest, true
+	}
+
+	if request.GetBody == nil {
+		return nil, false
+	}
+
+	body, err := request.GetBody()
+	if err != nil {
+		return nil, false
+	}
+
+	retryRequest.Body = body
+	return retryRequest, true
+}
+
+func isMutating(request *http.Request) bool {
+	switch request.Method {
+	case http.MethodPost, http.MethodPut, http.MethodPatch, http.MethodDelete:
+		return true
+	default:
+		return false
+	}
 }
