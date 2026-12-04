@@ -55,6 +55,7 @@ import (
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobConcurrencyPolicyUpdated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobAlertThresholdUpdated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobNotificationEmailUpdated"}
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobNotificationEmailVerificationUpdated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobActiveUpdated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobDeleted"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobExecution"}
@@ -109,6 +110,9 @@ import (
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.BackupScheduleIntervalUpdated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.BackupScheduleTtlUpdated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.BackupDeleted"}
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.SignupScopedTokenCreated"}
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.SignupScopedTokenDescriptionUpdated"}
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.SignupScopedTokenRevoked"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.GenericAction"}
 //    "aggregate": {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.AggregateReference"}
 //    "credential":
@@ -147,11 +151,16 @@ import (
 //        properties:
 //            "id":
 //                type: "string"
+//            "name":
+//                type: "string"
+//                description: "Description of the project API token. Only set for `scopedToken`."
 //            "type":
 //                type: "string"
 //                enum:
 //                    - "user"
 //                    - "extension"
+//                    - "scopedToken"
+//                description: "`scopedToken` is a project API token acting as itself; its `id` is the token's ID.\n"
 //        required:
 //            - "type"
 //            - "id"

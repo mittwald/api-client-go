@@ -17,6 +17,9 @@ import (
 //
 // Create an Ingress.
 //
+// A root Ingress (e.g. `example.com`) is created with `senderLoginProtection`
+// enabled.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ingress-create-ingress
 type CreateIngressRequest struct {

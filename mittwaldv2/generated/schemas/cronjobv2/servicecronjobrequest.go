@@ -18,6 +18,7 @@ import "fmt"
 //    "email":
 //        type: "string"
 //        format: "email"
+//        description: "Notification address for failed executions. It only receives notifications after it was confirmed with the link in the verification mail; until then it is returned as `notificationEmailVerification`."
 //    "failedExecutionAlertThreshold":
 //        type: "integer"
 //        minimum: 1

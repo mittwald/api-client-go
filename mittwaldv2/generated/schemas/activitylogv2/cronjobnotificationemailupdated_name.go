@@ -10,14 +10,16 @@ import "fmt"
 // enum:
 //    - "cronjob.notification-email-updated"
 //    - "cronjob.notification-email-removed"
+//    - "cronjob.notification-email-verified"
 
 type CronjobNotificationEmailUpdatedName string
 
 const CronjobNotificationEmailUpdatedNameCronjobNotificationEmailUpdated CronjobNotificationEmailUpdatedName = "cronjob.notification-email-updated"
 const CronjobNotificationEmailUpdatedNameCronjobNotificationEmailRemoved CronjobNotificationEmailUpdatedName = "cronjob.notification-email-removed"
+const CronjobNotificationEmailUpdatedNameCronjobNotificationEmailVerified CronjobNotificationEmailUpdatedName = "cronjob.notification-email-verified"
 
 func (e CronjobNotificationEmailUpdatedName) Validate() error {
-	if e == CronjobNotificationEmailUpdatedNameCronjobNotificationEmailUpdated || e == CronjobNotificationEmailUpdatedNameCronjobNotificationEmailRemoved {
+	if e == CronjobNotificationEmailUpdatedNameCronjobNotificationEmailUpdated || e == CronjobNotificationEmailUpdatedNameCronjobNotificationEmailRemoved || e == CronjobNotificationEmailUpdatedNameCronjobNotificationEmailVerified {
 		return nil
 	}
 	return fmt.Errorf("unexpected value for type %T: %s", e, e)

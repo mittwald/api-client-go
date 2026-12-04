@@ -61,9 +61,9 @@ type Client interface {
 		req GetDetailOfContractByDomainRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*contractv2.Contract, *http.Response, error)
-	GetDetailOfContractByLeadFyndr(
+	DeprecatedGetDetailOfContractByLeadFyndr(
 		ctx context.Context,
-		req GetDetailOfContractByLeadFyndrRequest,
+		req DeprecatedGetDetailOfContractByLeadFyndrRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*contractv2.Contract, *http.Response, error)
 	GetDetailOfContractByLicense(
@@ -443,9 +443,11 @@ func (c *clientImpl) GetDetailOfContractByDomain(
 }
 
 // Return the Contract for the given LeadFyndrProfile.
-func (c *clientImpl) GetDetailOfContractByLeadFyndr(
+//
+// This route is deprecated. The product was discontinued.
+func (c *clientImpl) DeprecatedGetDetailOfContractByLeadFyndr(
 	ctx context.Context,
-	req GetDetailOfContractByLeadFyndrRequest,
+	req DeprecatedGetDetailOfContractByLeadFyndrRequest,
 	reqEditors ...func(req *http.Request) error,
 ) (*contractv2.Contract, *http.Response, error) {
 	httpReq, err := req.BuildRequest(reqEditors...)
@@ -870,6 +872,15 @@ func (c *clientImpl) InvoiceGetFileAccessToken(
 }
 
 // List Invoices of a Customer.
+//
+// Lists the customer's invoices, including corrections, reissues and
+// cancellation documents.
+//
+// Sorted by invoiceNumber descending by default; sort without order sorts
+// ascending, so send order=desc for descending. Paged with limit and skip
+// or page; pagination data is in the X-Pagination-* headers.
+// X-Pagination-TotalCount counts all customer-visible invoices of the
+// requested types and ignores status and search.
 func (c *clientImpl) InvoiceListCustomerInvoices(
 	ctx context.Context,
 	req InvoiceListCustomerInvoicesRequest,

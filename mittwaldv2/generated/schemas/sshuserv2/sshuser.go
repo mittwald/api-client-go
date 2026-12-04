@@ -43,6 +43,8 @@ import (
 //        format: "date-time"
 //    "userName":
 //        type: "string"
+//        description: "Login name. Clients connect as `<userName>@<targetShortId>` to `ssh.<clusterId>.<clusterDomain>` on port 22; the target is an app installation's short ID (project host) or a running container's short ID. Project SSH users get a generated name with an `ssh-` prefix, signup SSH users use their signup e-mail address."
+//        example: "ssh-a1b2c3"
 // required:
 //    - "id"
 //    - "projectId"

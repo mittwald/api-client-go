@@ -12,7 +12,15 @@ import "fmt"
 //    - "REISSUE"
 //    - "CORRECTION"
 //    - "CANCELLATION"
+// description: "REGULAR is a standard invoice. REISSUE is a replacement for a\ncancelled invoice. CORRECTION is a credit document selected when the\ngross total is negative, including corrections or partial\ncancellations. CANCELLATION is the separate document reversing a\ncancelled invoice, with the original amounts negated and\ncancellationOf pointing to the original invoice. CANCELLATIONs\nare also possible for CORRECTION documents.\n"
 
+// REGULAR is a standard invoice. REISSUE is a replacement for a
+// cancelled invoice. CORRECTION is a credit document selected when the
+// gross total is negative, including corrections or partial
+// cancellations. CANCELLATION is the separate document reversing a
+// cancelled invoice, with the original amounts negated and
+// cancellationOf pointing to the original invoice. CANCELLATIONs
+// are also possible for CORRECTION documents.
 type InvoiceInvoiceType string
 
 const InvoiceInvoiceTypeREGULAR InvoiceInvoiceType = "REGULAR"

@@ -14,7 +14,10 @@ import "fmt"
 //            - "invoice"
 // required:
 //    - "method"
+// description: "Payment by invoice rather than direct debit. This payment term is\nnot returned as a separate field in the public invoice response.\n"
 
+// Payment by invoice rather than direct debit. This payment term is
+// not returned as a separate field in the public invoice response.
 type PaymentSettingsInvoice struct {
 	Method PaymentSettingsInvoiceMethod `json:"method"`
 }

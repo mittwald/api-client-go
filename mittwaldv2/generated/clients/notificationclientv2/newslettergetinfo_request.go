@@ -12,7 +12,7 @@ import (
 // NewsletterGetInfoRequest models a request for the 'newsletter-get-info'
 // operation. See [1] for more information.
 //
-// Getting the subscription status of the subscription.
+// Get the newsletter subscription status of the executing user.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/notification/newsletter-get-info

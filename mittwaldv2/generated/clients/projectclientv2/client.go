@@ -183,11 +183,6 @@ type Client interface {
 		req ListMembershipsForProjectRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*[]membershipv2.ProjectMembership, *http.Response, error)
-	ListProjectActivities(
-		ctx context.Context,
-		req ListProjectActivitiesRequest,
-		reqEditors ...func(req *http.Request) error,
-	) (*[]activitylogv2.LogEntry, *http.Response, error)
 	ListProjectInvites(
 		ctx context.Context,
 		req ListProjectInvitesRequest,
@@ -233,6 +228,11 @@ type Client interface {
 		req StoragespaceUpdateServerStatisticsRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
+	ListProjectActivities(
+		ctx context.Context,
+		req ListProjectActivitiesRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*[]activitylogv2.LogEntry, *http.Response, error)
 }
 type clientImpl struct {
 	client httpclient.RequestRunner
@@ -405,6 +405,8 @@ func (c *clientImpl) DeprecatedStoragespaceReplaceServerNotificationThreshold(
 }
 
 // Accept a ProjectInvite.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); accepting an expired invite fails with 404, as it does once the invite is removed.
 func (c *clientImpl) AcceptProjectInvite(
 	ctx context.Context,
 	req AcceptProjectInviteRequest,
@@ -429,6 +431,8 @@ func (c *clientImpl) AcceptProjectInvite(
 }
 
 // List Invites belonging to a Project.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired invites are not listed.
 func (c *clientImpl) ListInvitesForProject(
 	ctx context.Context,
 	req ListInvitesForProjectRequest,
@@ -589,6 +593,8 @@ func (c *clientImpl) DeleteProjectAvatar(
 }
 
 // Get a ProjectInvite.
+//
+// A pending invite expires 30 days after its last invite mail (see `expiresAt`); an expired invite is not found.
 func (c *clientImpl) GetProjectInvite(
 	ctx context.Context,
 	req GetProjectInviteRequest,
@@ -845,6 +851,8 @@ func (c *clientImpl) DeleteServerAvatar(
 }
 
 // Get a ProjectInvite by token.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); an expired invite is not found.
 func (c *clientImpl) GetProjectTokenInvite(
 	ctx context.Context,
 	req GetProjectTokenInviteRequest,
@@ -1120,35 +1128,9 @@ func (c *clientImpl) ListMembershipsForProject(
 	return &response, httpRes, nil
 }
 
-// Get the activities of a project.
-func (c *clientImpl) ListProjectActivities(
-	ctx context.Context,
-	req ListProjectActivitiesRequest,
-	reqEditors ...func(req *http.Request) error,
-) (*[]activitylogv2.LogEntry, *http.Response, error) {
-	httpReq, err := req.BuildRequest(reqEditors...)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
-	if err != nil {
-		return nil, httpRes, err
-	}
-
-	if httpRes.StatusCode >= 400 {
-		err := httperr.ErrFromResponse(httpRes)
-		return nil, httpRes, err
-	}
-
-	var response []activitylogv2.LogEntry
-	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
-		return nil, httpRes, err
-	}
-	return &response, httpRes, nil
-}
-
 // List ProjectInvites belonging to the executing user.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired invites are not listed.
 func (c *clientImpl) ListProjectInvites(
 	ctx context.Context,
 	req ListProjectInvitesRequest,
@@ -1386,4 +1368,32 @@ func (c *clientImpl) StoragespaceUpdateServerStatistics(
 	}
 
 	return httpRes, nil
+}
+
+// Get the activities of a project.
+func (c *clientImpl) ListProjectActivities(
+	ctx context.Context,
+	req ListProjectActivitiesRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*[]activitylogv2.LogEntry, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response []activitylogv2.LogEntry
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
 }

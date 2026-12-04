@@ -14,7 +14,14 @@ import "fmt"
 //    - "PAID"
 //    - "PARTIALLY_PAID"
 //    - "OVERPAID"
+// description: "NEW: deprecated and not used anymore. CONFIRMED: The default state of an invoice.\nDENIED: deprecated and not used anymore.\nPAID/PARTIALLY_PAID/OVERPAID follow the open amount: zero sets PAID;\nfor non-negative totals, open at/above total stays CONFIRMED,\notherwise PARTIALLY_PAID, negative OVERPAID; negative totals\nmirrored.\n"
 
+// NEW: deprecated and not used anymore. CONFIRMED: The default state of an invoice.
+// DENIED: deprecated and not used anymore.
+// PAID/PARTIALLY_PAID/OVERPAID follow the open amount: zero sets PAID;
+// for non-negative totals, open at/above total stays CONFIRMED,
+// otherwise PARTIALLY_PAID, negative OVERPAID; negative totals
+// mirrored.
 type InvoiceStatus string
 
 const InvoiceStatusNEW InvoiceStatus = "NEW"

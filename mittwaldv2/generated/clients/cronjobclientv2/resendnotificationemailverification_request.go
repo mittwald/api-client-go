@@ -18,7 +18,9 @@ import (
 //
 // Sends a new verification mail to the pending notification email. The link of the
 // previous mail stops working. A new mail can be requested 10 minutes after the
-// previous one at the earliest; earlier requests are answered with 429.
+// previous one at the earliest; earlier requests are answered with 429. An address
+// gets at most one verification mail per 10 minutes across all cronjobs, so the
+// mail can be delayed by a verification of another cronjob.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/cronjob/cronjob-resend-notification-email-verification

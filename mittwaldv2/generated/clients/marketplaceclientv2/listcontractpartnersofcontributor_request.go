@@ -20,6 +20,7 @@ import (
 // https://developer.mittwald.de/docs/v2/reference/marketplace/contributor-list-contract-partners-of-contributor
 type ListContractPartnersOfContributorRequest struct {
 	ContributorID       string
+	SearchTerm          *string
 	ExtensionID         *string
 	ExtensionInstanceID *string
 	Limit               *int64
@@ -64,6 +65,9 @@ func (r *ListContractPartnersOfContributorRequest) url() string {
 
 func (r *ListContractPartnersOfContributorRequest) query() url.Values {
 	q := make(url.Values)
+	if r.SearchTerm != nil {
+		q.Set("searchTerm", *r.SearchTerm)
+	}
 	if r.ExtensionID != nil {
 		q.Set("extensionId", *r.ExtensionID)
 	}

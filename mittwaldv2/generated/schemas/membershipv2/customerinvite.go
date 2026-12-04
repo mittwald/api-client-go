@@ -22,6 +22,10 @@ import (
 //    "customerName":
 //        type: "string"
 //        description: "Name of the Customer the user is invited to."
+//    "expiresAt":
+//        type: "string"
+//        format: "date-time"
+//        description: "Time the invite expires at; it can be accepted until then. Resending the invite mail extends it."
 //    "id":
 //        type: "string"
 //        format: "uuid"
@@ -51,6 +55,7 @@ type CustomerInvite struct {
 	AvatarRefId         *string           `json:"avatarRefId,omitempty"`
 	CustomerId          string            `json:"customerId"`
 	CustomerName        string            `json:"customerName"`
+	ExpiresAt           *time.Time        `json:"expiresAt,omitempty"`
 	Id                  string            `json:"id"`
 	Information         InviteInformation `json:"information"`
 	MailAddress         string            `json:"mailAddress"`

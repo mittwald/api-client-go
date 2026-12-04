@@ -18,14 +18,7 @@ import (
 // Change your password.
 //
 // If a second factor is set up, provide either `multiFactorCode` or
-// `passkeyCredential`; without one the
-// route answers `202` with `SecondFactorRequired` and changes nothing. Without
-// TOTP and passkeys your second
-// factor is a code mailed to you (`availableSecondFactors: ["email"]`): request it
-// through
-// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat
-// the request with the code as
-// `multiFactorCode`.
+// `passkeyCredential`.
 //
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-change-password
 type ChangePasswordRequest struct {

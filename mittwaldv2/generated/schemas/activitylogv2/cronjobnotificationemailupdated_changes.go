@@ -13,12 +13,17 @@ import "fmt"
 //        properties:
 //            "notificationEmailConfigured":
 //                type: "boolean"
+//            "notificationEmailVerificationPending":
+//                type: "boolean"
 //        required:
 //            - "notificationEmailConfigured"
 //    "before":
 //        type: "object"
 //        properties:
 //            "notificationEmailConfigured":
+//                type: "boolean"
+//                nullable: true
+//            "notificationEmailVerificationPending":
 //                type: "boolean"
 //                nullable: true
 //        required:

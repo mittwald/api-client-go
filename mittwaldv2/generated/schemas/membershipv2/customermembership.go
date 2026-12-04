@@ -22,7 +22,10 @@ import (
 //    "email":
 //        type: "string"
 //        format: "email"
-//        description: "Email used by the invited user."
+//        description: "Mail address of the user. If `emailHidden` is true, this is the placeholder `hidden@contact-details.invalid`: only members of the customer and mittwald employees see member mail addresses."
+//    "emailHidden":
+//        type: "boolean"
+//        description: "True if `email` is a placeholder because the caller may not see the mail address of this member."
 //    "expiresAt":
 //        type: "string"
 //        format: "date-time"
@@ -47,7 +50,10 @@ import (
 //        description: "Date the CustomerMembership was created at."
 //    "mfa":
 //        type: "boolean"
-//        description: "MFA activated by the user."
+//        description: "Whether the user has MFA activated. If `mfaHidden` is true, this is `false` and does not reflect the user's MFA status: only owners of the customer see it."
+//    "mfaHidden":
+//        type: "boolean"
+//        description: "True if `mfa` is a placeholder because the caller may not see the MFA status of this member."
 //    "role": {"$ref": "#/components/schemas/de.mittwald.v1.membership.CustomerRoles"}
 //    "userId":
 //        type: "string"
@@ -67,6 +73,7 @@ type CustomerMembership struct {
 	AvatarRef   *string       `json:"avatarRef,omitempty"`
 	CustomerId  string        `json:"customerId"`
 	Email       string        `json:"email"`
+	EmailHidden *bool         `json:"emailHidden,omitempty"`
 	ExpiresAt   *time.Time    `json:"expiresAt,omitempty"`
 	FirstName   string        `json:"firstName"`
 	Id          string        `json:"id"`
@@ -74,6 +81,7 @@ type CustomerMembership struct {
 	LastName    string        `json:"lastName"`
 	MemberSince *time.Time    `json:"memberSince,omitempty"`
 	Mfa         bool          `json:"mfa"`
+	MfaHidden   *bool         `json:"mfaHidden,omitempty"`
 	Role        CustomerRoles `json:"role"`
 	UserId      string        `json:"userId"`
 }

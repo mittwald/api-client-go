@@ -145,6 +145,8 @@ func NewClient(client httpclient.RequestRunner) Client {
 }
 
 // Accept a CustomerInvite.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); accepting an expired invite fails with 404, as it does once the invite is removed.
 func (c *clientImpl) AcceptCustomerInvite(
 	ctx context.Context,
 	req AcceptCustomerInviteRequest,
@@ -169,6 +171,8 @@ func (c *clientImpl) AcceptCustomerInvite(
 }
 
 // List Invites belonging to a Customer.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired invites are not listed.
 func (c *clientImpl) ListInvitesForCustomer(
 	ctx context.Context,
 	req ListInvitesForCustomerRequest,
@@ -305,6 +309,8 @@ func (c *clientImpl) DeclineCustomerInvite(
 }
 
 // Get a CustomerInvite.
+//
+// A pending invite expires 30 days after its last invite mail (see `expiresAt`); an expired invite is not found.
 func (c *clientImpl) GetCustomerInvite(
 	ctx context.Context,
 	req GetCustomerInviteRequest,
@@ -517,6 +523,8 @@ func (c *clientImpl) DeleteCustomer(
 }
 
 // Get a CustomerInvite by token.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); an expired invite is not found.
 func (c *clientImpl) GetCustomerTokenInvite(
 	ctx context.Context,
 	req GetCustomerTokenInviteRequest,
@@ -573,6 +581,8 @@ func (c *clientImpl) IsCustomerLegallyCompetent(
 }
 
 // List CustomerInvites belonging to the executing user.
+//
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired invites are not listed.
 func (c *clientImpl) ListCustomerInvites(
 	ctx context.Context,
 	req ListCustomerInvitesRequest,

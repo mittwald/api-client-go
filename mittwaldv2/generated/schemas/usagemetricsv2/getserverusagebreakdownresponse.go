@@ -17,7 +17,7 @@ import (
 //        description: "Absolute database usage (CPU seconds per second or memory bytes), labelled with `database_type` and `database_version`."
 //    "limit":
 //        type: "number"
-//        description: "Current server limit in the unit of the requested metric (CPU seconds per second or memory bytes)."
+//        description: "Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes)."
 //        example: 4
 //    "projects":
 //        type: "array"

@@ -15,6 +15,16 @@ import (
 //
 // Get all SSHUsers for a Project.
 //
+// Lists the project's SSH users. A client connects on port 22 with `ssh
+// <userName>@<targetShortId>@ssh.<clusterId>.<clusterDomain>`: take `userName`
+// from the returned user and `clusterId` and `clusterDomain` from `GET
+// /v2/projects/{projectId}` (`project-get-project`). `<targetShortId>` selects
+// where the session lands: the short ID of an app installation from `GET
+// /v2/projects/{projectId}/app-installations` opens the project host, the
+// `shortId` of a running container service from `GET
+// /v2/projects/{projectId}/stacks` (`services[].shortId`) opens that container.
+// Example: `ssh ssh-a1b2c3@a-d4e5f6@ssh.espelkamp.project.host`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ssh/sftp
 // user/ssh-user-list-ssh-users
 type ListSSHUsersRequest struct {

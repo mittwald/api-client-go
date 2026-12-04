@@ -14,7 +14,7 @@ import (
 var _ = Describe("CronjobNotificationEmailUpdatedChanges", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"after\":{\"notificationEmailConfigured\":true},\"before\":{\"notificationEmailConfigured\":true}}")
+			exampleJSON := []byte("{\"after\":{\"notificationEmailConfigured\":true,\"notificationEmailVerificationPending\":true},\"before\":{\"notificationEmailConfigured\":true,\"notificationEmailVerificationPending\":true}}")
 
 			sut := activitylogv2.CronjobNotificationEmailUpdatedChanges{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

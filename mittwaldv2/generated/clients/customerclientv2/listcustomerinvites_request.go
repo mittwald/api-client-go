@@ -15,6 +15,9 @@ import (
 //
 // List CustomerInvites belonging to the executing user.
 //
+// An invite expires 30 days after its last invite mail (see `expiresAt`); expired
+// invites are not listed.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/customer/customer-list-customer-invites
 type ListCustomerInvitesRequest struct {

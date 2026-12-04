@@ -14,6 +14,9 @@ import (
 //
 // Get a ProjectInvite by token.
 //
+// An invite expires 30 days after its last invite mail (see `expiresAt`); an
+// expired invite is not found.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-get-project-token-invite
 type GetProjectTokenInviteRequest struct {

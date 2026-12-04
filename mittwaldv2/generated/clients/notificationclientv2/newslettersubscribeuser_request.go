@@ -17,6 +17,8 @@ import (
 //
 // Subscribe a user to the mStudio newsletter.
 //
+// First and last name are truncated to 100 characters.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/notification/newsletter-subscribe-user
 type NewsletterSubscribeUserRequest struct {

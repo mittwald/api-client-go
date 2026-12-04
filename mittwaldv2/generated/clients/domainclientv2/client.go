@@ -2041,6 +2041,8 @@ func (c *clientImpl) ListIngresses(
 }
 
 // Create an Ingress.
+//
+// A root Ingress (e.g. `example.com`) is created with `senderLoginProtection` enabled.
 func (c *clientImpl) CreateIngress(
 	ctx context.Context,
 	req CreateIngressRequest,

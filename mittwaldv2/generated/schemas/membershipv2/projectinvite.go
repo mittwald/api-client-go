@@ -15,6 +15,10 @@ import (
 //        type: "string"
 //        format: "uuid"
 //        description: "Reference to the Project's avatar."
+//    "expiresAt":
+//        type: "string"
+//        format: "date-time"
+//        description: "Time the invite expires at; it can be accepted until then. Resending the invite mail extends it."
 //    "id":
 //        type: "string"
 //        format: "uuid"
@@ -49,6 +53,7 @@ import (
 
 type ProjectInvite struct {
 	AvatarRefId         *string           `json:"avatarRefId,omitempty"`
+	ExpiresAt           *time.Time        `json:"expiresAt,omitempty"`
 	Id                  string            `json:"id"`
 	Information         InviteInformation `json:"information"`
 	MailAddress         string            `json:"mailAddress"`

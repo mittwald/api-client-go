@@ -19,14 +19,7 @@ import (
 // Create a challenge to register a new passkey.
 //
 // Confirm your identity with the password and, if a second factor is set up, with
-// `multiFactorCode` or
-// `passkeyCredential`; without one the route answers `202` with
-// `SecondFactorRequired`. Without TOTP and
-// passkeys your second factor is a code mailed to you (`availableSecondFactors:
-// ["email"]`): request it through
-// `POST /v2/users/self/credentials/actions/request-second-factor-code` and repeat
-// the request with the code as
-// `multiFactorCode`.
+// `multiFactorCode` or `passkeyCredential`.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-create-passkey-registration-challenge

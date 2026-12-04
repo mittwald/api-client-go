@@ -42,6 +42,11 @@ import (
 //        format: "uuid"
 //    "parentCustomerId":
 //        type: "string"
+//    "pricingDetails": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.PricePlanDetails"}
+//    "projectId":
+//        type: "string"
+//    "variantKey":
+//        type: "string"
 // required:
 //    - "extensionInstanceId"
 //    - "extensionId"
@@ -55,11 +60,22 @@ type ContractPartner struct {
 	ExtensionId         string                         `json:"extensionId"`
 	ExtensionInstanceId string                         `json:"extensionInstanceId"`
 	ParentCustomerId    string                         `json:"parentCustomerId"`
+	PricingDetails      *PricePlanDetails              `json:"pricingDetails,omitempty"`
+	ProjectId           *string                        `json:"projectId,omitempty"`
+	VariantKey          *string                        `json:"variantKey,omitempty"`
 }
 
 func (o *ContractPartner) Validate() error {
 	if err := o.ContractPartner.Validate(); err != nil {
 		return fmt.Errorf("invalid property contractPartner: %w", err)
+	}
+	if err := func() error {
+		if o.PricingDetails == nil {
+			return nil
+		}
+		return o.PricingDetails.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property pricingDetails: %w", err)
 	}
 	return nil
 }
