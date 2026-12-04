@@ -12,6 +12,9 @@ jobs:
   generate:
     runs-on: ubuntu-24.04
     strategy:
+      # Generation for the production and dev specs is independent; a failure
+      # in one (e.g. caused by a dev-only spec change) must not cancel the other.
+      fail-fast: false
       matrix:
         source:
           - url: https://api.mittwald.de/v2/openapi.json
