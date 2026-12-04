@@ -10,7 +10,7 @@ package ingressv2
 //        type: "string"
 //    "verified":
 //        type: "boolean"
-//        description: "Whether the domain ownership is verified or not."
+//        description: "Whether domain ownership has been verified for this ingress. Default project ingresses use a hostname owned by mittwald and therefore do not require verification."
 // required:
 //    - "verified"
 

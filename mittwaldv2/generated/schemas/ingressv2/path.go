@@ -10,12 +10,14 @@ import "fmt"
 // properties:
 //    "path":
 //        type: "string"
+//        description: "Configured URL path, normalized to lowercase with a leading slash and no trailing slash, except for `/`."
 //    "target":
 //        oneOf:
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.ingress.TargetUrl"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.ingress.TargetInstallation"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.ingress.TargetUseDefaultPage"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.ingress.TargetContainer"}
+//        description: "Supported target mappings identify an AppInstallation, a container, a redirect URL, or the default page."
 // required:
 //    - "path"
 //    - "target"

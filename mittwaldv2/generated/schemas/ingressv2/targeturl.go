@@ -9,6 +9,7 @@ package ingressv2
 //    "url":
 //        type: "string"
 //        format: "uri"
+//        description: "URL that requests to this path are redirected to."
 // required:
 //    - "url"
 

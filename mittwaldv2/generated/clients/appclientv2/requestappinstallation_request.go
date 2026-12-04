@@ -17,6 +17,19 @@ import (
 //
 // Request an AppInstallation.
 //
+// Creates an AppInstallation of an AppVersion in the project. Send the user inputs
+// applicable when installing the selected AppVersion with its `systemSoftware`:
+// inputs whose `lifecycleConstraint` is `installation` or `reconfigure`. Inputs
+// with `required: true` must be sent unless a non-empty `defaultValue` supplies
+// them. A required input with `enabledBy` is only required when at least one input
+// named there is supplied or defaulted. Sending an input with `enabledBy` also
+// requires all inputs named there. A `dataSource` only tells mStudio where to look
+// for a suggested value; it does not supply a value on the server or override
+// these rules. Values must satisfy each input's `validationSchema` and, if set,
+// its `additionalValidationSchema` (password rules). For `host`, prefer a full URL
+// such as `https://example.com`; its `validationSchema` may require the `https://`
+// scheme.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/app/app-request-appinstallation
 type RequestAppinstallationRequest struct {

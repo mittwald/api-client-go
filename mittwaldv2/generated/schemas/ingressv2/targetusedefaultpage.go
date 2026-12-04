@@ -8,6 +8,7 @@ package ingressv2
 // properties:
 //    "useDefaultPage":
 //        type: "boolean"
+//        description: "Whether the default page is served at this path."
 // required:
 //    - "useDefaultPage"
 

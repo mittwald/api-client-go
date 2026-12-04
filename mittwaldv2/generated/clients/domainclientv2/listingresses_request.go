@@ -15,6 +15,10 @@ import (
 //
 // List Ingresses.
 //
+// Lists accessible ingresses and their configured routing targets.
+// Set `projectId` to restrict the list to a project; the other filters
+// further restrict the results.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ingress-list-ingresses
 type ListIngressesRequest struct {
