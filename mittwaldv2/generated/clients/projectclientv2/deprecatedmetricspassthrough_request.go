@@ -17,10 +17,8 @@ import (
 //
 // This route used to proxy the metrics Grafana and no longer serves data. Every
 // authenticated request answers `410 Gone`.
-// Use `GET /v2/projects/{projectId}/usage-metrics`, `GET
-// /v2/projects/{projectId}/usage-metrics/breakdown`,
-// `GET /v2/servers/{serverId}/usage-metrics` or `GET
-// /v2/servers/{serverId}/usage-metrics/breakdown` instead.
+// Use `GET /v2/projects/{projectId}/usage-metrics` or `GET
+// /v2/servers/{serverId}/usage-metrics` instead.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/deprecated-project-metrics-passthrough

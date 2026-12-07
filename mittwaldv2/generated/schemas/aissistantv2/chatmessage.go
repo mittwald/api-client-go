@@ -17,5 +17,5 @@ package aissistantv2
 // description: "An AG-UI message. The full shape follows the AG-UI message schema; this schema names only the fields every message has. A message may nest at most 64 levels, the message object counting as level 1."
 // example: {"content": "How do I add a domain to project p-XXXXXX?", "id": "msg-user-1", "role": "user"}
 
-// item type: &generator.UnknownType{BaseType:generator.BaseType{Names:generator.SchemaName{PackageKey:"aissistantv2", PackagePath:"schemas/aissistantv2/chatmessage.go", StructName:"ChatMessage", ForceNamedType:true}, schema:(*base.SchemaProxy)(0xdb94e4763c0)}}
+// item type: &generator.UnknownType{BaseType:generator.BaseType{Names:generator.SchemaName{PackageKey:"aissistantv2", PackagePath:"schemas/aissistantv2/chatmessage.go", StructName:"ChatMessage", ForceNamedType:true}, schema:(*base.SchemaProxy)(0xb171ba72780)}}
 type ChatMessage = map[string]any

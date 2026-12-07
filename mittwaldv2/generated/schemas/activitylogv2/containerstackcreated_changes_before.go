@@ -9,16 +9,11 @@ package activitylogv2
 //    "description":
 //        type: "string"
 //        nullable: true
-//    "storage":
-//        type: "string"
-//        nullable: true
 // required:
 //    - "description"
-//    - "storage"
 
 type ContainerStackCreatedChangesBefore struct {
 	Description string `json:"description"`
-	Storage     string `json:"storage"`
 }
 
 func (o *ContainerStackCreatedChangesBefore) Validate() error {

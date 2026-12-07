@@ -284,6 +284,35 @@ func (c *clientImpl) GetAppinstallationErrorAnalysis(
 }
 
 // Get an AppInstallation.
+//
+// The configured public URL, when present, is the `value` of the `userInputs`
+// entry named `host` (case-insensitive). It is configuration, not proof that
+// an ingress currently routes requests to this installation.
+//
+// To inspect the configured URL's target, list the project's ingresses with
+// `GET /v2/ingresses?projectId={projectId}`, using this installation's `projectId`.
+// Host reconciliation compares the URL's hostname with `hostname` and its
+// path with `paths[].path`. A scheme is optional; hostname case and a trailing
+// hostname dot are ignored. Ingress hostnames are stored as Unicode;
+// reconciliation does not equate Punycode and Unicode spellings.
+// Ingress paths are stored lowercase and compared case-sensitively:
+// `/Blog` does not match `/blog`. An empty path, `/`, and trailing path
+// slashes are equivalent for this comparison.
+//
+// An exact path entry identifies an explicit route. Its
+// `paths[].target.installationId` equals this installation's `id` when it
+// directly targets this installation. Another installation ID, `container`,
+// `url`, or `useDefaultPage: true` is a different target.
+// Without an exact entry, a parent path can still serve the URL: an ingress
+// with only `/` can serve `/blog`. Inspect parent path targets too before
+// concluding that no route serves the configured URL. Do not filter by
+// `appInstallationId` for this check: it would omit ingresses pointing elsewhere.
+//
+// Check `isEnabled` and `ownership.verified` separately from the target.
+// Default project ingresses do not require ownership verification.
+// The installation's `phase` does not report its ingress target. If `host`
+// is absent or has no hostname, this response does not identify a configured
+// URL to compare; do not infer a target mismatch from that absence.
 func (c *clientImpl) GetAppinstallation(
 	ctx context.Context,
 	req GetAppinstallationRequest,
@@ -556,6 +585,34 @@ func (c *clientImpl) ListAppinstallationsForUser(
 }
 
 // List AppInstallations belonging to a Project.
+//
+// An installation's configured public URL, when present, is the `value` of the
+// `userInputs` entry named `host` (case-insensitive). It is configuration, not
+// proof that an ingress currently routes requests to this installation.
+//
+// To inspect the configured URL's target, list the project's ingresses with
+// `GET /v2/ingresses?projectId={projectId}`. Host reconciliation compares the
+// URL's hostname with `hostname` and its path with `paths[].path`. A scheme
+// is optional; hostname case and a trailing hostname dot are ignored.
+// Ingress hostnames are stored as Unicode; reconciliation does not equate
+// Punycode and Unicode spellings. Ingress paths are stored lowercase and
+// compared case-sensitively: `/Blog` does not match `/blog`. An empty path,
+// `/`, and trailing path slashes are equivalent for this comparison.
+//
+// An exact path entry identifies an explicit route. Its
+// `paths[].target.installationId` equals this installation's `id` when it
+// directly targets this installation. Another installation ID, `container`,
+// `url`, or `useDefaultPage: true` is a different target.
+// Without an exact entry, a parent path can still serve the URL: an ingress
+// with only `/` can serve `/blog`. Inspect parent path targets too before
+// concluding that no route serves the configured URL. Do not filter by
+// `appInstallationId` for this check: it would omit ingresses pointing elsewhere.
+//
+// Check `isEnabled` and `ownership.verified` separately from the target.
+// Default project ingresses do not require ownership verification.
+// An installation's `phase` does not report its ingress target. If `host`
+// is absent or has no hostname, this response does not identify a configured
+// URL to compare; do not infer a target mismatch from that absence.
 func (c *clientImpl) ListAppinstallations(
 	ctx context.Context,
 	req ListAppinstallationsRequest,
@@ -698,6 +755,8 @@ func (c *clientImpl) ListSystemsoftwares(
 }
 
 // List SystemSoftwareVersions belonging to a SystemSoftware.
+//
+// Lists visible, enabled versions of the SystemSoftware. Use `recommended=true` for the version choices offered by mStudio, optionally restricted by the AppVersion's dependency `versionRange`. A listed version is not necessarily unexpired: compare `expiryDate` with the current time. Existing installations can reference versions outside the recommended selection.
 func (c *clientImpl) ListSystemsoftwareversions(
 	ctx context.Context,
 	req ListSystemsoftwareversionsRequest,

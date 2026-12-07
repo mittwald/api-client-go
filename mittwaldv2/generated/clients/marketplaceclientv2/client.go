@@ -250,6 +250,11 @@ type Client interface {
 		req GetExtensionRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*any, *http.Response, error)
+	GetOwnExtensionStatistics(
+		ctx context.Context,
+		req GetOwnExtensionStatisticsRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*marketplacev2.DetailedExtensionStatistics, *http.Response, error)
 	GetProjectExtensionInstanceOrders(
 		ctx context.Context,
 		req GetProjectExtensionInstanceOrdersRequest,
@@ -350,11 +355,6 @@ type Client interface {
 		req CustomerUpdatePaymentMethodRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*CustomerUpdatePaymentMethodResponse, *http.Response, error)
-	GetOwnExtensionStatistics(
-		ctx context.Context,
-		req GetOwnExtensionStatisticsRequest,
-		reqEditors ...func(req *http.Request) error,
-	) (*marketplacev2.DetailedExtensionStatistics, *http.Response, error)
 }
 type clientImpl struct {
 	client httpclient.RequestRunner
@@ -1662,6 +1662,34 @@ func (c *clientImpl) GetExtension(
 	return &response, httpRes, nil
 }
 
+// Get detailed statistics of an own Extension.
+func (c *clientImpl) GetOwnExtensionStatistics(
+	ctx context.Context,
+	req GetOwnExtensionStatisticsRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*marketplacev2.DetailedExtensionStatistics, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response marketplacev2.DetailedExtensionStatistics
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
 // Get all open extension orders for given project
 func (c *clientImpl) GetProjectExtensionInstanceOrders(
 	ctx context.Context,
@@ -2198,34 +2226,6 @@ func (c *clientImpl) CustomerUpdatePaymentMethod(
 	}
 
 	var response CustomerUpdatePaymentMethodResponse
-	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
-		return nil, httpRes, err
-	}
-	return &response, httpRes, nil
-}
-
-// Get detailed statistics of an own Extension.
-func (c *clientImpl) GetOwnExtensionStatistics(
-	ctx context.Context,
-	req GetOwnExtensionStatisticsRequest,
-	reqEditors ...func(req *http.Request) error,
-) (*marketplacev2.DetailedExtensionStatistics, *http.Response, error) {
-	httpReq, err := req.BuildRequest(reqEditors...)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
-	if err != nil {
-		return nil, httpRes, err
-	}
-
-	if httpRes.StatusCode >= 400 {
-		err := httperr.ErrFromResponse(httpRes)
-		return nil, httpRes, err
-	}
-
-	var response marketplacev2.DetailedExtensionStatistics
 	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
 		return nil, httpRes, err
 	}

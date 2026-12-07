@@ -8,15 +8,11 @@ package activitylogv2
 // properties:
 //    "description":
 //        type: "string"
-//    "storage":
-//        type: "string"
 // required:
 //    - "description"
-//    - "storage"
 
 type ContainerStackCreatedChangesAfter struct {
 	Description string `json:"description"`
-	Storage     string `json:"storage"`
 }
 
 func (o *ContainerStackCreatedChangesAfter) Validate() error {

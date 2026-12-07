@@ -11,6 +11,10 @@ import (
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "limit":
+//        type: "number"
+//        description: "Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes). Only returned for server usage; absent for project usage and when the server has no limit at that time."
+//        example: 4
 //    "series":
 //        type: "array"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.usagemetrics.Series"}
@@ -19,6 +23,7 @@ import (
 //    - "series"
 
 type GetUsageResponse struct {
+	Limit  *float64 `json:"limit,omitempty"`
 	Series []Series `json:"series"`
 }
 

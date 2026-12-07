@@ -23,6 +23,7 @@ type GetUsageMetricsRequest struct {
 	Metric    GetUsageMetricsRequestQueryMetric
 	From      *time.Time
 	To        *time.Time
+	GroupBy   *GetUsageMetricsRequestQueryGroupBy
 }
 
 // BuildRequest builds an *http.Request instance from this request that may be used
@@ -66,6 +67,9 @@ func (r *GetUsageMetricsRequest) query() url.Values {
 	}
 	if r.To != nil {
 		q.Set("to", r.To.Format(time.RFC3339))
+	}
+	if r.GroupBy != nil {
+		q.Set("groupBy", string(*r.GroupBy))
 	}
 	return q
 }

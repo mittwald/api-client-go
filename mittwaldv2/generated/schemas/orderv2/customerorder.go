@@ -24,7 +24,7 @@ import (
 //        format: "date-time"
 //    "invoicingPeriod":
 //        type: "number"
-//        description: "Invoicing period in months"
+//        description: "Invoicing period in months. A value of 0 means no invoicing period is specified on the order, not a free order or a monthly invoicing period. Recurring prices are monthly amounts, not totals for this period."
 //        example: 12
 //    "items":
 //        type: "array"

@@ -14,7 +14,7 @@ import (
 var _ = Describe("ContainerStackCreated", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"changes\":{\"after\":{\"description\":\"string\",\"storage\":\"string\"},\"before\":{\"description\":\"string\",\"storage\":\"string\"}},\"name\":\"container.stack-created\",\"parameters\":{\"stack\":{\"aggregate\":{\"aggregate\":\"string\",\"domain\":\"string\",\"id\":\"string\"},\"name\":\"string\"}}}")
+			exampleJSON := []byte("{\"changes\":{\"after\":{\"description\":\"string\"},\"before\":{\"description\":\"string\"}},\"name\":\"container.stack-created\",\"parameters\":{\"stack\":{\"aggregate\":{\"aggregate\":\"string\",\"domain\":\"string\",\"id\":\"string\"},\"name\":\"string\"}}}")
 
 			sut := activitylogv2.ContainerStackCreated{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

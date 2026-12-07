@@ -7,12 +7,15 @@ package contractclientv2
 // properties:
 //    "machineTypePrice":
 //        type: "number"
+//        description: "Net machine type price per month in euro cents (EUR)."
 //        example: 100
 //    "storagePrice":
 //        type: "number"
+//        description: "Net storage price per month in euro cents (EUR)."
 //        example: 900
 //    "totalPrice":
 //        type: "number"
+//        description: "Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month."
 //        example: 1000
 // required:
 //    - "totalPrice"

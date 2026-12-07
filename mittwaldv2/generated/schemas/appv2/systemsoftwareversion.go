@@ -16,6 +16,7 @@ import (
 //    "expiryDate":
 //        type: "string"
 //        format: "date-time"
+//        description: "Timestamp after which this version is expired. The SystemSoftware version list does not automatically exclude versions past this date, even with `recommended=true`. Compare this timestamp with the current time before describing a version as unexpired."
 //    "externalVersion":
 //        type: "string"
 //    "fee": {"$ref": "#/components/schemas/de.mittwald.v1.fee.FeeStrategy"}
@@ -26,6 +27,7 @@ import (
 //        type: "string"
 //    "recommended":
 //        type: "boolean"
+//        description: "In the SystemSoftware version list, `true` identifies the version with the highest `internalVersion` among the returned versions. Other versions returned with the query parameter `recommended=true` can have this field set to `false`."
 //    "systemSoftwareDependencies":
 //        type: "array"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.app.SystemSoftwareDependency"}

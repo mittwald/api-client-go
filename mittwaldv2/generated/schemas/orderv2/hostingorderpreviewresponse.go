@@ -8,15 +8,18 @@ package orderv2
 // properties:
 //    "machineTypePrice":
 //        type: "number"
+//        description: "Net machine type price per month in euro cents (EUR)."
 //        example: 500
 //    "possibleFreeTrialDays":
 //        type: "number"
 //        example: 10
 //    "storagePrice":
 //        type: "number"
+//        description: "Net storage price per month in euro cents (EUR)."
 //        example: 1000
 //    "totalPrice":
 //        type: "number"
+//        description: "Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month."
 //        example: 1500
 // required:
 //    - "totalPrice"

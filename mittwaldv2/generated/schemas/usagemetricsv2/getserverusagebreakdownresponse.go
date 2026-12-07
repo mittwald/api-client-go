@@ -14,7 +14,7 @@ import (
 //    "databases":
 //        type: "array"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.usagemetrics.Series"}
-//        description: "Absolute database usage (CPU seconds per second or memory bytes), labelled with `database_type` and `database_version`."
+//        description: "Absolute database usage (CPU seconds per second or memory bytes), labeled with `database_type` and `database_version`."
 //    "limit":
 //        type: "number"
 //        description: "Server limit at the end of the requested time range (or now, if the range ends in the future), in the unit of the requested metric (CPU seconds per second or memory bytes)."
@@ -22,7 +22,7 @@ import (
 //    "projects":
 //        type: "array"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.usagemetrics.Series"}
-//        description: "Usage per project relative to the server limit, labelled with `project`."
+//        description: "Usage per project relative to the server limit, labeled with `project`."
 // required:
 //    - "projects"
 //    - "databases"

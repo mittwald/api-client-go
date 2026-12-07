@@ -14,7 +14,7 @@ import (
 var _ = Describe("GetUsageResponse", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"series\":[{\"labels\":{\"project\":\"p-XXXXXX\"},\"samples\":[{\"time\":\"2026-11-10T12:00:00.000Z\",\"value\":0.42}]}]}")
+			exampleJSON := []byte("{\"limit\":4,\"series\":[{\"labels\":{\"project\":\"p-XXXXXX\"},\"samples\":[{\"time\":\"2026-11-10T12:00:00.000Z\",\"value\":0.42}]}]}")
 
 			sut := usagemetricsv2.GetUsageResponse{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

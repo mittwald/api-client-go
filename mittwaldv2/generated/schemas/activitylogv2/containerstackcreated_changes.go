@@ -13,23 +13,16 @@ import "fmt"
 //        properties:
 //            "description":
 //                type: "string"
-//            "storage":
-//                type: "string"
 //        required:
 //            - "description"
-//            - "storage"
 //    "before":
 //        type: "object"
 //        properties:
 //            "description":
 //                type: "string"
 //                nullable: true
-//            "storage":
-//                type: "string"
-//                nullable: true
 //        required:
 //            - "description"
-//            - "storage"
 
 type ContainerStackCreatedChanges struct {
 	After  *ContainerStackCreatedChangesAfter  `json:"after,omitempty"`
