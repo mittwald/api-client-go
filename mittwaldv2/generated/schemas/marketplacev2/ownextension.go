@@ -31,6 +31,9 @@ import (
 //    "deprecation": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionDeprecation"}
 //    "description":
 //        type: "string"
+//    "descriptionEn":
+//        type: "string"
+//        description: "English short description, when provided. Otherwise consumers can fall back to description."
 //    "detailedDescriptions": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.DetailedDescriptions"}
 //    "disabled":
 //        type: "boolean"
@@ -58,6 +61,9 @@ import (
 //        description: "This is the FileId of the Logo. Retrieve the file with this id on `/v2/files/{logoRefId}`."
 //    "name":
 //        type: "string"
+//    "nameEn":
+//        type: "string"
+//        description: "English name, when provided. Otherwise consumers can fall back to name."
 //    "pricing":
 //        oneOf:
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.MonthlyPricePlanStrategy"}
@@ -144,6 +150,7 @@ type OwnExtension struct {
 	DeletionDeadline      *time.Time                    `json:"deletionDeadline,omitempty"`
 	Deprecation           *ExtensionDeprecation         `json:"deprecation,omitempty"`
 	Description           *string                       `json:"description,omitempty"`
+	DescriptionEn         *string                       `json:"descriptionEn,omitempty"`
 	DetailedDescriptions  *DetailedDescriptions         `json:"detailedDescriptions,omitempty"`
 	Disabled              *bool                         `json:"disabled,omitempty"`
 	ExternalFrontends     []ExternalComponent           `json:"externalFrontends,omitempty"`
@@ -154,6 +161,7 @@ type OwnExtension struct {
 	IsDeletionScheduled   *bool                         `json:"isDeletionScheduled,omitempty"`
 	LogoRefId             *string                       `json:"logoRefId,omitempty"`
 	Name                  string                        `json:"name"`
+	NameEn                *string                       `json:"nameEn,omitempty"`
 	Pricing               *OwnExtensionPricing          `json:"pricing,omitempty"`
 	PricingDetails        *PricePlanDetails             `json:"pricingDetails,omitempty"`
 	Published             bool                          `json:"published"`

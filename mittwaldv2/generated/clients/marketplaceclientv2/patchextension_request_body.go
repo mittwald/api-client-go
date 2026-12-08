@@ -21,6 +21,10 @@ import (
 //    "deprecation": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionDeprecation"}
 //    "description":
 //        type: "string"
+//    "descriptionEn":
+//        type: "string"
+//        description: "Set to null to remove the English short description."
+//        nullable: true
 //    "detailedDescriptions":
 //        allOf:
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.DetailedDescriptions"}
@@ -35,6 +39,12 @@ import (
 //        nullable: true
 //    "name":
 //        type: "string"
+//    "nameEn":
+//        type: "string"
+//        maxLength: 45
+//        minLength: 1
+//        description: "Set to null to remove the English name."
+//        nullable: true
 //    "scopes":
 //        type: "array"
 //        items:
@@ -56,10 +66,12 @@ type PatchExtensionRequestBody struct {
 	Assets               []string                                       `json:"assets,omitempty"`
 	Deprecation          *marketplacev2.ExtensionDeprecation            `json:"deprecation,omitempty"`
 	Description          *string                                        `json:"description,omitempty"`
+	DescriptionEn        *string                                        `json:"descriptionEn,omitempty"`
 	DetailedDescriptions *PatchExtensionRequestBodyDetailedDescriptions `json:"detailedDescriptions,omitempty"`
 	ExternalFrontends    []marketplacev2.ExternalComponent              `json:"externalFrontends,omitempty"`
 	FrontendFragments    map[string]any                                 `json:"frontendFragments,omitempty"`
 	Name                 *string                                        `json:"name,omitempty"`
+	NameEn               *string                                        `json:"nameEn,omitempty"`
 	Scopes               []string                                       `json:"scopes,omitempty"`
 	SubTitle             *marketplacev2.SubTitle                        `json:"subTitle,omitempty"`
 	Support              *marketplacev2.SupportMeta                     `json:"support,omitempty"`

@@ -33,20 +33,20 @@ import (
 //    "name":
 //        type: "string"
 //        example: "PHP below 8.1"
+//    "recipientSelectionId":
+//        type: "string"
+//        format: "uuid"
 //    "recipientType":
 //        type: "string"
 //        enum:
 //            - "customer"
 //            - "user"
-//    "selectionId":
-//        type: "string"
-//        format: "uuid"
 //    "updatedAt":
 //        type: "string"
 //        format: "date-time"
 //        description: "Last change of name, description, recipient type or filter. Consumers that resolve a selection can store it to see later whether it has changed."
 // required:
-//    - "selectionId"
+//    - "recipientSelectionId"
 //    - "name"
 //    - "description"
 //    - "recipientType"
@@ -58,16 +58,16 @@ import (
 //    - "deleted"
 
 type Selection struct {
-	AuthorId      string                 `json:"authorId"`
-	Automatic     bool                   `json:"automatic"`
-	CreatedAt     time.Time              `json:"createdAt"`
-	Deleted       bool                   `json:"deleted"`
-	Description   string                 `json:"description"`
-	Filter        any                    `json:"filter"`
-	Name          string                 `json:"name"`
-	RecipientType SelectionRecipientType `json:"recipientType"`
-	SelectionId   string                 `json:"selectionId"`
-	UpdatedAt     time.Time              `json:"updatedAt"`
+	AuthorId             string                 `json:"authorId"`
+	Automatic            bool                   `json:"automatic"`
+	CreatedAt            time.Time              `json:"createdAt"`
+	Deleted              bool                   `json:"deleted"`
+	Description          string                 `json:"description"`
+	Filter               any                    `json:"filter"`
+	Name                 string                 `json:"name"`
+	RecipientSelectionId string                 `json:"recipientSelectionId"`
+	RecipientType        SelectionRecipientType `json:"recipientType"`
+	UpdatedAt            time.Time              `json:"updatedAt"`
 }
 
 func (o *Selection) Validate() error {

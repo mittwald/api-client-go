@@ -23,6 +23,7 @@ import (
 //        description: "Time the resulting ProjectMembership should expire at."
 //    "message":
 //        type: "string"
+//        maxLength: 800
 //        description: "Message contained in the ProjectInvite."
 //    "role": {"$ref": "#/components/schemas/de.mittwald.v1.membership.ProjectRoles"}
 // required:
