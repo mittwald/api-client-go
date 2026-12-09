@@ -39,6 +39,7 @@ import "fmt"
 //        minimum: 1
 //    "interval":
 //        type: "string"
+//        description: "Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`."
 //        example: "*/5 * * * *"
 //    "target":
 //        oneOf:
@@ -46,6 +47,7 @@ import "fmt"
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.cronjob.ServiceTarget"}
 //    "timeZone":
 //        type: "string"
+//        description: "IANA time zone name used to evaluate `interval`, for example `Europe/Berlin`. Defaults to `UTC` when omitted."
 //        example: "Europe/Berlin"
 //    "timeout":
 //        type: "integer"

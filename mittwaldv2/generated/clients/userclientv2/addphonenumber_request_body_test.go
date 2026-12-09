@@ -14,7 +14,7 @@ import (
 var _ = Describe("AddPhoneNumberRequestBody", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"phoneNumber\":\"+491701234567\"}")
+			exampleJSON := []byte("{\"channel\":\"sms\",\"phoneNumber\":\"+491701234567\"}")
 
 			sut := userclientv2.AddPhoneNumberRequestBody{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
