@@ -8,12 +8,16 @@ package containerv2
 // properties:
 //    "port":
 //        type: "string"
+//        description: "Container port of that Service the domain is routed to."
 //    "purpose":
 //        type: "string"
+//        description: "Identifier of the domain within the Template."
 //    "service":
 //        type: "string"
+//        description: "Name of the Service in `dockerCompose` the domain is routed to."
 //    "userInput":
 //        type: "string"
+//        description: "Name of the user input (see `userInputs`) whose value is the domain."
 // required:
 //    - "userInput"
 //    - "service"

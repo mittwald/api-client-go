@@ -18,7 +18,8 @@ import (
 //
 // Creates or rotates the pull-image webhook token for a Service.
 //
-// The returned token is shown only once.
+// The returned token is shown only once. It does not expire; rotating it
+// invalidates the previous token.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-rotate-pull-image-webhook-for-service

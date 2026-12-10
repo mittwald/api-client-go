@@ -16,6 +16,7 @@ import "fmt"
 //        properties:
 //            "templateId":
 //                type: "string"
+//                description: "ID of a Container Template (`GET /v2/container-templates`)."
 //                example: "uptime-kuma"
 //            "userInputs":
 //                type: "array"
@@ -31,9 +32,10 @@ import "fmt"
 //                    required:
 //                        - "name"
 //                        - "value"
-//                description: "Values for template user inputs. Missing optional values are filled from template defaults."
+//                description: "Values for the Template's `userInputs`, matched by `name`; values for names the Template does not declare are ignored. Values are strings and must satisfy the input's `validationSchema`. Inputs without a value fall back to their `defaultValue`; a `required` input with neither results in `400`.\n"
 //        required:
 //            - "templateId"
+//        description: "Installs a Container Template into the new Stack: its Services and Volumes are created, its domains are configured afterwards, and the Stack receives a random daily image update schedule between 02:00 and 05:59 (Europe/Berlin). Templates of type `standalone` are meant for this; `component` Templates are added to existing Stacks using `POST /v2/stacks/{stackId}/actions/add-template-component`. For Templates with `deliveryBoxes`, the Services are created asynchronously: the Stack's `status` is `templateInstalling` and the Services are missing from the response until the installation is finished.\n"
 // required:
 //    - "description"
 

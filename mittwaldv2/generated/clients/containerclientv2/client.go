@@ -215,7 +215,7 @@ func NewClient(client httpclient.RequestRunner) Client {
 
 // Add a template component to a Stack.
 //
-// Adds the Services and Volumes of a Container Template of type `component` to the Stack. Returns `400` if the Template is not of type `component` or the user inputs are invalid, `404` if the Template does not exist, and `412` while a template installation of the Stack is still in progress.
+// Adds the Services and Volumes of a Container Template of type `component` to the Stack. A Service or Volume whose name already exists in the Stack is added under its name followed by `_` and six random characters instead, so existing Services and Volumes are never overwritten or shared. The component's volume mounts, domains and backup cronjobs refer to the renamed Services and Volumes; other references to Service names, such as host names in environment variables, are not adjusted. Returns `400` if the Template is not of type `component` or the user inputs are invalid, `404` if the Template does not exist, and `412` while a template installation of the Stack is still in progress.
 func (c *clientImpl) AddTemplateComponent(
 	ctx context.Context,
 	req AddTemplateComponentRequest,
@@ -241,9 +241,7 @@ func (c *clientImpl) AddTemplateComponent(
 
 // Call a Service pull-image webhook.
 //
-// Calls the pull-image webhook endpoint for a Service using a webhook token.
-//
-// Like the pull action, this is rejected with `412 Precondition Failed` while the Stack is disabled or suspended.
+// Calls the pull-image webhook endpoint for a Service using a webhook token. The Service is identified by the token. The call behaves like `POST /v2/stacks/{stackId}/services/{serviceId}/actions/pull`: if the registry has a new digest for the Service's image, the Service is recreated with it; otherwise nothing happens. Returns `401` for an invalid or rotated token and, like the pull action, `412` while the Stack is disabled or suspended.
 func (c *clientImpl) CallPullImageWebhookForService(
 	ctx context.Context,
 	req CallPullImageWebhookForServiceRequest,
@@ -268,6 +266,8 @@ func (c *clientImpl) CallPullImageWebhookForService(
 }
 
 // List Registries belonging to a Project.
+//
+// Registries are returned in no defined order. New Projects get Registries for `index.docker.io`, `ghcr.io` and `registry.gitlab.com` without credentials.
 func (c *clientImpl) ListRegistries(
 	ctx context.Context,
 	req ListRegistriesRequest,
@@ -296,6 +296,8 @@ func (c *clientImpl) ListRegistries(
 }
 
 // Create a Registry.
+//
+// The registry must be publicly reachable (hosts on internal or private networks are refused), and credentials, if given, must be accepted by it; otherwise `400` is returned. Returns `409` if the Project already has a Registry with the same `uri`.
 func (c *clientImpl) CreateRegistry(
 	ctx context.Context,
 	req CreateRegistryRequest,
@@ -324,6 +326,8 @@ func (c *clientImpl) CreateRegistry(
 }
 
 // List Stacks belonging to a Project.
+//
+// Stacks are sorted by description, then by ID; the Services of each Stack are sorted by service name, its Volumes by name.
 func (c *clientImpl) ListStacks(
 	ctx context.Context,
 	req ListStacksRequest,
@@ -352,6 +356,8 @@ func (c *clientImpl) ListStacks(
 }
 
 // Create a Stack.
+//
+// Creates an empty Stack, or installs a Container Template into it if `templateConfig` is given. Returns `412` if the Project does not have the container hosting feature.
 func (c *clientImpl) CreateStack(
 	ctx context.Context,
 	req CreateStackRequest,
@@ -409,6 +415,8 @@ func (c *clientImpl) GetStack(
 
 // Declaratively create, update or delete Services or Volumes belonging to a Stack.
 //
+// Declares the complete set of Services of a Stack: Services that are not contained in the request are deleted, and each contained Service is replaced by the given definition, so omitted properties are reset to their defaults. A Service whose declaration differs from its current `pendingState` is recreated with the new definition; a declaration that does not change anything leaves the Service untouched, including pending changes from an earlier `PATCH`. New Services are deployed immediately. Volumes are created if missing, but never removed. Returns `412` while the Stack's `status` is `templateInstalling`, or if a Service mounts a named Volume that does not exist.
+//
 // Note that this endpoint only declares the `services` and `volumes` of a Stack. Stack-level properties like `x-description` and `x-update-schedule` (formerly `description` and `updateSchedule`) are deliberately not part of this declaration: in a declarative `PUT`, omitting a property resets it, so adding these properties to this endpoint now would make existing requests — which do not send them — clear those values. They therefore remain unchanged by this endpoint; use `PATCH /v2/stacks/{stackId}` to manage them. Including them in the declarative `PUT` is planned for the next API version (v3).
 func (c *clientImpl) DeclareStack(
 	ctx context.Context,
@@ -464,6 +472,8 @@ func (c *clientImpl) DeleteStack(
 }
 
 // Create, update or delete Services or Volumes belonging to a Stack.
+//
+// Partially updates a Stack; only the properties contained in the request body are changed. A Service in `services` that does not exist yet is created and deployed immediately; a Service set to `{}` is deleted. For an existing Service, every property that is sent replaces the stored value completely (e.g. sending `environment` with one variable removes all other variables, and `deploy` replaces all resource limits), while omitted properties are left unchanged. Changes to the image, ports, volumes, environment, entrypoint or command of an existing Service are stored in its `pendingState` and only applied to the running container when it is recreated (`recreate=true`, or `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`); until then the Service has `requiresRecreate: true`. Description, resource limits and restart policy are not tracked in `pendingState` and are passed to the cluster right away. Volumes are created if missing, but never removed. Returns `412` while the Stack's `status` is `templateInstalling`, or if a Service mounts a named Volume that does not exist.
 func (c *clientImpl) UpdateStack(
 	ctx context.Context,
 	req UpdateStackRequest,
@@ -544,6 +554,8 @@ func (c *clientImpl) DeleteRegistry(
 }
 
 // Update a Registry.
+//
+// Only the properties contained in the request body are changed. New credentials must be accepted by the registry; otherwise `400` is returned. Returns `409` if the Project already has a Registry with the new `uri`.
 func (c *clientImpl) UpdateRegistry(
 	ctx context.Context,
 	req UpdateRegistryRequest,
@@ -596,6 +608,8 @@ func (c *clientImpl) GetVolume(
 }
 
 // Delete a Volume belonging to a Stack.
+//
+// Deletes the Volume and **permanently deletes its data**. Returns `412` while a Service still mounts the Volume in its `deployedState` or `pendingState`; remove the mount and recreate the Service first.
 func (c *clientImpl) DeleteVolume(
 	ctx context.Context,
 	req DeleteVolumeRequest,
@@ -678,6 +692,8 @@ func (c *clientImpl) GetServiceLogsAnalysis(
 }
 
 // Get logs belonging to a Service.
+//
+// Returns the Service's log file, which is stored in the project file system below `/var/log/container/<prefix>/` (see the Stack's `prefix`), as plain text. If no log file exists yet, an empty body is returned with `200`.
 func (c *clientImpl) GetServiceLogs(
 	ctx context.Context,
 	req GetServiceLogsRequest,
@@ -782,6 +798,8 @@ func (c *clientImpl) GetTemplate(
 }
 
 // List Services the executing user has access to.
+//
+// Services are sorted by creation time (oldest first), then by service name, unless `sortOrder` is given.
 func (c *clientImpl) ListAccessibleServices(
 	ctx context.Context,
 	req ListAccessibleServicesRequest,
@@ -811,7 +829,7 @@ func (c *clientImpl) ListAccessibleServices(
 
 // List Stacks of the Projects in which the executing user is owner or external member.
 //
-// Lists the Stacks of all Projects in which the executing user has the project role `owner` or `external`.
+// Lists the Stacks of all Projects in which the executing user has the project role `owner` or `external`. Stacks are sorted by description, then by ID; the Services of each Stack are sorted by service name, its Volumes by name.
 func (c *clientImpl) ListSelfStacks(
 	ctx context.Context,
 	req ListSelfStacksRequest,
@@ -840,6 +858,8 @@ func (c *clientImpl) ListSelfStacks(
 }
 
 // List Services belonging to a Project.
+//
+// Services are sorted by creation time (oldest first), then by service name, unless `sortOrder` is given.
 func (c *clientImpl) ListServices(
 	ctx context.Context,
 	req ListServicesRequest,
@@ -868,6 +888,8 @@ func (c *clientImpl) ListServices(
 }
 
 // List Volumes belonging to a Stack.
+//
+// Volumes are sorted by name unless `sortOrder` is given.
 func (c *clientImpl) ListStackVolumes(
 	ctx context.Context,
 	req ListStackVolumesRequest,
@@ -926,6 +948,8 @@ func (c *clientImpl) ListTemplateStatistics(
 }
 
 // List Container Templates.
+//
+// Lists Container Templates, sorted by `id` unless `sortOrder` is given.
 func (c *clientImpl) ListTemplates(
 	ctx context.Context,
 	req ListTemplatesRequest,
@@ -954,6 +978,8 @@ func (c *clientImpl) ListTemplates(
 }
 
 // List Volumes belonging to a Project.
+//
+// Volumes are sorted by name unless `sortOrder` is given.
 func (c *clientImpl) ListVolumes(
 	ctx context.Context,
 	req ListVolumesRequest,
@@ -983,9 +1009,7 @@ func (c *clientImpl) ListVolumes(
 
 // Pull a Service image and recreate.
 //
-// Pulls the latest image for this container and recreates it.
-//
-// You can skip re-creation by setting the `skipRecreate` query parameter.
+// Resolves the current digest of the Service's image tag. If the registry has a new digest, it is stored and the Service is recreated with it, which also applies all other pending changes (see `requiresRecreate`). If the digest is unchanged, nothing happens. With `skipRecreate`, a new digest is stored, but the running container is only updated by the next recreate. Returns `412` if the Stack is disabled or suspended (see the Stack's `disabled`), unless `skipRecreate` is set.
 func (c *clientImpl) PullImageForService(
 	ctx context.Context,
 	req PullImageForServiceRequest,
@@ -1010,6 +1034,8 @@ func (c *clientImpl) PullImageForService(
 }
 
 // Recreate a Service.
+//
+// Applies the Service's pending changes (`pendingState`, see `requiresRecreate`) and replaces the running container with a new one. Returns `412` if the Stack is disabled or suspended (see the Stack's `disabled`).
 func (c *clientImpl) RecreateService(
 	ctx context.Context,
 	req RecreateServiceRequest,
@@ -1034,6 +1060,8 @@ func (c *clientImpl) RecreateService(
 }
 
 // Restart a started Service.
+//
+// Restarts the container with its current configuration; pending changes are not applied (use the recreate action for that). Returns `412` while the Service is `creating` or `starting`, or if the Stack is disabled or suspended (see the Stack's `disabled`).
 func (c *clientImpl) RestartService(
 	ctx context.Context,
 	req RestartServiceRequest,
@@ -1061,7 +1089,7 @@ func (c *clientImpl) RestartService(
 //
 // Creates or rotates the pull-image webhook token for a Service.
 //
-// The returned token is shown only once.
+// The returned token is shown only once. It does not expire; rotating it invalidates the previous token.
 func (c *clientImpl) RotatePullImageWebhookForService(
 	ctx context.Context,
 	req RotatePullImageWebhookForServiceRequest,
@@ -1090,6 +1118,8 @@ func (c *clientImpl) RotatePullImageWebhookForService(
 }
 
 // Start a stopped Service.
+//
+// Returns `412` if the Service is already `running`, `starting` or `creating`, or if the Stack is disabled or suspended (see the Stack's `disabled`).
 func (c *clientImpl) StartService(
 	ctx context.Context,
 	req StartServiceRequest,
@@ -1114,6 +1144,8 @@ func (c *clientImpl) StartService(
 }
 
 // Stop a started Service.
+//
+// Returns `412` if the Service is already `stopped`, or if the Stack is disabled or suspended (see the Stack's `disabled`).
 func (c *clientImpl) StopService(
 	ctx context.Context,
 	req StopServiceRequest,

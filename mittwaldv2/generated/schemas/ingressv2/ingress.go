@@ -46,11 +46,12 @@ import (
 //            - "v6"
 //    "isDefault":
 //        type: "boolean"
-//        description: "Whether this ingress is the default ingress or not. A default ingress is automatically created, it cannot be deleted. There can be only one default ingress per project."
+//        description: "Whether this is the automatically created project ingress. There is only one per project, and it cannot be deleted."
 //    "isDomain":
 //        type: "boolean"
 //    "isEnabled":
 //        type: "boolean"
+//        description: "Whether this ingress is enabled for serving its hostname."
 //    "ownership": {"$ref": "#/components/schemas/de.mittwald.v1.ingress.Ownership"}
 //    "paths":
 //        type: "array"

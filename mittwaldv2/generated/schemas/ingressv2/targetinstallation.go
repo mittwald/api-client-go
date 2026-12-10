@@ -9,6 +9,7 @@ package ingressv2
 //    "installationId":
 //        type: "string"
 //        format: "uuid"
+//        description: "ID of the AppInstallation that serves this path."
 // required:
 //    - "installationId"
 

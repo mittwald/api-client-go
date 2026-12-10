@@ -8,6 +8,7 @@ package orderv2
 // properties:
 //    "totalPrice":
 //        type: "number"
+//        description: "Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month."
 //        example: 500
 // required:
 //    - "totalPrice"

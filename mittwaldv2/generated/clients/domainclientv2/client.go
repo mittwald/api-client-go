@@ -2013,6 +2013,10 @@ func (c *clientImpl) UpdateDomainProjectID(
 }
 
 // List Ingresses.
+//
+// Lists accessible ingresses and their configured routing targets.
+// Set `projectId` to restrict the list to a project; the other filters
+// further restrict the results.
 func (c *clientImpl) ListIngresses(
 	ctx context.Context,
 	req ListIngressesRequest,

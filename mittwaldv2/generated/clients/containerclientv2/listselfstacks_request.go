@@ -17,7 +17,8 @@ import (
 // member.
 //
 // Lists the Stacks of all Projects in which the executing user has the project
-// role `owner` or `external`.
+// role `owner` or `external`. Stacks are sorted by description, then by ID; the
+// Services of each Stack are sorted by service name, its Volumes by name.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-self-stacks

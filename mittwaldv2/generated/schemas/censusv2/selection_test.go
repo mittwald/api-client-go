@@ -14,7 +14,7 @@ import (
 var _ = Describe("Selection", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"authorId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"automatic\":true,\"createdAt\":\"2006-01-02T15:04:05Z\",\"deleted\":true,\"description\":\"string\",\"filter\":null,\"name\":\"PHP below 8.1\",\"recipientType\":\"customer\",\"selectionId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"updatedAt\":\"2006-01-02T15:04:05Z\"}")
+			exampleJSON := []byte("{\"authorId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"automatic\":true,\"createdAt\":\"2006-01-02T15:04:05Z\",\"deleted\":true,\"description\":\"string\",\"filter\":null,\"name\":\"PHP below 8.1\",\"recipientSelectionId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"recipientType\":\"customer\",\"updatedAt\":\"2006-01-02T15:04:05Z\"}")
 
 			sut := censusv2.Selection{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

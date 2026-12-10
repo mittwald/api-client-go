@@ -17,6 +17,8 @@ import (
 //
 // List Volumes belonging to a Project.
 //
+// Volumes are sorted by name unless `sortOrder` is given.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-volumes
 type ListVolumesRequest struct {

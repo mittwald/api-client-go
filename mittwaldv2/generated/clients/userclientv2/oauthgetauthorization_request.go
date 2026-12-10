@@ -24,12 +24,13 @@ import (
 // https://developer.mittwald.de/docs/v2/reference/user/user-oauth-get-authorization
 type OauthGetAuthorizationRequest struct {
 	GrantConsent        *bool
+	ConsentChallenge    *string
 	GrantType           *OauthGetAuthorizationRequestQueryGrantType
 	ResponseType        OauthGetAuthorizationRequestQueryResponseType
 	ClientID            string
 	RedirectUri         *string
 	Scope               *string
-	State               *string
+	State               string
 	CodeChallenge       *string
 	CodeChallengeMethod *OauthGetAuthorizationRequestQueryCodeChallengeMethod
 }
@@ -72,6 +73,9 @@ func (r *OauthGetAuthorizationRequest) query() url.Values {
 	if r.GrantConsent != nil {
 		q.Set("grant_consent", strconv.FormatBool(*r.GrantConsent))
 	}
+	if r.ConsentChallenge != nil {
+		q.Set("consent_challenge", *r.ConsentChallenge)
+	}
 	if r.GrantType != nil {
 		q.Set("grant_type", string(*r.GrantType))
 	}
@@ -83,9 +87,7 @@ func (r *OauthGetAuthorizationRequest) query() url.Values {
 	if r.Scope != nil {
 		q.Set("scope", *r.Scope)
 	}
-	if r.State != nil {
-		q.Set("state", *r.State)
-	}
+	q.Set("state", r.State)
 	if r.CodeChallenge != nil {
 		q.Set("code_challenge", *r.CodeChallenge)
 	}

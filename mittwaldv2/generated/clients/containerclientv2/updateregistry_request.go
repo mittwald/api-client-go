@@ -19,6 +19,10 @@ import (
 //
 // Update a Registry.
 //
+// Only the properties contained in the request body are changed. New credentials
+// must be accepted by the registry; otherwise `400` is returned. Returns `409` if
+// the Project already has a Registry with the new `uri`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-update-registry
 type UpdateRegistryRequest struct {

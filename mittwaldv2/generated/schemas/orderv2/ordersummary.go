@@ -8,13 +8,15 @@ package orderv2
 // properties:
 //    "nonRecurring":
 //        type: "number"
+//        description: "Total non-recurring one-time net price in euro cents (EUR), including item quantities."
 //        example: 1000
 //    "recurring":
 //        type: "number"
+//        description: "Total recurring net price per month in euro cents (EUR), including item quantities, independently of invoicingPeriod."
 //        example: 9000
 //    "summary":
 //        type: "number"
-//        description: "The total price of the order"
+//        description: "Total net price in euro cents (EUR), so 2100 means EUR 21.00. Sum of recurring monthly prices and non-recurring one-time prices, including item quantities, not an invoice total."
 //        example: 10000
 // required:
 //    - "summary"

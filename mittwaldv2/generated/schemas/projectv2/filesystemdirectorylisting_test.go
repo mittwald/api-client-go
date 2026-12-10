@@ -14,7 +14,7 @@ import (
 var _ = Describe("FilesystemDirectoryListing", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"absolutePath\":\"string\",\"isDirectory\":true,\"isExecutable\":true,\"isFile\":true,\"isSymlink\":true,\"items\":[{\"absolutePath\":\"string\",\"isDirectory\":null,\"isExecutable\":null,\"isFile\":null,\"isSymlink\":null,\"items\":null,\"name\":\"string\",\"size\":42,\"target\":null}],\"name\":\"string\",\"size\":42,\"target\":\"string\"}")
+			exampleJSON := []byte("{\"absolutePath\":\"string\",\"changedAt\":\"2006-01-02T15:04:05Z\",\"isDirectory\":true,\"isExecutable\":true,\"isFile\":true,\"isSymlink\":true,\"items\":[{\"absolutePath\":\"string\",\"changedAt\":null,\"isDirectory\":null,\"isExecutable\":null,\"isFile\":null,\"isSymlink\":null,\"items\":null,\"modifiedAt\":null,\"name\":\"string\",\"size\":42,\"target\":null}],\"modifiedAt\":\"2006-01-02T15:04:05Z\",\"name\":\"string\",\"size\":42,\"target\":\"string\"}")
 
 			sut := projectv2.FilesystemDirectoryListing{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

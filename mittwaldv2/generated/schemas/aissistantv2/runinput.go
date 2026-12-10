@@ -49,7 +49,7 @@ import (
 //            "contractVersion":
 //                type: "number"
 //                enum:
-//                    - 2
+//                    - 3
 //            "model":
 //                type: "string"
 //                enum:

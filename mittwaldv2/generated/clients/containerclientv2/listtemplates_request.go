@@ -15,6 +15,8 @@ import (
 //
 // List Container Templates.
 //
+// Lists Container Templates, sorted by `id` unless `sortOrder` is given.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-templates
 type ListTemplatesRequest struct {

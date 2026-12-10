@@ -20,8 +20,13 @@ import (
 // Add a template component to a Stack.
 //
 // Adds the Services and Volumes of a Container Template of type `component` to the
-// Stack. Returns `400` if the Template is not of type `component` or the user
-// inputs are invalid, `404` if the Template does not exist, and `412` while a
+// Stack. A Service or Volume whose name already exists in the Stack is added under
+// its name followed by `_` and six random characters instead, so existing Services
+// and Volumes are never overwritten or shared. The component's volume mounts,
+// domains and backup cronjobs refer to the renamed Services and Volumes; other
+// references to Service names, such as host names in environment variables, are
+// not adjusted. Returns `400` if the Template is not of type `component` or the
+// user inputs are invalid, `404` if the Template does not exist, and `412` while a
 // template installation of the Stack is still in progress.
 //
 // [1]:

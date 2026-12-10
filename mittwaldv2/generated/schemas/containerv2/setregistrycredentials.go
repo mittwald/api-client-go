@@ -8,7 +8,7 @@ package containerv2
 // properties:
 //    "password":
 //        type: "string"
-//        description: "Your registry password or access token."
+//        description: "Your registry password or access token. It is stored encrypted and never returned."
 //        example: "password"
 //    "username":
 //        type: "string"

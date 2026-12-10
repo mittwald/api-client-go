@@ -16,9 +16,13 @@ import (
 //
 // Pull a Service image and recreate.
 //
-// Pulls the latest image for this container and recreates it.
-//
-// You can skip re-creation by setting the `skipRecreate` query parameter.
+// Resolves the current digest of the Service's image tag. If the registry has a
+// new digest, it is stored and the Service is recreated with it, which also
+// applies all other pending changes (see `requiresRecreate`). If the digest is
+// unchanged, nothing happens. With `skipRecreate`, a new digest is stored, but the
+// running container is only updated by the next recreate. Returns `412` if the
+// Stack is disabled or suspended (see the Stack's `disabled`), unless
+// `skipRecreate` is set.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-pull-image-for-service

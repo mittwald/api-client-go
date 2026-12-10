@@ -8,12 +8,15 @@ package orderv2
 // properties:
 //    "feePrice":
 //        type: "number"
+//        description: "One-time net setup fee in euro cents (EUR)."
 //        example: 199
 //    "recurringPrice":
 //        type: "number"
+//        description: "Recurring net price per month in euro cents (EUR), including any additional storage."
 //        example: 350
 //    "totalPrice":
 //        type: "number"
+//        description: "Total net price in euro cents (EUR), combining the recurring monthly price and the one-time setup fee, not an invoice total."
 //        example: 549
 // required:
 //    - "totalPrice"

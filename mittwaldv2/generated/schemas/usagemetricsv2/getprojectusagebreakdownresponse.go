@@ -18,7 +18,7 @@ import (
 //    "containers":
 //        type: "array"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.usagemetrics.Series"}
-//        description: "Usage per container relative to the applicable limit, labelled with `stack` and `container`."
+//        description: "Usage per container relative to the applicable limit, labeled with `stack` and `container`."
 //    "databases":
 //        type: "array"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.usagemetrics.Series"}

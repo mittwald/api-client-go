@@ -11,9 +11,10 @@ import "fmt"
 //    - "none"
 //    - "patchLevel"
 //    - "all"
-// description: "AppUpdatePolicy describes which updates should be applied automatically by our systems."
+// description: "Deprecated: has no effect. Whether an AppInstallation is updated automatically is controlled by `autoUpdatesActivated`, the range of automatic updates by the `updateConstraint` of its AppVersion."
+// deprecated: true
 
-// AppUpdatePolicy describes which updates should be applied automatically by our systems.
+// Deprecated: has no effect. Whether an AppInstallation is updated automatically is controlled by `autoUpdatesActivated`, the range of automatic updates by the `updateConstraint` of its AppVersion.
 type AppUpdatePolicy string
 
 const AppUpdatePolicyNone AppUpdatePolicy = "none"

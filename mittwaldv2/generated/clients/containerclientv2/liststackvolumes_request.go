@@ -17,6 +17,8 @@ import (
 //
 // List Volumes belonging to a Stack.
 //
+// Volumes are sorted by name unless `sortOrder` is given.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-stack-volumes
 type ListStackVolumesRequest struct {

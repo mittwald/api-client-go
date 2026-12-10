@@ -15,6 +15,10 @@ import (
 //
 // Get logs belonging to a Service.
 //
+// Returns the Service's log file, which is stored in the project file system below
+// `/var/log/container/<prefix>/` (see the Stack's `prefix`), as plain text. If no
+// log file exists yet, an empty body is returned with `200`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-get-service-logs
 type GetServiceLogsRequest struct {

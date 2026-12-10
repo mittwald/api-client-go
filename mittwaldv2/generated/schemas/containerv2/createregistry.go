@@ -14,6 +14,7 @@ import "fmt"
 //        example: "DockerHub"
 //    "uri":
 //        type: "string"
+//        description: "Host of the registry, optionally with port (e.g. `index.docker.io`, `ghcr.io` or `registry.example:5000`), without scheme or path. An image uses this Registry's credentials if its registry host, as normalized by Docker, equals this value exactly; images from Docker Hub resolve to `index.docker.io`. Hosts on internal or private networks (and host names resolving to such addresses) are refused.\n"
 //        example: "index.docker.io"
 // required:
 //    - "uri"

@@ -12,8 +12,10 @@ package containerv2
 //        type: "string"
 // required:
 //    - "cron"
+// description: "Schedule for automatic image updates (`x-update-schedule` in `PATCH /v2/stacks/{stackId}`); absent if no schedule is set. A missing `timezone` means UTC.\n"
 // nullable: true
 
+// Schedule for automatic image updates (`x-update-schedule` in `PATCH /v2/stacks/{stackId}`); absent if no schedule is set. A missing `timezone` means UTC.
 type StackResponseUpdateSchedule struct {
 	Cron     string  `json:"cron"`
 	Timezone *string `json:"timezone,omitempty"`

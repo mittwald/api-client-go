@@ -12,9 +12,10 @@ import "fmt"
 //    - "inheritedFromApp"
 //    - "patchLevel"
 //    - "all"
-// description: "SystemSoftwareUpdatePolicy describes which updates should be applied automatically by our systems."
+// description: "Deprecated: has no effect, the value is stored but not evaluated. Which SystemSoftware updates are applied automatically does not depend on it."
+// deprecated: true
 
-// SystemSoftwareUpdatePolicy describes which updates should be applied automatically by our systems.
+// Deprecated: has no effect, the value is stored but not evaluated. Which SystemSoftware updates are applied automatically does not depend on it.
 type SystemSoftwareUpdatePolicy string
 
 const SystemSoftwareUpdatePolicyNone SystemSoftwareUpdatePolicy = "none"

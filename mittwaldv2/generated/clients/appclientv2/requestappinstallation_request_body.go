@@ -27,11 +27,11 @@ import (
 //    "userInputs":
 //        type: "array"
 //        items: {"$ref": "#/components/schemas/de.mittwald.v1.app.SavedUserInput"}
+//        description: "Values for the selected AppVersion's and its `systemSoftware`'s user inputs whose `lifecycleConstraint` is `installation` or `reconfigure`, each with `name` and `value`. Inputs with `required: true` must be sent unless a non-empty `defaultValue` supplies them. A required input with `enabledBy` is only required when at least one input named there is supplied or defaulted. Sending an input with `enabledBy` also requires all inputs named there. A `dataSource` only hints where mStudio can find a suggested value; it does not supply a value on the server or override these rules. Values must satisfy each input's `validationSchema` and, if set, its `additionalValidationSchema` (password rules). For `host`, prefer a full URL such as `https://example.com`; its `validationSchema` may require the `https://` scheme."
 // required:
 //    - "appVersionId"
 //    - "description"
 //    - "userInputs"
-//    - "updatePolicy"
 // description: RequestAppinstallationRequestBody models the JSON body of a 'app-request-appinstallation' request
 
 // RequestAppinstallationRequestBody models the JSON body of a 'app-request-appinstallation' request
@@ -40,12 +40,17 @@ type RequestAppinstallationRequestBody struct {
 	Description      string                                 `json:"description"`
 	InstallationPath *string                                `json:"installationPath,omitempty"`
 	SystemSoftware   map[string]appv2.DesiredSystemSoftware `json:"systemSoftware,omitempty"`
-	UpdatePolicy     appv2.AppUpdatePolicy                  `json:"updatePolicy"`
+	UpdatePolicy     *appv2.AppUpdatePolicy                 `json:"updatePolicy,omitempty"`
 	UserInputs       []appv2.SavedUserInput                 `json:"userInputs"`
 }
 
 func (o *RequestAppinstallationRequestBody) Validate() error {
-	if err := o.UpdatePolicy.Validate(); err != nil {
+	if err := func() error {
+		if o.UpdatePolicy == nil {
+			return nil
+		}
+		return o.UpdatePolicy.Validate()
+	}(); err != nil {
 		return fmt.Errorf("invalid property updatePolicy: %w", err)
 	}
 	if o.UserInputs == nil {

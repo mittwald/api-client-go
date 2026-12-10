@@ -16,6 +16,12 @@ import (
 //
 // List SystemSoftwareVersions belonging to a SystemSoftware.
 //
+// Lists visible, enabled versions of the SystemSoftware. Use `recommended=true`
+// for the version choices offered by mStudio, optionally restricted by the
+// AppVersion's dependency `versionRange`. A listed version is not necessarily
+// unexpired: compare `expiryDate` with the current time. Existing installations
+// can reference versions outside the recommended selection.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/app/app-list-systemsoftwareversions
 type ListSystemsoftwareversionsRequest struct {

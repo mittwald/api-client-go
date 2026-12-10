@@ -24,7 +24,7 @@ import "fmt"
 //        type: "object"
 //        additionalProperties:
 //            type: "string"
-//        description: "Key-value map of environment variables that should be passed into the container.\n"
+//        description: "Key-value map of environment variables that are passed into the container (`environment` in requests).\n"
 //        example: {"MYSQL_DATABASE": "my_db", "MYSQL_PASSWORD": "my_password", "MYSQL_ROOT_PASSWORD": "my_root_password", "MYSQL_USER": "my_user"}
 //    "image":
 //        type: "string"

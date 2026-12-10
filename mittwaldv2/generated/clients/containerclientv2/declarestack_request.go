@@ -17,6 +17,16 @@ import (
 //
 // Declaratively create, update or delete Services or Volumes belonging to a Stack.
 //
+// Declares the complete set of Services of a Stack: Services that are not
+// contained in the request are deleted, and each contained Service is replaced by
+// the given definition, so omitted properties are reset to their defaults. A
+// Service whose declaration differs from its current `pendingState` is recreated
+// with the new definition; a declaration that does not change anything leaves the
+// Service untouched, including pending changes from an earlier `PATCH`. New
+// Services are deployed immediately. Volumes are created if missing, but never
+// removed. Returns `412` while the Stack's `status` is `templateInstalling`, or if
+// a Service mounts a named Volume that does not exist.
+//
 // Note that this endpoint only declares the `services` and `volumes` of a Stack.
 // Stack-level properties like `x-description` and `x-update-schedule` (formerly
 // `description` and `updateSchedule`) are deliberately not part of this

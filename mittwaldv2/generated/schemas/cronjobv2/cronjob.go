@@ -44,6 +44,7 @@ import (
 //        format: "uuid"
 //    "interval":
 //        type: "string"
+//        description: "Five-field crontab expression (minute, hour, day of month, month, day of week), evaluated in `timeZone`."
 //        example: "*/5 * * * *"
 //    "latestExecution": {"$ref": "#/components/schemas/de.mittwald.v1.cronjob.CronjobExecution"}
 //    "nextExecutionTime":
@@ -62,6 +63,7 @@ import (
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.cronjob.ServiceTargetResponse"}
 //    "timeZone":
 //        type: "string"
+//        description: "IANA time zone name used to evaluate `interval`. Returns `UTC` when no time zone was set."
 //    "timeout":
 //        type: "integer"
 //        maximum: 86400

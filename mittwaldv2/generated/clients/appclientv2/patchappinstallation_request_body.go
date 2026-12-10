@@ -20,6 +20,7 @@ import (
 //        description: "Enabling automatic updates may first update the AppInstallation to the newest permitted app version."
 //    "customDocumentRoot":
 //        type: "string"
+//        description: "Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.\n"
 //    "databases":
 //        type: "object"
 //        additionalProperties: {"$ref": "#/components/schemas/de.mittwald.v1.app.PatchLinkedDatabase"}

@@ -10,7 +10,9 @@ import "fmt"
 // enum:
 //    - "component"
 //    - "standalone"
+// description: "`standalone` Templates are installed as a new Stack using `POST /v2/projects/{projectId}/stacks` with `templateConfig`. `component` Templates are added to an existing Stack using `POST /v2/stacks/{stackId}/actions/add-template-component`.\n"
 
+// `standalone` Templates are installed as a new Stack using `POST /v2/projects/{projectId}/stacks` with `templateConfig`. `component` Templates are added to an existing Stack using `POST /v2/stacks/{stackId}/actions/add-template-component`.
 type TemplateType string
 
 const TemplateTypeComponent TemplateType = "component"

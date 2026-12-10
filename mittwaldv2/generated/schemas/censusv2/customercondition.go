@@ -21,7 +21,8 @@ import "fmt"
 //                type: "array"
 //                items:
 //                    type: "string"
-//                    format: "uuid"
+//                    minLength: 1
+//                    example: "AI25-0003"
 //                description: "Empty means any article."
 //            "onlyPaid":
 //                type: "boolean"

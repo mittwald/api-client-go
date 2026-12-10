@@ -8,10 +8,11 @@ package containerclientv2
 // properties:
 //    "cron":
 //        type: "string"
-//        example: "* * * * *"
+//        description: "Cron expression with five fields (minute, hour, day of month, month, day of week)."
+//        example: "0 3 * * *"
 //    "timezone":
 //        type: "string"
-//        description: "Valid timezones can be retrieved via GET /v2/time-zones"
+//        description: "IANA time zone in which `cron` is evaluated; defaults to UTC. Valid timezones can be retrieved via `GET /v2/time-zones`."
 //        example: "Europe/Berlin"
 // required:
 //    - "cron"

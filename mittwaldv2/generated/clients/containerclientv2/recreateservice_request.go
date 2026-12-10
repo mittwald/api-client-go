@@ -15,6 +15,10 @@ import (
 //
 // Recreate a Service.
 //
+// Applies the Service's pending changes (`pendingState`, see `requiresRecreate`)
+// and replaces the running container with a new one. Returns `412` if the Stack is
+// disabled or suspended (see the Stack's `disabled`).
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-recreate-service
 type RecreateServiceRequest struct {

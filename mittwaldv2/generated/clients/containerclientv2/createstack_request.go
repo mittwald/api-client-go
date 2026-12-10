@@ -19,6 +19,10 @@ import (
 //
 // Create a Stack.
 //
+// Creates an empty Stack, or installs a Container Template into it if
+// `templateConfig` is given. Returns `412` if the Project does not have the
+// container hosting feature.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-create-stack
 type CreateStackRequest struct {

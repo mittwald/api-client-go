@@ -17,6 +17,9 @@ import (
 //
 // List Services the executing user has access to.
 //
+// Services are sorted by creation time (oldest first), then by service name,
+// unless `sortOrder` is given.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-list-accessible-services
 type ListAccessibleServicesRequest struct {

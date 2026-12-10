@@ -12,15 +12,20 @@ package domainmigrationv2
 //        type: "boolean"
 //    "noDomainsInSource":
 //        type: "boolean"
+//    "projectInTermination":
+//        type: "boolean"
+//        description: "The contract of the target project or its server is in termination. Cancelling the termination or choosing another project makes the migration possible again."
 // required:
 //    - "customerIsNotAllowedToOrder"
 //    - "legacyTokenNotAuthorized"
 //    - "noDomainsInSource"
+//    - "projectInTermination"
 
 type MigrationNotPossibleReasons struct {
 	CustomerIsNotAllowedToOrder bool `json:"customerIsNotAllowedToOrder"`
 	LegacyTokenNotAuthorized    bool `json:"legacyTokenNotAuthorized"`
 	NoDomainsInSource           bool `json:"noDomainsInSource"`
+	ProjectInTermination        bool `json:"projectInTermination"`
 }
 
 func (o *MigrationNotPossibleReasons) Validate() error {

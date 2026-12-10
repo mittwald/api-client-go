@@ -21,6 +21,7 @@ import "fmt"
 //        required:
 //            - "id"
 //            - "portProtocol"
+//        description: "Container that serves this path, and the port it receives requests on."
 // required:
 //    - "container"
 

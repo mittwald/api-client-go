@@ -16,6 +16,7 @@ import (
 //    - {"$ref": "#/components/schemas/de.mittwald.v1.ingress.TargetInstallation"}
 //    - {"$ref": "#/components/schemas/de.mittwald.v1.ingress.TargetUseDefaultPage"}
 //    - {"$ref": "#/components/schemas/de.mittwald.v1.ingress.TargetContainer"}
+// description: "Supported target mappings identify an AppInstallation, a container, a redirect URL, or the default page."
 
 type PathTarget struct {
 	AlternativeTargetUrl            *TargetUrl

@@ -15,6 +15,10 @@ import (
 //
 // Delete a Volume belonging to a Stack.
 //
+// Deletes the Volume and **permanently deletes its data**. Returns `412` while a
+// Service still mounts the Volume in its `deployedState` or `pendingState`; remove
+// the mount and recreate the Service first.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-delete-volume
 type DeleteVolumeRequest struct {

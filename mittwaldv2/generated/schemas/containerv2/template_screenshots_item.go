@@ -10,8 +10,10 @@ import "fmt"
 // properties:
 //    "bg":
 //        type: "string"
+//        description: "Path of the background image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.\n"
 //    "screenshot":
 //        type: "string"
+//        description: "Path of the screenshot image, relative to the API base URL and served by `GET /v2/container-templates/{templateId}/assets/{assetPath}`.\n"
 //    "text": {"$ref": "#/components/schemas/de.mittwald.v1.container.TemplateTranslatedString"}
 // required:
 //    - "bg"

@@ -40,7 +40,10 @@ import "fmt"
 //    - "name"
 //    - "changes"
 //    - "parameters"
+// description: "No longer returned. The stack's storage is an internal detail."
+// deprecated: true
 
+// No longer returned. The stack's storage is an internal detail.
 type ContainerStackStorageUpdated struct {
 	Changes    ContainerStackStorageUpdatedChanges    `json:"changes"`
 	Name       ContainerStackStorageUpdatedName       `json:"name"`

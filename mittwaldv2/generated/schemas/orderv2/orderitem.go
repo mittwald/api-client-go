@@ -33,6 +33,7 @@ import "fmt"
 //        example: "aa38d836-fe72-4c43-aad3-9472b51edf61"
 //    "price":
 //        type: "number"
+//        description: "Net unit price in euro cents (EUR), so 2100 means EUR 21.00. Recurring articles are priced per month, independently of invoicingPeriod; non-recurring articles are priced once."
 //        example: 1300
 //    "reference": {"$ref": "#/components/schemas/de.mittwald.v1.order.Reference"}
 // required:

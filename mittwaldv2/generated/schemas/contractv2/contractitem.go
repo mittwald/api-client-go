@@ -68,6 +68,7 @@ import (
 //    "orderId":
 //        type: "string"
 //        format: "uuid"
+//    "pendingPriceChange": {"$ref": "#/components/schemas/de.mittwald.v1.contract.PendingPriceChange"}
 //    "replacedByItem":
 //        type: "string"
 //        format: "uuid"
@@ -103,6 +104,7 @@ type ContractItem struct {
 	NextPossibleUpgradeDate     *time.Time          `json:"nextPossibleUpgradeDate,omitempty"`
 	OrderDate                   *time.Time          `json:"orderDate,omitempty"`
 	OrderId                     *string             `json:"orderId,omitempty"`
+	PendingPriceChange          *PendingPriceChange `json:"pendingPriceChange,omitempty"`
 	ReplacedByItem              *string             `json:"replacedByItem,omitempty"`
 	TariffChange                *TariffChange       `json:"tariffChange,omitempty"`
 	Termination                 *Termination        `json:"termination,omitempty"`
@@ -130,6 +132,14 @@ func (o *ContractItem) Validate() error {
 		return nil
 	}(); err != nil {
 		return fmt.Errorf("invalid property articles: %w", err)
+	}
+	if err := func() error {
+		if o.PendingPriceChange == nil {
+			return nil
+		}
+		return o.PendingPriceChange.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property pendingPriceChange: %w", err)
 	}
 	if err := func() error {
 		if o.TariffChange == nil {

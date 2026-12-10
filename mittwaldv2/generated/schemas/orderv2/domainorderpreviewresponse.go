@@ -12,12 +12,15 @@ package orderv2
 //        example: 12
 //    "domainPrice":
 //        type: "number"
+//        description: "Net domain price in euro cents (EUR) for domainContractDuration months, not per month."
 //        example: 800
 //    "feePrice":
 //        type: "number"
+//        description: "One-time net setup fee in euro cents (EUR)."
 //        example: 100
 //    "totalPrice":
 //        type: "number"
+//        description: "Total net price in euro cents (EUR), including the domain price for domainContractDuration months and the one-time setup fee."
 //        example: 900
 // required:
 //    - "totalPrice"

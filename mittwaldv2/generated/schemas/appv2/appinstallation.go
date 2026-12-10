@@ -32,6 +32,7 @@ import (
 //        example: "2024-09-20T22:57:32.000Z"
 //    "customDocumentRoot":
 //        type: "string"
+//        description: "Document root of the AppInstallation, relative to its `installationPath` (for example `/public` for `/html/my-app/public`). Unset if the default `docRoot` of the AppVersion is used."
 //    "deletionRequested":
 //        type: "boolean"
 //        default: false
@@ -47,6 +48,7 @@ import (
 //        format: "uuid"
 //    "installationPath":
 //        type: "string"
+//        description: "Directory of the AppInstallation, relative to the project's web directory `/html` (for example `/my-app` for `/html/my-app`)."
 //    "lastAutoUpdateFailedAt":
 //        type: "string"
 //        format: "date-time"

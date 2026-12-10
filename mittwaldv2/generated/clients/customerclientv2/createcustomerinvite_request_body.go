@@ -23,6 +23,7 @@ import (
 //        description: "Time the resulting CustomerMembership should expire at."
 //    "message":
 //        type: "string"
+//        maxLength: 800
 //        description: "Message contained in the CustomerInvite."
 //    "role": {"$ref": "#/components/schemas/de.mittwald.v1.membership.CustomerRoles"}
 // required:

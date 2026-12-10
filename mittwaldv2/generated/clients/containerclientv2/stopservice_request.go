@@ -15,6 +15,9 @@ import (
 //
 // Stop a started Service.
 //
+// Returns `412` if the Service is already `stopped`, or if the Stack is disabled
+// or suspended (see the Stack's `disabled`).
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-stop-service
 type StopServiceRequest struct {

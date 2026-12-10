@@ -16,7 +16,9 @@ package ingressv2
 // required:
 //    - "id"
 //    - "portProtocol"
+// description: "Container that serves this path, and the port it receives requests on."
 
+// Container that serves this path, and the port it receives requests on.
 type TargetContainerContainer struct {
 	Id           string `json:"id"`
 	PortProtocol string `json:"portProtocol"`

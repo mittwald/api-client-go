@@ -15,7 +15,7 @@ import (
 //        type: "object"
 //        additionalProperties:
 //            type: "string"
-//        description: "Prometheus labels identifying the series, e.g. `project`, `stack`, `container`, `database_type` or `database_version`; empty for an aggregated series."
+//        description: "Labels identifying the series within its group, for example `stack` and `container`; empty for an aggregated series."
 //        example: {"project": "p-XXXXXX"}
 //    "samples":
 //        type: "array"
