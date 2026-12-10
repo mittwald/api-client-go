@@ -14,7 +14,7 @@ import (
 var _ = Describe("CustomerCondition", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"agency\":{},\"aiHosting\":{},\"contractItem\":{\"articleIds\":[\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\"],\"onlyPaid\":true},\"contributor\":{\"states\":[\"registered\"]},\"customerIds\":{\"customerIds\":[\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\"]},\"extension\":{\"extensionIds\":[\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\"]},\"negate\":true,\"projectWith\":{\"allOf\":[]}}")
+			exampleJSON := []byte("{\"agency\":{},\"aiHosting\":{},\"contractItem\":{\"articleIds\":[\"AI25-0003\"],\"onlyPaid\":true},\"contributor\":{\"states\":[\"registered\"]},\"customerIds\":{\"customerIds\":[\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\"]},\"extension\":{\"extensionIds\":[\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\"]},\"negate\":true,\"projectWith\":{\"allOf\":[]}}")
 
 			sut := censusv2.CustomerCondition{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
