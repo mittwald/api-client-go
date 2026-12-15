@@ -15,6 +15,9 @@ import (
 //
 // Get an Ingress.
 //
+// Returns an Ingress with its hostname, paths, TLS settings, certificate status
+// and ownership verification status. Use `GET /v2/ingresses` to list Ingresses.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/ingress-get-ingress
 type GetIngressRequest struct {
 	IngressID string

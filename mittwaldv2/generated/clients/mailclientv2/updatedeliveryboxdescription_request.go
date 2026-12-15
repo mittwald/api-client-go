@@ -17,6 +17,10 @@ import (
 //
 // Update the description of a DeliveryBox.
 //
+// Sets a free-text description for the DeliveryBox, e.g. to note which application
+// sends through it. The description can be searched with `GET
+// /v2/projects/{projectId}/delivery-boxes`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-delivery-box-description
 type UpdateDeliveryBoxDescriptionRequest struct {

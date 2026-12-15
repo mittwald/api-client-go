@@ -15,6 +15,10 @@ import (
 //
 // Delete an Ingress.
 //
+// Deletes the Ingress, so its hostname is no longer served. The default Ingress of
+// a project cannot be deleted. The DNS zone of the hostname in the same project is
+// deleted as well, and mail addresses on the hostname are archived.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ingress-delete-ingress
 type DeleteIngressRequest struct {

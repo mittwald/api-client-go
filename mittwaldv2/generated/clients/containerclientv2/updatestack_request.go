@@ -28,18 +28,22 @@ import (
 // existing Service are stored in its `pendingState` and only applied to the
 // running container when it is recreated (`recreate=true`, or `POST
 // /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`); until then the
-// Service has `requiresRecreate: true`. Description, resource limits and restart
-// policy are not tracked in `pendingState` and are passed to the cluster right
-// away. Volumes are created if missing, but never removed. Returns `412` while the
-// Stack's `status` is `templateInstalling`, or if a Service mounts a named Volume
-// that does not exist.
+// Service has `requiresRecreate: true`. Resource limits and restart policy are
+// applied to the running container right away, unless `deferRollout=true` is set:
+// then they are stored in `pendingState` like the other properties. Description,
+// health check and `post_start`/`pre_stop` hooks are not tracked in `pendingState`
+// and are passed to the cluster right away. Other Services of the Stack are not
+// redeployed. Volumes are created if missing, but never removed. Returns `412`
+// while the Stack's `status` is `templateInstalling`, or if a Service mounts a
+// named Volume that does not exist.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/container/container-update-stack
 type UpdateStackRequest struct {
-	Body     UpdateStackRequestBody
-	StackID  string
-	Recreate *bool
+	Body         UpdateStackRequestBody
+	StackID      string
+	Recreate     *bool
+	DeferRollout *bool
 }
 
 // BuildRequest builds an *http.Request instance from this request that may be used
@@ -83,6 +87,9 @@ func (r *UpdateStackRequest) query() url.Values {
 	q := make(url.Values)
 	if r.Recreate != nil {
 		q.Set("recreate", strconv.FormatBool(*r.Recreate))
+	}
+	if r.DeferRollout != nil {
+		q.Set("deferRollout", strconv.FormatBool(*r.DeferRollout))
 	}
 	return q
 }

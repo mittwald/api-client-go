@@ -15,6 +15,10 @@ import (
 //
 // Delete a DNSZone.
 //
+// Deletes the DNSZone with all of its records, including the zones of its
+// subdomains. To remove only a single record set, use `PUT
+// /v2/dns-zones/{dnsZoneId}/record-sets/{recordSet}` with an empty body.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/dns-delete-dns-zone
 type DeleteDNSZoneRequest struct {
 	DNSZoneID string

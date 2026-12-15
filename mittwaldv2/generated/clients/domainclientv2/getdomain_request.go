@@ -15,6 +15,10 @@ import (
 //
 // Get a Domain.
 //
+// Returns a single domain with its nameservers, contacts, running processes and a
+// scheduled deletion, if any. Unlike `GET /v2/domains`, it also returns a domain
+// for some time after its deletion (`deleted: true`).
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/domain-get-domain
 type GetDomainRequest struct {
 	DomainID string

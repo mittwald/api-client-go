@@ -15,6 +15,10 @@ import (
 //
 // List mail settings of a Project.
 //
+// Returns the project-wide blacklist and whitelist of sender addresses: emails
+// from blacklisted senders are blocked, emails from whitelisted senders are not.
+// Use `PATCH /v2/projects/{projectId}/mail-settings/{mailSetting}` to change them.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-list-project-mail-settings
 type ListProjectMailSettingsRequest struct {

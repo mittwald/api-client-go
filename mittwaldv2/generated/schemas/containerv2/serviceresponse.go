@@ -17,6 +17,7 @@ import (
 //        type: "string"
 //        description: "Human-readable description of the Service (`x-description` in requests); defaults to the service name.\n"
 //        example: "MySQL DB"
+//    "healthcheck": {"$ref": "#/components/schemas/de.mittwald.v1.container.Healthcheck"}
 //    "id":
 //        type: "string"
 //        format: "uuid"
@@ -25,12 +26,20 @@ import (
 //        description: "Message explaining the current state of the container. This may contain information about the current state of the container, or errors that occurred during deployment.\n"
 //        example: "Container ready"
 //    "pendingState": {"$ref": "#/components/schemas/de.mittwald.v1.container.ServiceState"}
+//    "post_start":
+//        type: "array"
+//        items: {"$ref": "#/components/schemas/de.mittwald.v1.container.LifecycleHook"}
+//        description: "Command run in the container right after it was started."
+//    "pre_stop":
+//        type: "array"
+//        items: {"$ref": "#/components/schemas/de.mittwald.v1.container.LifecycleHook"}
+//        description: "Command run in the container before it is stopped."
 //    "projectId":
 //        type: "string"
 //        format: "uuid"
 //    "requiresRecreate":
 //        type: "boolean"
-//        description: "Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest.\n"
+//        description: "Whether `pendingState` differs from `deployedState`. `deployedState` is the configuration of the running container; `pendingState` contains changes (image or image digest, ports, volumes, environment, entrypoint, command, resource limits, restart policy) that have been stored but not applied yet. They are applied when the Service is recreated, e.g. by `POST /v2/stacks/{stackId}/services/{serviceId}/actions/recreate`, by `PATCH /v2/stacks/{stackId}?recreate=true`, by a `PUT /v2/stacks/{stackId}` that changes the Service, or by a pull that finds a new image digest. The top-level `deploy` and `restartPolicy` are the values of `pendingState`.\n"
 //    "restartPolicy":
 //        type: "string"
 //        enum:
@@ -38,7 +47,7 @@ import (
 //            - "always"
 //            - "on-failure"
 //            - "unless-stopped"
-//        description: "Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.\n"
+//        description: "Configured restart policy of the container (`restart` in requests), equal to `pendingState.restartPolicy`; `deployedState.restartPolicy` is the one in effect. `unless-stopped` currently behaves like `on-failure`.\n"
 //        example: "always"
 //    "serviceName":
 //        type: "string"
@@ -74,9 +83,12 @@ type ServiceResponse struct {
 	Deploy           *Deploy                       `json:"deploy,omitempty"`
 	DeployedState    ServiceState                  `json:"deployedState"`
 	Description      string                        `json:"description"`
+	Healthcheck      *Healthcheck                  `json:"healthcheck,omitempty"`
 	Id               string                        `json:"id"`
 	Message          *string                       `json:"message,omitempty"`
 	PendingState     ServiceState                  `json:"pendingState"`
+	Post_start       []LifecycleHook               `json:"post_start,omitempty"`
+	Pre_stop         []LifecycleHook               `json:"pre_stop,omitempty"`
 	ProjectId        string                        `json:"projectId"`
 	RequiresRecreate bool                          `json:"requiresRecreate"`
 	RestartPolicy    *ServiceResponseRestartPolicy `json:"restartPolicy,omitempty"`
@@ -100,8 +112,46 @@ func (o *ServiceResponse) Validate() error {
 	if err := o.DeployedState.Validate(); err != nil {
 		return fmt.Errorf("invalid property deployedState: %w", err)
 	}
+	if err := func() error {
+		if o.Healthcheck == nil {
+			return nil
+		}
+		return o.Healthcheck.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property healthcheck: %w", err)
+	}
 	if err := o.PendingState.Validate(); err != nil {
 		return fmt.Errorf("invalid property pendingState: %w", err)
+	}
+	if err := func() error {
+		if o.Post_start == nil {
+			return nil
+		}
+		return func() error {
+			for i := range o.Post_start {
+				if err := o.Post_start[i].Validate(); err != nil {
+					return fmt.Errorf("item %d is invalid %w", i, err)
+				}
+			}
+			return nil
+		}()
+	}(); err != nil {
+		return fmt.Errorf("invalid property post_start: %w", err)
+	}
+	if err := func() error {
+		if o.Pre_stop == nil {
+			return nil
+		}
+		return func() error {
+			for i := range o.Pre_stop {
+				if err := o.Pre_stop[i].Validate(); err != nil {
+					return fmt.Errorf("item %d is invalid %w", i, err)
+				}
+			}
+			return nil
+		}()
+	}(); err != nil {
+		return fmt.Errorf("invalid property pre_stop: %w", err)
 	}
 	if err := func() error {
 		if o.RestartPolicy == nil {

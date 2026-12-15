@@ -14,6 +14,7 @@ import "fmt"
 //            type: "string"
 //        description: "The container command (equivalent to the [Docker cmd](https://docs.docker.com/reference/dockerfile/#cmd)). When omitted, this defaults to the command defined in the image.\n"
 //        example: ["mysqld"]
+//    "deploy": {"$ref": "#/components/schemas/de.mittwald.v1.container.Deploy"}
 //    "entrypoint":
 //        type: "array"
 //        items:
@@ -39,6 +40,15 @@ import "fmt"
 //            type: "string"
 //        description: "Ports exposed by this container, in the format `<port>/<protocol>` (`<port>` may be a range such as `8000-8010`). Exposed ports can be accessed from containers of the same Stack and from managed apps in the same project, but not from containers of other Stacks, and are not publicly reachable; to expose a port publicly, connect it with an ingress resource.\n"
 //        example: ["3306/tcp"]
+//    "restartPolicy":
+//        type: "string"
+//        enum:
+//            - "no"
+//            - "always"
+//            - "on-failure"
+//            - "unless-stopped"
+//        description: "Restart policy of the container (`restart` in requests). `unless-stopped` currently behaves like `on-failure`.\n"
+//        example: "always"
 //    "volumes":
 //        type: "array"
 //        items:
@@ -49,13 +59,15 @@ import "fmt"
 //    - "image"
 
 type ServiceState struct {
-	Command     []string          `json:"command,omitempty"`
-	Entrypoint  []string          `json:"entrypoint,omitempty"`
-	Envs        map[string]string `json:"envs,omitempty"`
-	Image       string            `json:"image"`
-	ImageDigest *string           `json:"imageDigest,omitempty"`
-	Ports       []string          `json:"ports,omitempty"`
-	Volumes     []string          `json:"volumes,omitempty"`
+	Command       []string                   `json:"command,omitempty"`
+	Deploy        *Deploy                    `json:"deploy,omitempty"`
+	Entrypoint    []string                   `json:"entrypoint,omitempty"`
+	Envs          map[string]string          `json:"envs,omitempty"`
+	Image         string                     `json:"image"`
+	ImageDigest   *string                    `json:"imageDigest,omitempty"`
+	Ports         []string                   `json:"ports,omitempty"`
+	RestartPolicy *ServiceStateRestartPolicy `json:"restartPolicy,omitempty"`
+	Volumes       []string                   `json:"volumes,omitempty"`
 }
 
 func (o *ServiceState) Validate() error {
@@ -66,6 +78,14 @@ func (o *ServiceState) Validate() error {
 		return nil
 	}(); err != nil {
 		return fmt.Errorf("invalid property command: %w", err)
+	}
+	if err := func() error {
+		if o.Deploy == nil {
+			return nil
+		}
+		return o.Deploy.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property deploy: %w", err)
 	}
 	if err := func() error {
 		if o.Entrypoint == nil {
@@ -82,6 +102,14 @@ func (o *ServiceState) Validate() error {
 		return nil
 	}(); err != nil {
 		return fmt.Errorf("invalid property ports: %w", err)
+	}
+	if err := func() error {
+		if o.RestartPolicy == nil {
+			return nil
+		}
+		return o.RestartPolicy.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property restartPolicy: %w", err)
 	}
 	if err := func() error {
 		if o.Volumes == nil {

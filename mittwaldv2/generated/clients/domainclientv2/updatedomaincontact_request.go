@@ -17,6 +17,12 @@ import (
 //
 // Update a contact of a Domain.
 //
+// Changes the owner contact of the domain; `owner` is the only supported contact.
+// The required fields depend on the TLD, see `GET
+// /v2/domain-tlds/{tld}/contact-schemas`. Depending on the TLD, the change takes
+// effect immediately or runs as an owner change process; for `.de` domains, the
+// new owner may have to verify their email address.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-update-domain-contact
 type UpdateDomainContactRequest struct {

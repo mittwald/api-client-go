@@ -15,6 +15,11 @@ import (
 //
 // Get a DeliveryBox.
 //
+// A DeliveryBox is a send-only mail account, e.g. for an application that sends
+// emails: it can send emails, but has no email address and receives no emails. Use
+// `GET /v2/projects/{projectId}/delivery-boxes` to list all DeliveryBoxes of a
+// project.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/mail/mail-get-delivery-box
 type GetDeliveryBoxRequest struct {
 	DeliveryBoxID string

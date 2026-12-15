@@ -16,6 +16,12 @@ import (
 //
 // List MailAddresses belonging to a Project.
 //
+// Lists all MailAddresses of the project, sorted by domain and local part unless
+// specified otherwise. Optional filters narrow the result, e.g.
+// `forwardAddress=true` for addresses without a mailbox. Use `GET
+// /v2/mail-addresses/` to list MailAddresses across all projects of the executing
+// user.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-list-mail-addresses
 type ListMailAddressesRequest struct {

@@ -18,6 +18,10 @@ import (
 //
 // Update the autoresponder of a MailAddress.
 //
+// Sets the automatic reply that is sent while the autoresponder is active,
+// optionally only within the period between `startsAt` and `expiresAt`. Catch-all
+// addresses cannot have an autoresponder.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-mail-address-autoresponder
 type UpdateMailAddressAutoresponderRequest struct {

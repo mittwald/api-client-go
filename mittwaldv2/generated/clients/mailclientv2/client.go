@@ -371,6 +371,8 @@ func (c *clientImpl) DeprecatedUpdateMailAddressAutoresponder(
 }
 
 // Update the autoresponder of a MailAddress.
+//
+// Sets the automatic reply that is sent while the autoresponder is active, optionally only within the period between `startsAt` and `expiresAt`. Catch-all addresses cannot have an autoresponder.
 func (c *clientImpl) UpdateMailAddressAutoresponder(
 	ctx context.Context,
 	req UpdateMailAddressAutoresponderRequest,
@@ -446,7 +448,9 @@ func (c *clientImpl) DeprecatedUpdateMailAddressForwardAddresses(
 	return httpRes, nil
 }
 
-// Update the forward addresses of a MailAddresses.
+// Update the forward addresses of a MailAddress.
+//
+// Replaces the list of addresses that incoming emails are forwarded to; an empty list removes all forwarding. The MailAddress itself cannot be part of the list.
 func (c *clientImpl) UpdateMailAddressForwardAddresses(
 	ctx context.Context,
 	req UpdateMailAddressForwardAddressesRequest,
@@ -549,6 +553,8 @@ func (c *clientImpl) DeprecatedUpdateMailAddressQuota(
 }
 
 // Update the quota of a MailAddress.
+//
+// Sets the storage limit of the mailbox in bytes, at least 200 MiB, or `-1` for no limit. Only MailAddresses with a mailbox have a quota.
 func (c *clientImpl) UpdateMailAddressQuota(
 	ctx context.Context,
 	req UpdateMailAddressQuotaRequest,
@@ -599,6 +605,8 @@ func (c *clientImpl) DeprecatedUpdateMailAddressSpamProtection(
 }
 
 // Update the spam protection of a MailAddress.
+//
+// Configures the spam filter of the mailbox: whether it is active, from which spam score emails are treated as spam, the folder they are moved to and whether spam is deleted automatically. Only available for MailAddresses with a mailbox.
 func (c *clientImpl) UpdateMailAddressSpamProtection(
 	ctx context.Context,
 	req UpdateMailAddressSpamProtectionRequest,
@@ -649,6 +657,8 @@ func (c *clientImpl) DeprecatedUpdateProjectMailSetting(
 }
 
 // Update a mail setting of a Project.
+//
+// Replaces the complete blacklist or whitelist of the project, as selected by `mailSetting`; an empty list clears it. Entries are sender addresses and may contain `*` as a wildcard, e.g. `*@spam.example`.
 func (c *clientImpl) UpdateProjectMailSetting(
 	ctx context.Context,
 	req UpdateProjectMailSettingRequest,
@@ -673,6 +683,8 @@ func (c *clientImpl) UpdateProjectMailSetting(
 }
 
 // List DeliveryBoxes belonging to a Project.
+//
+// Lists the DeliveryBoxes of the project, sorted by name. DeliveryBoxes are send-only accounts without an email address; use `GET /v2/projects/{projectId}/mail-addresses` for regular MailAddresses.
 func (c *clientImpl) ListDeliveryBoxes(
 	ctx context.Context,
 	req ListDeliveryBoxesRequest,
@@ -731,6 +743,8 @@ func (c *clientImpl) CreateDeliverybox(
 }
 
 // List MailAddresses belonging to a Project.
+//
+// Lists all MailAddresses of the project, sorted by domain and local part unless specified otherwise. Optional filters narrow the result, e.g. `forwardAddress=true` for addresses without a mailbox. Use `GET /v2/mail-addresses/` to list MailAddresses across all projects of the executing user.
 func (c *clientImpl) ListMailAddresses(
 	ctx context.Context,
 	req ListMailAddressesRequest,
@@ -789,6 +803,8 @@ func (c *clientImpl) CreateMailAddress(
 }
 
 // Get a DeliveryBox.
+//
+// A DeliveryBox is a send-only mail account, e.g. for an application that sends emails: it can send emails, but has no email address and receives no emails. Use `GET /v2/projects/{projectId}/delivery-boxes` to list all DeliveryBoxes of a project.
 func (c *clientImpl) GetDeliveryBox(
 	ctx context.Context,
 	req GetDeliveryBoxRequest,
@@ -817,6 +833,8 @@ func (c *clientImpl) GetDeliveryBox(
 }
 
 // Delete a DeliveryBox.
+//
+// Deletes the DeliveryBox. Afterwards, its credentials can no longer be used to send emails.
 func (c *clientImpl) DeleteDeliveryBox(
 	ctx context.Context,
 	req DeleteDeliveryBoxRequest,
@@ -841,6 +859,8 @@ func (c *clientImpl) DeleteDeliveryBox(
 }
 
 // Get a MailAddress.
+//
+// Returns a MailAddress with its mailbox settings, forward addresses, autoresponder, catch-all and mail archive state. The storage usage is not updated in real time and may lag behind slightly.
 func (c *clientImpl) GetMailAddress(
 	ctx context.Context,
 	req GetMailAddressRequest,
@@ -869,6 +889,8 @@ func (c *clientImpl) GetMailAddress(
 }
 
 // Delete a MailAddress.
+//
+// Deletes the MailAddress including its mailbox; an active mail archive is disabled as well. To change the address but keep the mailbox, use `PATCH /v2/mail-addresses/{mailAddressId}/address` instead.
 func (c *clientImpl) DeleteMailAddress(
 	ctx context.Context,
 	req DeleteMailAddressRequest,
@@ -893,6 +915,8 @@ func (c *clientImpl) DeleteMailAddress(
 }
 
 // Disable the mail-archive of a MailAddress.
+//
+// Disables the mail archive of the MailAddress. If no other address of the domain is archived anymore, the archive of the domain is deleted after seven days.
 func (c *clientImpl) DisableMailArchive(
 	ctx context.Context,
 	req DisableMailArchiveRequest,
@@ -917,6 +941,8 @@ func (c *clientImpl) DisableMailArchive(
 }
 
 // Get a Mail RateLimit.
+//
+// Returns an outgoing mail rate limit, e.g. to resolve the `rateLimitId` of a MailAddress.
 func (c *clientImpl) GetMailRateLimit(
 	ctx context.Context,
 	req GetMailRateLimitRequest,
@@ -945,6 +971,8 @@ func (c *clientImpl) GetMailRateLimit(
 }
 
 // List backups belonging to a MailAddress.
+//
+// Lists the backups available for the MailAddress. Pass the `name` of a backup as `backupId` to `POST /v2/mail-addresses/{mailAddressId}/backups/{backupId}/recovery` to restore emails from it.
 func (c *clientImpl) ListBackupsForMailAddress(
 	ctx context.Context,
 	req ListBackupsForMailAddressRequest,
@@ -973,6 +1001,8 @@ func (c *clientImpl) ListBackupsForMailAddress(
 }
 
 // List MailAddresses.
+//
+// Lists the MailAddresses of all projects the executing user is a member of, optionally narrowed down to one project, sorted by domain and local part unless specified otherwise. Use `GET /v2/projects/{projectId}/mail-addresses` to list the MailAddresses of a single project.
 func (c *clientImpl) ListMailAddressesForUser(
 	ctx context.Context,
 	req ListMailAddressesForUserRequest,
@@ -1001,6 +1031,8 @@ func (c *clientImpl) ListMailAddressesForUser(
 }
 
 // List Mail RateLimits.
+//
+// Lists the outgoing mail rate limits, e.g. to choose one for `POST /v2/mail-addresses/{mailAddressId}/actions/request-rate-limit-change`. Use `GET /v2/mail-rate-limits/{mailRateLimitId}` to get a single rate limit.
 func (c *clientImpl) ListMailRateLimits(
 	ctx context.Context,
 	req ListMailRateLimitsRequest,
@@ -1029,6 +1061,8 @@ func (c *clientImpl) ListMailRateLimits(
 }
 
 // List mail settings of a Project.
+//
+// Returns the project-wide blacklist and whitelist of sender addresses: emails from blacklisted senders are blocked, emails from whitelisted senders are not. Use `PATCH /v2/projects/{projectId}/mail-settings/{mailSetting}` to change them.
 func (c *clientImpl) ListProjectMailSettings(
 	ctx context.Context,
 	req ListProjectMailSettingsRequest,
@@ -1057,6 +1091,8 @@ func (c *clientImpl) ListProjectMailSettings(
 }
 
 // Recover emails for a MailAddress from a backup.
+//
+// Restores emails from one of the backups listed by `GET /v2/mail-addresses/{mailAddressId}/backups` into the mailbox. The restore runs asynchronously, only one restore per MailAddress can run at a time, and a notification is sent once it has finished.
 func (c *clientImpl) RecoverMailAddressEmails(
 	ctx context.Context,
 	req RecoverMailAddressEmailsRequest,
@@ -1107,6 +1143,8 @@ func (c *clientImpl) RequestMailAddressRateLimitChange(
 }
 
 // Update the description of a DeliveryBox.
+//
+// Sets a free-text description for the DeliveryBox, e.g. to note which application sends through it. The description can be searched with `GET /v2/projects/{projectId}/delivery-boxes`.
 func (c *clientImpl) UpdateDeliveryBoxDescription(
 	ctx context.Context,
 	req UpdateDeliveryBoxDescriptionRequest,
@@ -1157,6 +1195,8 @@ func (c *clientImpl) UpdateDeliveryBoxPassword(
 }
 
 // Update a MailAddress.
+//
+// Changes the email address of a MailAddress while keeping its mailbox and settings. The new address must not be in use yet, and its domain must be connected to the same project. Not possible while a mail archive is enabled for the address.
 func (c *clientImpl) UpdateMailAddressAddress(
 	ctx context.Context,
 	req UpdateMailAddressAddressRequest,
@@ -1181,6 +1221,8 @@ func (c *clientImpl) UpdateMailAddressAddress(
 }
 
 // Update the catch-all of a MailAddress.
+//
+// A catch-all address receives all emails sent to non-existent addresses of its domain. Each domain can have only one catch-all address, and catch-all addresses cannot have an autoresponder, so enabling the catch-all deactivates an active autoresponder.
 func (c *clientImpl) UpdateMailAddressCatchAll(
 	ctx context.Context,
 	req UpdateMailAddressCatchAllRequest,

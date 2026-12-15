@@ -24,7 +24,7 @@ import (
 //    "message":
 //        type: "string"
 //        maxLength: 800
-//        description: "Message contained in the CustomerInvite."
+//        description: "Message contained in the CustomerInvite. May be omitted for some recipient addresses."
 //    "role": {"$ref": "#/components/schemas/de.mittwald.v1.membership.CustomerRoles"}
 // required:
 //    - "mailAddress"

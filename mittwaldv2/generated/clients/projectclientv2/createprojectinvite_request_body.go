@@ -24,7 +24,7 @@ import (
 //    "message":
 //        type: "string"
 //        maxLength: 800
-//        description: "Message contained in the ProjectInvite."
+//        description: "Message contained in the ProjectInvite. May be omitted for some recipient addresses."
 //    "role": {"$ref": "#/components/schemas/de.mittwald.v1.membership.ProjectRoles"}
 // required:
 //    - "mailAddress"

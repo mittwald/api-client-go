@@ -17,6 +17,14 @@ import (
 //
 // Update a Certificate.
 //
+// Replaces an uploaded certificate, e.g. with a renewed one; if no private key is
+// given, the existing one is kept. Ingresses that use the certificate switch to
+// the new one, and those whose hostname it no longer covers fall back to
+// automatically issued certificates. Certificates issued via DNS validation are
+// renewed automatically and cannot be replaced; use `POST
+// /v2/certificates/{certificateId}/actions/check-replace-certificate` to check a
+// replacement first.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ssl-replace-certificate
 type ReplaceCertificateRequest struct {

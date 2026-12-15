@@ -15,6 +15,11 @@ import (
 //
 // Get a Certificate.
 //
+// Returns a certificate with its PEM data, validity and expiry state; the private
+// key is never returned. For certificates issued via DNS validation, `dnsCertSpec`
+// shows the issuance status and, if required, the CNAME record that has to be
+// created for the validation.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/ssl-get-certificate
 type GetCertificateRequest struct {
 	CertificateID string

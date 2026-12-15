@@ -17,6 +17,11 @@ import (
 //
 // Create a scheduled deletion of a Domain.
 //
+// Schedules the domain to be deleted on `deletionDate`; until then, the domain
+// remains usable. With `deleteIngresses`, its ingresses are deleted as well.
+// Calling it again changes the date; use `DELETE
+// /v2/domains/{domainId}/scheduled-deletion` to cancel the deletion.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-create-scheduled-deletion
 type CreateScheduledDeletionRequest struct {

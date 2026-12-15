@@ -14,11 +14,20 @@ import (
 //    "deadline":
 //        type: "string"
 //        format: "date-time"
-//        description: "The date by which the owner has to confirm the e-mail address. pending: After the deadline the domain is suspended or, for some domains, the status changes to failed first. failed: The date on which the domain gets suspended unless the owner has confirmed the address by then. suspended: The date on which the suspension was due. Not set once the owner has verified the address."
+//        description: "The date by which the owner has to confirm the e-mail address. pending: After the deadline the domain is suspended or, for some domains, the status changes to failed first. failed: The date on which the domain gets suspended unless the owner has confirmed the address by then. suspended: The date on which the suspension was due. Not set once the owner has verified the address. With reason registryVerification it is the date on which the registry suspends the domain (pending). For suspended the registry reports no date; only the date of a preceding pending state may remain."
 //    "lastEmailSentAt":
 //        type: "string"
 //        format: "date-time"
 //        description: "When the verification e-mail was sent last."
+//    "reason":
+//        type: "string"
+//        enum:
+//            - "registryVerification"
+//        description: "Not set: e-mail verification. registryVerification: The registry checks the holder data (e.g. nic.at); resending the e-mail does not help."
+//    "revocationDate":
+//        type: "string"
+//        format: "date-time"
+//        description: "When the registry revokes the suspended domain unless the holder is verified by then."
 //    "status":
 //        type: "string"
 //        enum:
@@ -26,19 +35,29 @@ import (
 //            - "verified"
 //            - "failed"
 //            - "suspended"
-//        description: "pending: The owner has to confirm the e-mail address until the deadline. verified: The owner has confirmed the e-mail address. failed: The owner did not confirm the e-mail address until the deadline, but the domain is not suspended yet. The owner can still prevent the suspension by confirming the address until the new deadline. Only some domains pass through this status; the others change from pending directly to suspended. suspended: The domain is suspended because the owner did not confirm the e-mail address in time. It is reactivated after the owner has confirmed the address."
+//        description: "pending: The owner has to confirm the e-mail address until the deadline. verified: The owner has confirmed the e-mail address. failed: The owner did not confirm the e-mail address until the deadline, but the domain is not suspended yet. The owner can still prevent the suspension by confirming the address until the new deadline. Only some domains pass through this status; the others change from pending directly to suspended. suspended: The domain is suspended because the owner did not confirm the e-mail address in time. It is reactivated after the owner has confirmed the address. With reason registryVerification, pending means that the registry waits for the holder's proof and suspended that the registry has suspended the domain until the holder is verified."
 // required:
 //    - "status"
-// description: "Status of the verification of the domain owner's e-mail address. If the owner does not confirm the address in time, the domain gets suspended. A domain without ownerVerification has no known state, which does not mean that the owner is verified."
+// description: "Status of the verification of the domain owner's e-mail address. If the owner does not confirm the address in time, the domain gets suspended. A domain without ownerVerification has no known state, which does not mean that the owner is verified. With reason registryVerification it is the status of the registry's check of the holder data instead, which ends when the registry no longer reports it."
 
-// Status of the verification of the domain owner's e-mail address. If the owner does not confirm the address in time, the domain gets suspended. A domain without ownerVerification has no known state, which does not mean that the owner is verified.
+// Status of the verification of the domain owner's e-mail address. If the owner does not confirm the address in time, the domain gets suspended. A domain without ownerVerification has no known state, which does not mean that the owner is verified. With reason registryVerification it is the status of the registry's check of the holder data instead, which ends when the registry no longer reports it.
 type OwnerVerification struct {
-	Deadline        *time.Time              `json:"deadline,omitempty"`
-	LastEmailSentAt *time.Time              `json:"lastEmailSentAt,omitempty"`
-	Status          OwnerVerificationStatus `json:"status"`
+	Deadline        *time.Time               `json:"deadline,omitempty"`
+	LastEmailSentAt *time.Time               `json:"lastEmailSentAt,omitempty"`
+	Reason          *OwnerVerificationReason `json:"reason,omitempty"`
+	RevocationDate  *time.Time               `json:"revocationDate,omitempty"`
+	Status          OwnerVerificationStatus  `json:"status"`
 }
 
 func (o *OwnerVerification) Validate() error {
+	if err := func() error {
+		if o.Reason == nil {
+			return nil
+		}
+		return o.Reason.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property reason: %w", err)
+	}
 	if err := o.Status.Validate(); err != nil {
 		return fmt.Errorf("invalid property status: %w", err)
 	}

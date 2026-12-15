@@ -12,6 +12,10 @@ import (
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "category":
+//        allOf:
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionCategory"}
+//        description: "The marketplace category. It is required to request verification."
 //    "context": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.Context"}
 //    "description":
 //        type: "string"
@@ -56,6 +60,7 @@ import (
 
 // RegisterExtensionRequestBody models the JSON body of a 'extension-register-extension' request
 type RegisterExtensionRequestBody struct {
+	Category             *any                                `json:"category,omitempty"`
 	Context              *marketplacev2.Context              `json:"context,omitempty"`
 	Description          *string                             `json:"description,omitempty"`
 	DescriptionEn        *string                             `json:"descriptionEn,omitempty"`

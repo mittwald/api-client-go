@@ -15,6 +15,11 @@ import (
 //
 // Recover emails for a MailAddress from a backup.
 //
+// Restores emails from one of the backups listed by `GET
+// /v2/mail-addresses/{mailAddressId}/backups` into the mailbox. The restore runs
+// asynchronously, only one restore per MailAddress can run at a time, and a
+// notification is sent once it has finished.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-recover-mail-address-emails
 type RecoverMailAddressEmailsRequest struct {

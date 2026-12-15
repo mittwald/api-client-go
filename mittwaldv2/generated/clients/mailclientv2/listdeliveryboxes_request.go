@@ -15,6 +15,10 @@ import (
 //
 // List DeliveryBoxes belonging to a Project.
 //
+// Lists the DeliveryBoxes of the project, sorted by name. DeliveryBoxes are
+// send-only accounts without an email address; use `GET
+// /v2/projects/{projectId}/mail-addresses` for regular MailAddresses.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-list-delivery-boxes
 type ListDeliveryBoxesRequest struct {

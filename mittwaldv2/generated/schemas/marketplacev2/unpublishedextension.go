@@ -20,6 +20,7 @@ import (
 //    "blocked":
 //        type: "boolean"
 //        deprecated: true
+//    "category": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionCategory"}
 //    "context": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.Context"}
 //    "contributorId":
 //        type: "string"
@@ -112,6 +113,7 @@ import (
 type UnpublishedExtension struct {
 	Assets               []ExtensionAsset             `json:"assets"`
 	Blocked              bool                         `json:"blocked"`
+	Category             *ExtensionCategory           `json:"category,omitempty"`
 	Context              *Context                     `json:"context,omitempty"`
 	ContributorId        string                       `json:"contributorId"`
 	DeletionDeadline     *time.Time                   `json:"deletionDeadline,omitempty"`
@@ -151,6 +153,14 @@ func (o *UnpublishedExtension) Validate() error {
 		return nil
 	}(); err != nil {
 		return fmt.Errorf("invalid property assets: %w", err)
+	}
+	if err := func() error {
+		if o.Category == nil {
+			return nil
+		}
+		return o.Category.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property category: %w", err)
 	}
 	if err := func() error {
 		if o.Context == nil {

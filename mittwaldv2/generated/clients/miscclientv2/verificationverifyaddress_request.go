@@ -17,6 +17,10 @@ import (
 //
 // Check if an address exists.
 //
+// Checks whether a postal address exists, e.g. to validate a contact address
+// before ordering a domain. Only addresses that can be matched exactly, including
+// the house number, are reported as existing.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/misc/verification-verify-address
 type VerificationVerifyAddressRequest struct {

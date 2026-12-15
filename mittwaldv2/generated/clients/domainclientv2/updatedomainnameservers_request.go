@@ -17,6 +17,12 @@ import (
 //
 // Update the nameservers of a Domain.
 //
+// Changes the nameservers of the domain; the change is processed asynchronously.
+// For some TLDs, e.g. `.de`, external nameservers must already be set up correctly
+// for the domain. When switching to external nameservers, the mittwald DNS zone of
+// the domain is removed; when switching back to the mittwald nameservers, it is
+// set up again.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-update-domain-nameservers
 type UpdateDomainNameserversRequest struct {

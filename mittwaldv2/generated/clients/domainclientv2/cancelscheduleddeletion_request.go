@@ -15,6 +15,9 @@ import (
 //
 // Cancel a scheduled deletion of a Domain.
 //
+// Cancels a deletion scheduled with `POST
+// /v2/domains/{domainId}/scheduled-deletion`, so the domain is kept.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-cancel-scheduled-deletion
 type CancelScheduledDeletionRequest struct {

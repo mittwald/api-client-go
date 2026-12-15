@@ -13,7 +13,10 @@ import (
 // CreateDomainAuthCodeRequest models a request for the
 // 'domain-create-domain-auth-code' operation. See [1] for more information.
 //
-// Create an auth code for a Domains transfer-out process.
+// Create an auth code for a Domain's transfer-out process.
+//
+// Creates the auth code that is needed to transfer the domain to another provider.
+// If the domain already has a valid auth code, that one is returned.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-create-domain-auth-code

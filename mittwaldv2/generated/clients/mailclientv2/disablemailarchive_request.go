@@ -15,6 +15,9 @@ import (
 //
 // Disable the mail-archive of a MailAddress.
 //
+// Disables the mail archive of the MailAddress. If no other address of the domain
+// is archived anymore, the archive of the domain is deleted after seven days.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-disable-mail-archive
 type DisableMailArchiveRequest struct {

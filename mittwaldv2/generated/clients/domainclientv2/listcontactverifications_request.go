@@ -16,6 +16,12 @@ import (
 //
 // List Contact-Verifications belonging to the executing user.
 //
+// Lists the verifications of domain owner contact data (email address, name or
+// postal address) for all customers the executing user has access to. For `.de`
+// domains, the verified email address of the owner determines the domain's
+// `ownerVerification`. Use `type` and `value` to search for a specific
+// verification.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-list-contact-verifications
 type ListContactVerificationsRequest struct {

@@ -98,11 +98,6 @@ type Client interface {
 		req DeprecatedGetHandleFieldsRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*DeprecatedGetHandleFieldsResponse, *http.Response, error)
-	DeprecatedGetScreenshotForDomain(
-		ctx context.Context,
-		req DeprecatedGetScreenshotForDomainRequest,
-		reqEditors ...func(req *http.Request) error,
-	) (*DeprecatedGetScreenshotForDomainResponse, *http.Response, error)
 	DeprecatedListDomains(
 		ctx context.Context,
 		req DeprecatedListDomainsRequest,
@@ -238,11 +233,6 @@ type Client interface {
 		req GetContactVerificationRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*domainv2.ContactVerification, *http.Response, error)
-	GetLatestScreenshot(
-		ctx context.Context,
-		req GetLatestScreenshotRequest,
-		reqEditors ...func(req *http.Request) error,
-	) (*GetLatestScreenshotResponse, *http.Response, error)
 	ListContactVerifications(
 		ctx context.Context,
 		req ListContactVerificationsRequest,
@@ -624,7 +614,9 @@ func (c *clientImpl) DeprecatedChangeProjectOfDomain(
 	return httpRes, nil
 }
 
-// List Domains
+// List Domains.
+//
+// Lists the domains of all projects the executing user is a member of, or of a single project with `projectId`. Deleted domains are not included. `domainSearchName` searches by domain name, `contactHash` finds all domains with the same owner contact.
 func (c *clientImpl) ListDomains(
 	ctx context.Context,
 	req ListDomainsRequest,
@@ -709,6 +701,8 @@ func (c *clientImpl) DeprecatedDeclareNameservers(
 }
 
 // Update the nameservers of a Domain.
+//
+// Changes the nameservers of the domain; the change is processed asynchronously. For some TLDs, e.g. `.de`, external nameservers must already be set up correctly for the domain. When switching to external nameservers, the mittwald DNS zone of the domain is removed; when switching back to the mittwald nameservers, it is set up again.
 func (c *clientImpl) UpdateDomainNameservers(
 	ctx context.Context,
 	req UpdateDomainNameserversRequest,
@@ -822,36 +816,6 @@ func (c *clientImpl) DeprecatedGetHandleFields(
 	return &response, httpRes, nil
 }
 
-// Get File Service Reference for a Screenshot of a domain.
-//
-// Deprecated by `GET /v2/domains/{domainId}/latest-screenshot`.
-func (c *clientImpl) DeprecatedGetScreenshotForDomain(
-	ctx context.Context,
-	req DeprecatedGetScreenshotForDomainRequest,
-	reqEditors ...func(req *http.Request) error,
-) (*DeprecatedGetScreenshotForDomainResponse, *http.Response, error) {
-	httpReq, err := req.BuildRequest(reqEditors...)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
-	if err != nil {
-		return nil, httpRes, err
-	}
-
-	if httpRes.StatusCode >= 400 {
-		err := httperr.ErrFromResponse(httpRes)
-		return nil, httpRes, err
-	}
-
-	var response DeprecatedGetScreenshotForDomainResponse
-	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
-		return nil, httpRes, err
-	}
-	return &response, httpRes, nil
-}
-
 // List Domains belonging to a Project.
 //
 // This operation is deprecated. Use the GET /v2/domains endpoint instead.
@@ -939,6 +903,8 @@ func (c *clientImpl) DeprecatedPaths(
 }
 
 // Update the paths of an Ingress.
+//
+// Replaces all paths of the Ingress. Each path forwards requests to an app installation, a container, a redirect URL or the default page; the root path `/` is required.
 func (c *clientImpl) UpdateIngressPaths(
 	ctx context.Context,
 	req UpdateIngressPathsRequest,
@@ -993,6 +959,8 @@ func (c *clientImpl) DeprecatedTLS(
 }
 
 // Update the tls settings of an Ingress.
+//
+// Chooses between an automatically issued Let's Encrypt certificate (`acme: true`) and an existing certificate of the project (`certificateId`), e.g. an uploaded one. The certificate must cover the hostname of the Ingress.
 func (c *clientImpl) UpdateIngressTLS(
 	ctx context.Context,
 	req UpdateIngressTLSRequest,
@@ -1111,6 +1079,8 @@ func (c *clientImpl) CreateDNSZone(
 }
 
 // List DNSZones belonging to a Project.
+//
+// Lists all DNSZones of the project, including the zones of subdomains. Use `GET /v2/dns-zones/{dnsZoneId}` to get a single zone.
 func (c *clientImpl) ListDNSZones(
 	ctx context.Context,
 	req ListDNSZonesRequest,
@@ -1169,6 +1139,8 @@ func (c *clientImpl) CreateProjectDNSZone(
 }
 
 // Get a DNSZone.
+//
+// Returns a DNSZone with all of its record sets. Each hostname has its own zone, so subdomains have separate zones. For A/AAAA and MX records, the response shows whether they are managed by mittwald or set to custom values.
 func (c *clientImpl) GetDNSZone(
 	ctx context.Context,
 	req GetDNSZoneRequest,
@@ -1197,6 +1169,8 @@ func (c *clientImpl) GetDNSZone(
 }
 
 // Delete a DNSZone.
+//
+// Deletes the DNSZone with all of its records, including the zones of its subdomains. To remove only a single record set, use `PUT /v2/dns-zones/{dnsZoneId}/record-sets/{recordSet}` with an empty body.
 func (c *clientImpl) DeleteDNSZone(
 	ctx context.Context,
 	req DeleteDNSZoneRequest,
@@ -1221,6 +1195,8 @@ func (c *clientImpl) DeleteDNSZone(
 }
 
 // Get the status of a DNS zone-file import job.
+//
+// Returns the status of a zone-file import started with `POST /v2/projects/{projectId}/dns-zone-imports`, including the zones that were imported and those that were skipped, with the reason.
 func (c *clientImpl) GetDNSZoneFileImport(
 	ctx context.Context,
 	req GetDNSZoneFileImportRequest,
@@ -1275,6 +1251,8 @@ func (c *clientImpl) GetZoneFile(
 }
 
 // Set a record set on a DNSZone to managed.
+//
+// Lets mittwald manage the A/AAAA or MX record set again instead of custom values. For A/AAAA, the records point to the project's Ingress for the zone's hostname; for MX, emails are delivered to the mittwald mail servers and the records needed by mail clients are set up.
 func (c *clientImpl) SetRecordSetManaged(
 	ctx context.Context,
 	req SetRecordSetManagedRequest,
@@ -1303,6 +1281,8 @@ func (c *clientImpl) SetRecordSetManaged(
 }
 
 // Update a record set on a DNSZone.
+//
+// Replaces the record set of the given type with custom values; an empty body removes it. For A/AAAA and MX records, this replaces the records managed by mittwald; use `POST /v2/dns-zones/{dnsZoneId}/record-sets/{recordSet}/actions/set-managed` to switch back. A CNAME can only be set on a subdomain zone without other records.
 func (c *clientImpl) UpdateRecordSet(
 	ctx context.Context,
 	req UpdateRecordSetRequest,
@@ -1353,6 +1333,8 @@ func (c *clientImpl) AbortDomainDeclaration(
 }
 
 // Create a scheduled deletion of a Domain.
+//
+// Schedules the domain to be deleted on `deletionDate`; until then, the domain remains usable. With `deleteIngresses`, its ingresses are deleted as well. Calling it again changes the date; use `DELETE /v2/domains/{domainId}/scheduled-deletion` to cancel the deletion.
 func (c *clientImpl) CreateScheduledDeletion(
 	ctx context.Context,
 	req CreateScheduledDeletionRequest,
@@ -1377,6 +1359,8 @@ func (c *clientImpl) CreateScheduledDeletion(
 }
 
 // Cancel a scheduled deletion of a Domain.
+//
+// Cancels a deletion scheduled with `POST /v2/domains/{domainId}/scheduled-deletion`, so the domain is kept.
 func (c *clientImpl) CancelScheduledDeletion(
 	ctx context.Context,
 	req CancelScheduledDeletionRequest,
@@ -1490,7 +1474,9 @@ func (c *clientImpl) CheckDomainTransferability(
 	return &response, httpRes, nil
 }
 
-// Create an auth code for a Domains transfer-out process.
+// Create an auth code for a Domain's transfer-out process.
+//
+// Creates the auth code that is needed to transfer the domain to another provider. If the domain already has a valid auth code, that one is returned.
 func (c *clientImpl) CreateDomainAuthCode(
 	ctx context.Context,
 	req CreateDomainAuthCodeRequest,
@@ -1519,6 +1505,8 @@ func (c *clientImpl) CreateDomainAuthCode(
 }
 
 // Get a Domain.
+//
+// Returns a single domain with its nameservers, contacts, running processes and a scheduled deletion, if any. Unlike `GET /v2/domains`, it also returns a domain for some time after its deletion (`deleted: true`).
 func (c *clientImpl) GetDomain(
 	ctx context.Context,
 	req GetDomainRequest,
@@ -1547,6 +1535,8 @@ func (c *clientImpl) GetDomain(
 }
 
 // Delete a Domain.
+//
+// Deletes the domain immediately; use `POST /v2/domains/{domainId}/scheduled-deletion` to delete it at a later date instead. For `.de` domains, `transit=true` returns the domain to the registry (DENIC transit) instead of deleting it. The deletion is processed asynchronously and is rejected while another process is running for the domain.
 func (c *clientImpl) DeleteDomain(
 	ctx context.Context,
 	req DeleteDomainRequest,
@@ -1575,6 +1565,8 @@ func (c *clientImpl) DeleteDomain(
 }
 
 // Get a Contact-Verification.
+//
+// Returns a single verification of domain owner contact data with its current status. Use `GET /v2/contact-verifications` to find verifications by type or value.
 func (c *clientImpl) GetContactVerification(
 	ctx context.Context,
 	req GetContactVerificationRequest,
@@ -1602,35 +1594,9 @@ func (c *clientImpl) GetContactVerification(
 	return &response, httpRes, nil
 }
 
-// Get the latest screenshot's FileReference belonging to a Domain.
-func (c *clientImpl) GetLatestScreenshot(
-	ctx context.Context,
-	req GetLatestScreenshotRequest,
-	reqEditors ...func(req *http.Request) error,
-) (*GetLatestScreenshotResponse, *http.Response, error) {
-	httpReq, err := req.BuildRequest(reqEditors...)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
-	if err != nil {
-		return nil, httpRes, err
-	}
-
-	if httpRes.StatusCode >= 400 {
-		err := httperr.ErrFromResponse(httpRes)
-		return nil, httpRes, err
-	}
-
-	var response GetLatestScreenshotResponse
-	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
-		return nil, httpRes, err
-	}
-	return &response, httpRes, nil
-}
-
 // List Contact-Verifications belonging to the executing user.
+//
+// Lists the verifications of domain owner contact data (email address, name or postal address) for all customers the executing user has access to. For `.de` domains, the verified email address of the owner determines the domain's `ownerVerification`. Use `type` and `value` to search for a specific verification.
 func (c *clientImpl) ListContactVerifications(
 	ctx context.Context,
 	req ListContactVerificationsRequest,
@@ -1719,6 +1685,8 @@ func (c *clientImpl) ListTlds(
 }
 
 // List Domain-Migrations belonging to a Project.
+//
+// Lists the migrations that move domains from the Kundencenter into this project, oldest first, including the state of each migrated domain.
 func (c *clientImpl) MigrationListMigrationsByProjectID(
 	ctx context.Context,
 	req MigrationListMigrationsByProjectIDRequest,
@@ -1799,6 +1767,8 @@ func (c *clientImpl) ResendDomainEmail(
 }
 
 // Suggest a list of domains based on a prompt using AI.
+//
+// Suggests domain names for a free-text prompt, e.g. a description of a business, using AI. Only names that can currently be registered are returned, optionally limited to the given `tlds`; fewer than `domainCount` suggestions may be returned.
 func (c *clientImpl) Suggest(
 	ctx context.Context,
 	req SuggestRequest,
@@ -1857,6 +1827,8 @@ func (c *clientImpl) UpdateDomainAuthCode(
 }
 
 // Update a contact of a Domain.
+//
+// Changes the owner contact of the domain; `owner` is the only supported contact. The required fields depend on the TLD, see `GET /v2/domain-tlds/{tld}/contact-schemas`. Depending on the TLD, the change takes effect immediately or runs as an owner change process; for `.de` domains, the new owner may have to verify their email address.
 func (c *clientImpl) UpdateDomainContact(
 	ctx context.Context,
 	req UpdateDomainContactRequest,
@@ -1885,6 +1857,8 @@ func (c *clientImpl) UpdateDomainContact(
 }
 
 // Update a Domain's project id.
+//
+// Moves the domain to another project the executing user has access to. The ingresses and DNS zones of the domain are moved along, but custom DNS records and paths pointing to apps or containers of the old project are not taken over.
 func (c *clientImpl) UpdateDomainProjectID(
 	ctx context.Context,
 	req UpdateDomainProjectIDRequest,
@@ -1971,6 +1945,8 @@ func (c *clientImpl) CreateIngress(
 }
 
 // Get an Ingress.
+//
+// Returns an Ingress with its hostname, paths, TLS settings, certificate status and ownership verification status. Use `GET /v2/ingresses` to list Ingresses.
 func (c *clientImpl) GetIngress(
 	ctx context.Context,
 	req GetIngressRequest,
@@ -1999,6 +1975,8 @@ func (c *clientImpl) GetIngress(
 }
 
 // Delete an Ingress.
+//
+// Deletes the Ingress, so its hostname is no longer served. The default Ingress of a project cannot be deleted. The DNS zone of the hostname in the same project is deleted as well, and mail addresses on the hostname are archived.
 func (c *clientImpl) DeleteIngress(
 	ctx context.Context,
 	req DeleteIngressRequest,
@@ -2022,7 +2000,9 @@ func (c *clientImpl) DeleteIngress(
 	return httpRes, nil
 }
 
-// Verifiy the ownership of an Ingress.
+// Verify the ownership of an Ingress.
+//
+// Checks whether the hostname has the TXT record given in `ownership.txtRecord` and, if so, marks the Ingress as verified and enables it. Needed for hostnames whose ownership could not be verified automatically, e.g. domains that are not registered at mittwald.
 func (c *clientImpl) IngressVerifyOwnership(
 	ctx context.Context,
 	req IngressVerifyOwnershipRequest,
@@ -2081,6 +2061,8 @@ func (c *clientImpl) ListIngressesCompatibleWithCertificate(
 }
 
 // Request the ACME certificate issuance of an Ingress.
+//
+// Retries obtaining a Let's Encrypt certificate for the Ingress, e.g. after problems listed in `dnsValidationErrors` have been fixed. Issuance runs asynchronously; the result is shown by `GET /v2/ingresses/{ingressId}`. Only possible if the Ingress uses automatically issued certificates, see `PATCH /v2/ingresses/{ingressId}/tls`.
 func (c *clientImpl) RequestIngressAcmeCertificateIssuance(
 	ctx context.Context,
 	req RequestIngressAcmeCertificateIssuanceRequest,
@@ -2135,6 +2117,8 @@ func (c *clientImpl) CheckReplaceCertificate(
 }
 
 // List CertificateRequests belonging to a Project or an Ingress.
+//
+// Lists the CertificateRequests of the projects the executing user has access to, optionally filtered by `projectId`, or the requests matching the hostname of the Ingress given in `ingressId`. Use `GET /v2/certificates` to list the certificates themselves.
 func (c *clientImpl) ListCertificateRequests(
 	ctx context.Context,
 	req ListCertificateRequestsRequest,
@@ -2163,6 +2147,8 @@ func (c *clientImpl) ListCertificateRequests(
 }
 
 // Create a CertificateRequest.
+//
+// Starts obtaining a certificate. Depending on the request body, an own certificate is uploaded together with its private key, a certificate signing request (CSR) is generated for an external certificate authority, or a certificate is issued automatically via DNS validation.
 func (c *clientImpl) CreateCertificateRequest(
 	ctx context.Context,
 	req CreateCertificateRequestRequest,
@@ -2191,6 +2177,8 @@ func (c *clientImpl) CreateCertificateRequest(
 }
 
 // Delete a CertificateRequest.
+//
+// Deletes a CertificateRequest that is not completed yet, e.g. a request with a generated certificate signing request (CSR) that is no longer needed. Completed requests cannot be deleted; delete the certificate with `DELETE /v2/certificate/{certificateId}` instead.
 func (c *clientImpl) DeleteCertificateRequest(
 	ctx context.Context,
 	req DeleteCertificateRequestRequest,
@@ -2215,6 +2203,8 @@ func (c *clientImpl) DeleteCertificateRequest(
 }
 
 // Delete a Certificate.
+//
+// Deletes the certificate. Ingresses that use it are switched to automatically issued Let's Encrypt certificates.
 func (c *clientImpl) DeleteCertificate(
 	ctx context.Context,
 	req DeleteCertificateRequest,
@@ -2239,6 +2229,8 @@ func (c *clientImpl) DeleteCertificate(
 }
 
 // Get a CertificateRequest.
+//
+// Returns a CertificateRequest; `isCompleted` shows whether the certificate is available. Requests with a generated CSR are completed once the signed certificate has been supplied. Use `GET /v2/certificates/{certificateId}` to get the resulting certificate.
 func (c *clientImpl) GetCertificateRequest(
 	ctx context.Context,
 	req GetCertificateRequestRequest,
@@ -2267,6 +2259,8 @@ func (c *clientImpl) GetCertificateRequest(
 }
 
 // Get a Certificate.
+//
+// Returns a certificate with its PEM data, validity and expiry state; the private key is never returned. For certificates issued via DNS validation, `dnsCertSpec` shows the issuance status and, if required, the CNAME record that has to be created for the validation.
 func (c *clientImpl) GetCertificate(
 	ctx context.Context,
 	req GetCertificateRequest,
@@ -2295,6 +2289,8 @@ func (c *clientImpl) GetCertificate(
 }
 
 // Update a Certificate.
+//
+// Replaces an uploaded certificate, e.g. with a renewed one; if no private key is given, the existing one is kept. Ingresses that use the certificate switch to the new one, and those whose hostname it no longer covers fall back to automatically issued certificates. Certificates issued via DNS validation are renewed automatically and cannot be replaced; use `POST /v2/certificates/{certificateId}/actions/check-replace-certificate` to check a replacement first.
 func (c *clientImpl) ReplaceCertificate(
 	ctx context.Context,
 	req ReplaceCertificateRequest,
@@ -2319,6 +2315,8 @@ func (c *clientImpl) ReplaceCertificate(
 }
 
 // List Certificates belonging to a Project or an Ingress.
+//
+// Lists the certificates of the projects the executing user has access to, optionally filtered by `projectId`, or the certificates covering the hostname of the Ingress given in `ingressId`. Expired certificates are included. Use `PATCH /v2/ingresses/{ingressId}/tls` to assign a certificate to an Ingress.
 func (c *clientImpl) ListCertificates(
 	ctx context.Context,
 	req ListCertificatesRequest,

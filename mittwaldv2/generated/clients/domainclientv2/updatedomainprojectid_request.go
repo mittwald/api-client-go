@@ -17,6 +17,10 @@ import (
 //
 // Update a Domain's project id.
 //
+// Moves the domain to another project the executing user has access to. The
+// ingresses and DNS zones of the domain are moved along, but custom DNS records
+// and paths pointing to apps or containers of the old project are not taken over.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-update-domain-project-id
 type UpdateDomainProjectIDRequest struct {

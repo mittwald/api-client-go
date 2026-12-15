@@ -15,6 +15,10 @@ import (
 //
 // Get a Contact-Verification.
 //
+// Returns a single verification of domain owner contact data with its current
+// status. Use `GET /v2/contact-verifications` to find verifications by type or
+// value.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-get-contact-verification
 type GetContactVerificationRequest struct {

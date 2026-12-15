@@ -23,6 +23,7 @@ import (
 type ListExtensionsRequest struct {
 	Context           *marketplacev2.Context
 	SearchTerm        *string
+	Categories        []marketplacev2.ExtensionCategory
 	IncludeDeprecated *bool
 	IncludeFree       *bool
 	IncludeChargeable *bool
@@ -73,6 +74,9 @@ func (r *ListExtensionsRequest) query() url.Values {
 	}
 	if r.SearchTerm != nil {
 		q.Set("searchTerm", *r.SearchTerm)
+	}
+	for _, val := range r.Categories {
+		q.Add("categories", string(val))
 	}
 	if r.IncludeDeprecated != nil {
 		q.Set("includeDeprecated", strconv.FormatBool(*r.IncludeDeprecated))

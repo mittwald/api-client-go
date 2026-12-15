@@ -16,6 +16,11 @@ import (
 //
 // List MailAddresses.
 //
+// Lists the MailAddresses of all projects the executing user is a member of,
+// optionally narrowed down to one project, sorted by domain and local part unless
+// specified otherwise. Use `GET /v2/projects/{projectId}/mail-addresses` to list
+// the MailAddresses of a single project.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-list-mail-addresses-for-user
 type ListMailAddressesForUserRequest struct {

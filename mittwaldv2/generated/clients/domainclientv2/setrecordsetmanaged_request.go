@@ -17,6 +17,11 @@ import (
 //
 // Set a record set on a DNSZone to managed.
 //
+// Lets mittwald manage the A/AAAA or MX record set again instead of custom values.
+// For A/AAAA, the records point to the project's Ingress for the zone's hostname;
+// for MX, emails are delivered to the mittwald mail servers and the records needed
+// by mail clients are set up.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/dns-set-record-set-managed
 type SetRecordSetManagedRequest struct {

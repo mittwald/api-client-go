@@ -17,6 +17,9 @@ import (
 //
 // Update the quota of a MailAddress.
 //
+// Sets the storage limit of the mailbox in bytes, at least 200 MiB, or `-1` for no
+// limit. Only MailAddresses with a mailbox have a quota.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-mail-address-quota
 type UpdateMailAddressQuotaRequest struct {

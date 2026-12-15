@@ -16,6 +16,12 @@ import (
 //
 // Request the ACME certificate issuance of an Ingress.
 //
+// Retries obtaining a Let's Encrypt certificate for the Ingress, e.g. after
+// problems listed in `dnsValidationErrors` have been fixed. Issuance runs
+// asynchronously; the result is shown by `GET /v2/ingresses/{ingressId}`. Only
+// possible if the Ingress uses automatically issued certificates, see `PATCH
+// /v2/ingresses/{ingressId}/tls`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ingress-request-ingress-acme-certificate-issuance
 type RequestIngressAcmeCertificateIssuanceRequest struct {

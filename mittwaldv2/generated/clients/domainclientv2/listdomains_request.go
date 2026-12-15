@@ -13,7 +13,12 @@ import (
 // ListDomainsRequest models a request for the 'domain-list-domains' operation. See
 // [1] for more information.
 //
-// # List Domains
+// List Domains.
+//
+// Lists the domains of all projects the executing user is a member of, or of a
+// single project with `projectId`. Deleted domains are not included.
+// `domainSearchName` searches by domain name, `contactHash` finds all domains with
+// the same owner contact.
 //
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/domain-list-domains
 type ListDomainsRequest struct {

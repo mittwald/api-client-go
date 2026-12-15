@@ -19,6 +19,10 @@ import (
 //
 // Update the paths of an Ingress.
 //
+// Replaces all paths of the Ingress. Each path forwards requests to an app
+// installation, a container, a redirect URL or the default page; the root path `/`
+// is required.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ingress-update-ingress-paths
 type UpdateIngressPathsRequest struct {

@@ -39,6 +39,7 @@ import "fmt"
 //        description: "DEPRECATED: Use 'environment' instead. This field will be removed in a future version."
 //        example: {"MYSQL_DATABASE": "my_db", "MYSQL_PASSWORD": "my_password", "MYSQL_ROOT_PASSWORD": "my_root_password", "MYSQL_USER": "my_user"}
 //        deprecated: true
+//    "healthcheck": {"$ref": "#/components/schemas/de.mittwald.v1.container.Healthcheck"}
 //    "image":
 //        type: "string"
 //        description: "The image to run, in the usual format also used by `docker run` and `docker compose`. The image must exist and be accessible when the request is made, because its digest (and, for a new Service, the user it runs as) is resolved at that time; otherwise the request is rejected. Changing the image of an existing Service keeps the user that was resolved when the Service was created. For an image from a private registry, create a Registry with matching credentials first (`POST /v2/projects/{projectId}/registries`); the Registry is matched by the registry host of the image reference.\n"
@@ -50,6 +51,16 @@ import "fmt"
 //        maxItems: 200
 //        description: "Ports exposed by this container. Each item has the format `<port>[/<protocol>]` or `<port>:<port>[/<protocol>]`, where `<port>` is a single port or a range such as `8000-8010`. When both sides are given, they must be identical; mapping a port to a different number is not supported. `<protocol>` is `tcp` (default), `udp` or `sctp`. Exposed ports can be accessed from containers of the same Stack and from managed apps in the same project, but not from containers of other Stacks, and are not publicly reachable; to expose a port publicly, connect it with an ingress resource. A service may expose at most 200 port entries, and a port range may span at most 800 ports.\n"
 //        example: ["3306/tcp"]
+//    "post_start":
+//        type: "array"
+//        items: {"$ref": "#/components/schemas/de.mittwald.v1.container.LifecycleHook"}
+//        maxItems: 1
+//        description: "Command to run in the container right after it was started (equivalent to the [Docker Compose `post_start` field](https://docs.docker.com/reference/compose-file/services/#post_start)). At most one hook is supported, and only its `command`. The container's command runs at the same time. If the hook fails, the container is stopped and restarted according to `restart`.\n"
+//    "pre_stop":
+//        type: "array"
+//        items: {"$ref": "#/components/schemas/de.mittwald.v1.container.LifecycleHook"}
+//        maxItems: 1
+//        description: "Command to run in the container before it is stopped (equivalent to the [Docker Compose `pre_stop` field](https://docs.docker.com/reference/compose-file/services/#pre_stop)). At most one hook is supported, and only its `command`. The container is stopped once the hook finished or the stop grace period has passed.\n"
 //    "restart":
 //        type: "string"
 //        description: "Restart policy for the container, using the values of the [Docker Compose `restart` field](https://docs.docker.com/reference/compose-file/services/#restart): `no`, `always`, `on-failure` or `unless-stopped`. `unless-stopped` currently behaves like `on-failure`, a maximum retry count (`on-failure:<max-retries>`) is accepted but ignored, and unrecognized values are treated as `on-failure`. Defaults to `on-failure`, so omitting it resets the restart policy of an existing service to `on-failure`.\n"
@@ -79,8 +90,11 @@ type ServiceDeclareRequest struct {
 	Entrypoint    []string          `json:"entrypoint,omitempty"`
 	Environment   map[string]string `json:"environment,omitempty"`
 	Envs          map[string]string `json:"envs,omitempty"`
+	Healthcheck   *Healthcheck      `json:"healthcheck,omitempty"`
 	Image         string            `json:"image"`
 	Ports         []string          `json:"ports,omitempty"`
+	Post_start    []LifecycleHook   `json:"post_start,omitempty"`
+	Pre_stop      []LifecycleHook   `json:"pre_stop,omitempty"`
 	Restart       *string           `json:"restart,omitempty"`
 	RestartPolicy *string           `json:"restartPolicy,omitempty"`
 	Volumes       []string          `json:"volumes,omitempty"`
@@ -113,12 +127,50 @@ func (o *ServiceDeclareRequest) Validate() error {
 		return fmt.Errorf("invalid property entrypoint: %w", err)
 	}
 	if err := func() error {
+		if o.Healthcheck == nil {
+			return nil
+		}
+		return o.Healthcheck.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property healthcheck: %w", err)
+	}
+	if err := func() error {
 		if o.Ports == nil {
 			return nil
 		}
 		return nil
 	}(); err != nil {
 		return fmt.Errorf("invalid property ports: %w", err)
+	}
+	if err := func() error {
+		if o.Post_start == nil {
+			return nil
+		}
+		return func() error {
+			for i := range o.Post_start {
+				if err := o.Post_start[i].Validate(); err != nil {
+					return fmt.Errorf("item %d is invalid %w", i, err)
+				}
+			}
+			return nil
+		}()
+	}(); err != nil {
+		return fmt.Errorf("invalid property post_start: %w", err)
+	}
+	if err := func() error {
+		if o.Pre_stop == nil {
+			return nil
+		}
+		return func() error {
+			for i := range o.Pre_stop {
+				if err := o.Pre_stop[i].Validate(); err != nil {
+					return fmt.Errorf("item %d is invalid %w", i, err)
+				}
+			}
+			return nil
+		}()
+	}(); err != nil {
+		return fmt.Errorf("invalid property pre_stop: %w", err)
 	}
 	if err := func() error {
 		if o.Volumes == nil {

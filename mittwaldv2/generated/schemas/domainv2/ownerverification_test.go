@@ -14,7 +14,7 @@ import (
 var _ = Describe("OwnerVerification", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"deadline\":\"2006-01-02T15:04:05Z\",\"lastEmailSentAt\":\"2006-01-02T15:04:05Z\",\"status\":\"pending\"}")
+			exampleJSON := []byte("{\"deadline\":\"2006-01-02T15:04:05Z\",\"lastEmailSentAt\":\"2006-01-02T15:04:05Z\",\"reason\":\"registryVerification\",\"revocationDate\":\"2006-01-02T15:04:05Z\",\"status\":\"pending\"}")
 
 			sut := domainv2.OwnerVerification{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

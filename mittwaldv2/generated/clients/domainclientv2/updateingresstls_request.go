@@ -17,6 +17,10 @@ import (
 //
 // Update the tls settings of an Ingress.
 //
+// Chooses between an automatically issued Let's Encrypt certificate (`acme: true`)
+// and an existing certificate of the project (`certificateId`), e.g. an uploaded
+// one. The certificate must cover the hostname of the Ingress.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ingress-update-ingress-tls
 type UpdateIngressTLSRequest struct {

@@ -13,7 +13,12 @@ import (
 // IngressVerifyOwnershipRequest models a request for the
 // 'ingress-ingress-verify-ownership' operation. See [1] for more information.
 //
-// Verifiy the ownership of an Ingress.
+// Verify the ownership of an Ingress.
+//
+// Checks whether the hostname has the TXT record given in `ownership.txtRecord`
+// and, if so, marks the Ingress as verified and enables it. Needed for hostnames
+// whose ownership could not be verified automatically, e.g. domains that are not
+// registered at mittwald.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ingress-ingress-verify-ownership

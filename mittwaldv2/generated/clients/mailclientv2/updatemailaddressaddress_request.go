@@ -17,6 +17,11 @@ import (
 //
 // Update a MailAddress.
 //
+// Changes the email address of a MailAddress while keeping its mailbox and
+// settings. The new address must not be in use yet, and its domain must be
+// connected to the same project. Not possible while a mail archive is enabled for
+// the address.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-mail-address-address
 type UpdateMailAddressAddressRequest struct {

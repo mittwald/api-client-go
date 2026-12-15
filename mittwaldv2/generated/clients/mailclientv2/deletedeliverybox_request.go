@@ -15,6 +15,9 @@ import (
 //
 // Delete a DeliveryBox.
 //
+// Deletes the DeliveryBox. Afterwards, its credentials can no longer be used to
+// send emails.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-delete-delivery-box
 type DeleteDeliveryBoxRequest struct {

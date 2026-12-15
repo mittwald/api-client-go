@@ -6,10 +6,8 @@ package activitylogv2
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
-//    "after":
-//        type: "unknown"
-//    "before":
-//        type: "unknown"
+//    "after": {}
+//    "before": {}
 
 type GenericActionChangesItem struct {
 	After  *any `json:"after,omitempty"`

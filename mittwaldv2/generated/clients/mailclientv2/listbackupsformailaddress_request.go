@@ -15,6 +15,11 @@ import (
 //
 // List backups belonging to a MailAddress.
 //
+// Lists the backups available for the MailAddress. Pass the `name` of a backup as
+// `backupId` to `POST
+// /v2/mail-addresses/{mailAddressId}/backups/{backupId}/recovery` to restore
+// emails from it.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-list-backups-for-mail-address
 type ListBackupsForMailAddressRequest struct {

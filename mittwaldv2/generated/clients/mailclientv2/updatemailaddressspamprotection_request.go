@@ -18,6 +18,10 @@ import (
 //
 // Update the spam protection of a MailAddress.
 //
+// Configures the spam filter of the mailbox: whether it is active, from which spam
+// score emails are treated as spam, the folder they are moved to and whether spam
+// is deleted automatically. Only available for MailAddresses with a mailbox.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-mail-address-spam-protection
 type UpdateMailAddressSpamProtectionRequest struct {

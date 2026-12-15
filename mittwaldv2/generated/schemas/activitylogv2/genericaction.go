@@ -13,10 +13,8 @@ import "errors"
 //        additionalProperties:
 //            type: "object"
 //            properties:
-//                "after":
-//                    type: "unknown"
-//                "before":
-//                    type: "unknown"
+//                "after": {}
+//                "before": {}
 //    "name":
 //        type: "string"
 //    "parameters":

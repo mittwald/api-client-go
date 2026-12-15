@@ -15,6 +15,11 @@ import (
 //
 // Delete a CertificateRequest.
 //
+// Deletes a CertificateRequest that is not completed yet, e.g. a request with a
+// generated certificate signing request (CSR) that is no longer needed. Completed
+// requests cannot be deleted; delete the certificate with `DELETE
+// /v2/certificate/{certificateId}` instead.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ssl-delete-certificate-request
 type DeleteCertificateRequestRequest struct {

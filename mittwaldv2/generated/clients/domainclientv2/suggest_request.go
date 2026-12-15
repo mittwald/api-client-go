@@ -15,6 +15,11 @@ import (
 //
 // Suggest a list of domains based on a prompt using AI.
 //
+// Suggests domain names for a free-text prompt, e.g. a description of a business,
+// using AI. Only names that can currently be registered are returned, optionally
+// limited to the given `tlds`; fewer than `domainCount` suggestions may be
+// returned.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/domain-suggest
 type SuggestRequest struct {
 	Prompt      string

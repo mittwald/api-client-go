@@ -102,6 +102,8 @@ func (c *clientImpl) VerificationDetectPhishingEmail(
 }
 
 // Check if an address exists.
+//
+// Checks whether a postal address exists, e.g. to validate a contact address before ordering a domain. Only addresses that can be matched exactly, including the house number, are reported as existing.
 func (c *clientImpl) VerificationVerifyAddress(
 	ctx context.Context,
 	req VerificationVerifyAddressRequest,

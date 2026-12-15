@@ -15,6 +15,10 @@ import (
 //
 // Get the status of a DNS zone-file import job.
 //
+// Returns the status of a zone-file import started with `POST
+// /v2/projects/{projectId}/dns-zone-imports`, including the zones that were
+// imported and those that were skipped, with the reason.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/dns-get-dns-zone-file-import
 type GetDNSZoneFileImportRequest struct {

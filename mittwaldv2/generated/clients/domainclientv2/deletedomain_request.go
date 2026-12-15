@@ -16,6 +16,12 @@ import (
 //
 // Delete a Domain.
 //
+// Deletes the domain immediately; use `POST
+// /v2/domains/{domainId}/scheduled-deletion` to delete it at a later date instead.
+// For `.de` domains, `transit=true` returns the domain to the registry (DENIC
+// transit) instead of deleting it. The deletion is processed asynchronously and is
+// rejected while another process is running for the domain.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/domain-delete-domain
 type DeleteDomainRequest struct {
 	DomainID        string

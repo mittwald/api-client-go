@@ -17,6 +17,10 @@ import (
 //
 // Update a mail setting of a Project.
 //
+// Replaces the complete blacklist or whitelist of the project, as selected by
+// `mailSetting`; an empty list clears it. Entries are sender addresses and may
+// contain `*` as a wildcard, e.g. `*@spam.example`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-project-mail-setting
 type UpdateProjectMailSettingRequest struct {

@@ -17,6 +17,12 @@ import (
 //
 // Update a record set on a DNSZone.
 //
+// Replaces the record set of the given type with custom values; an empty body
+// removes it. For A/AAAA and MX records, this replaces the records managed by
+// mittwald; use `POST
+// /v2/dns-zones/{dnsZoneId}/record-sets/{recordSet}/actions/set-managed` to switch
+// back. A CNAME can only be set on a subdomain zone without other records.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/dns-update-record-set
 type UpdateRecordSetRequest struct {

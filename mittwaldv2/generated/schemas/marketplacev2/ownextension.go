@@ -19,6 +19,7 @@ import (
 //    "blocked":
 //        type: "boolean"
 //        deprecated: true
+//    "category": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionCategory"}
 //    "context": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.Context"}
 //    "contributorId":
 //        type: "string"
@@ -77,6 +78,7 @@ import (
 //    "requestedChanges":
 //        type: "object"
 //        properties:
+//            "category": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionCategory"}
 //            "context": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.Context"}
 //            "purgeScopes":
 //                type: "boolean"
@@ -144,6 +146,7 @@ type OwnExtension struct {
 	Assets                []ExtensionAsset              `json:"assets"`
 	BackendComponents     *BackendComponents            `json:"backendComponents,omitempty"`
 	Blocked               *bool                         `json:"blocked,omitempty"`
+	Category              *ExtensionCategory            `json:"category,omitempty"`
 	Context               *Context                      `json:"context,omitempty"`
 	ContributorId         string                        `json:"contributorId"`
 	CreatedAt             *time.Time                    `json:"createdAt,omitempty"`
@@ -200,6 +203,14 @@ func (o *OwnExtension) Validate() error {
 		return o.BackendComponents.Validate()
 	}(); err != nil {
 		return fmt.Errorf("invalid property backendComponents: %w", err)
+	}
+	if err := func() error {
+		if o.Category == nil {
+			return nil
+		}
+		return o.Category.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property category: %w", err)
 	}
 	if err := func() error {
 		if o.Context == nil {

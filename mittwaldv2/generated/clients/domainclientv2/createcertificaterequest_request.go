@@ -17,6 +17,11 @@ import (
 //
 // Create a CertificateRequest.
 //
+// Starts obtaining a certificate. Depending on the request body, an own
+// certificate is uploaded together with its private key, a certificate signing
+// request (CSR) is generated for an external certificate authority, or a
+// certificate is issued automatically via DNS validation.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ssl-create-certificate-request
 type CreateCertificateRequestRequest struct {

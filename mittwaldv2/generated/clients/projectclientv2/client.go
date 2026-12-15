@@ -11,6 +11,7 @@ import (
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/activitylogv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/membershipv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/projectv2"
+	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/signupv2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/storagespacev2"
 	"github.com/mittwald/api-client-go/mittwaldv2/generated/schemas/usagemetricsv2"
 	"github.com/mittwald/api-client-go/pkg/httpclient"
@@ -78,6 +79,16 @@ type Client interface {
 		req CreateProjectRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*CreateProjectResponse, *http.Response, error)
+	ListScopedTokens(
+		ctx context.Context,
+		req ListScopedTokensRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*[]signupv2.ScopedToken, *http.Response, error)
+	CreateScopedToken(
+		ctx context.Context,
+		req CreateScopedTokenRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*CreateScopedTokenResponse, *http.Response, error)
 	DeclineProjectInvite(
 		ctx context.Context,
 		req DeclineProjectInviteRequest,
@@ -133,6 +144,21 @@ type Client interface {
 		req UpdateProjectRequest,
 		reqEditors ...func(req *http.Request) error,
 	) (*http.Response, error)
+	GetScopedToken(
+		ctx context.Context,
+		req GetScopedTokenRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*signupv2.ScopedToken, *http.Response, error)
+	DeleteScopedToken(
+		ctx context.Context,
+		req DeleteScopedTokenRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*http.Response, error)
+	UpdateScopedToken(
+		ctx context.Context,
+		req UpdateScopedTokenRequest,
+		reqEditors ...func(req *http.Request) error,
+	) (*signupv2.ScopedToken, *http.Response, error)
 	RequestServerAvatarUpload(
 		ctx context.Context,
 		req RequestServerAvatarUploadRequest,
@@ -575,6 +601,62 @@ func (c *clientImpl) CreateProject(
 	return &response, httpRes, nil
 }
 
+// List the ScopedTokens of a Project.
+func (c *clientImpl) ListScopedTokens(
+	ctx context.Context,
+	req ListScopedTokensRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*[]signupv2.ScopedToken, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response []signupv2.ScopedToken
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Create a ScopedToken for a Project.
+func (c *clientImpl) CreateScopedToken(
+	ctx context.Context,
+	req CreateScopedTokenRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*CreateScopedTokenResponse, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response CreateScopedTokenResponse
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
 // Decline a ProjectInvite.
 func (c *clientImpl) DeclineProjectInvite(
 	ctx context.Context,
@@ -855,6 +937,86 @@ func (c *clientImpl) UpdateProject(
 	}
 
 	return httpRes, nil
+}
+
+// Get a ScopedToken of a Project.
+func (c *clientImpl) GetScopedToken(
+	ctx context.Context,
+	req GetScopedTokenRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*signupv2.ScopedToken, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response signupv2.ScopedToken
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
+}
+
+// Revoke a ScopedToken of a Project.
+func (c *clientImpl) DeleteScopedToken(
+	ctx context.Context,
+	req DeleteScopedTokenRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return httpRes, err
+	}
+
+	return httpRes, nil
+}
+
+// Update a ScopedToken of a Project.
+func (c *clientImpl) UpdateScopedToken(
+	ctx context.Context,
+	req UpdateScopedTokenRequest,
+	reqEditors ...func(req *http.Request) error,
+) (*signupv2.ScopedToken, *http.Response, error) {
+	httpReq, err := req.BuildRequest(reqEditors...)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	httpRes, err := c.client.Do(httpReq.WithContext(ctx))
+	if err != nil {
+		return nil, httpRes, err
+	}
+
+	if httpRes.StatusCode >= 400 {
+		err := httperr.ErrFromResponse(httpRes)
+		return nil, httpRes, err
+	}
+
+	var response signupv2.ScopedToken
+	if err := json.NewDecoder(httpRes.Body).Decode(&response); err != nil {
+		return nil, httpRes, err
+	}
+	return &response, httpRes, nil
 }
 
 // Request a Server avatar upload.

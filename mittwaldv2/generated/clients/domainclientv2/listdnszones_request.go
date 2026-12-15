@@ -15,6 +15,9 @@ import (
 //
 // List DNSZones belonging to a Project.
 //
+// Lists all DNSZones of the project, including the zones of subdomains. Use `GET
+// /v2/dns-zones/{dnsZoneId}` to get a single zone.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/dns-list-dns-zones
 type ListDNSZonesRequest struct {
 	ProjectID string

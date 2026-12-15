@@ -15,6 +15,11 @@ import (
 //
 // Get a CertificateRequest.
 //
+// Returns a CertificateRequest; `isCompleted` shows whether the certificate is
+// available. Requests with a generated CSR are completed once the signed
+// certificate has been supplied. Use `GET /v2/certificates/{certificateId}` to get
+// the resulting certificate.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ssl-get-certificate-request
 type GetCertificateRequestRequest struct {

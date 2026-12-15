@@ -16,7 +16,10 @@ import (
 // 'mail-update-mail-address-forward-addresses' operation. See [1] for more
 // information.
 //
-// Update the forward addresses of a MailAddresses.
+// Update the forward addresses of a MailAddress.
+//
+// Replaces the list of addresses that incoming emails are forwarded to; an empty
+// list removes all forwarding. The MailAddress itself cannot be part of the list.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-mail-address-forward-addresses

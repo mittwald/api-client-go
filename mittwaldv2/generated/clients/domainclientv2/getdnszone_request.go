@@ -15,6 +15,10 @@ import (
 //
 // Get a DNSZone.
 //
+// Returns a DNSZone with all of its record sets. Each hostname has its own zone,
+// so subdomains have separate zones. For A/AAAA and MX records, the response shows
+// whether they are managed by mittwald or set to custom values.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/domain/dns-get-dns-zone
 type GetDNSZoneRequest struct {
 	DNSZoneID string

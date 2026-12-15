@@ -14,6 +14,11 @@ import (
 //
 // List Certificates belonging to a Project or an Ingress.
 //
+// Lists the certificates of the projects the executing user has access to,
+// optionally filtered by `projectId`, or the certificates covering the hostname of
+// the Ingress given in `ingressId`. Expired certificates are included. Use `PATCH
+// /v2/ingresses/{ingressId}/tls` to assign a certificate to an Ingress.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ssl-list-certificates
 type ListCertificatesRequest struct {

@@ -14,6 +14,10 @@ import (
 //
 // List Mail RateLimits.
 //
+// Lists the outgoing mail rate limits, e.g. to choose one for `POST
+// /v2/mail-addresses/{mailAddressId}/actions/request-rate-limit-change`. Use `GET
+// /v2/mail-rate-limits/{mailRateLimitId}` to get a single rate limit.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-list-mail-rate-limits
 type ListMailRateLimitsRequest struct {

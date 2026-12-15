@@ -15,6 +15,10 @@ import (
 //
 // Delete a MailAddress.
 //
+// Deletes the MailAddress including its mailbox; an active mail archive is
+// disabled as well. To change the address but keep the mailbox, use `PATCH
+// /v2/mail-addresses/{mailAddressId}/address` instead.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-delete-mail-address
 type DeleteMailAddressRequest struct {

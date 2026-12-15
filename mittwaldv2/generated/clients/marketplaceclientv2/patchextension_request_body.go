@@ -18,6 +18,10 @@ import (
 //            type: "string"
 //            format: "uuid"
 //        description: "Used to patch asset order."
+//    "category":
+//        allOf:
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionCategory"}
+//        description: "For an extension that is verified or awaiting verification, the change becomes a request (`requestedChanges.category`) that mittwald reviews."
 //    "deprecation": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionDeprecation"}
 //    "description":
 //        type: "string"
@@ -64,6 +68,7 @@ import (
 // PatchExtensionRequestBody models the JSON body of a 'extension-patch-extension' request
 type PatchExtensionRequestBody struct {
 	Assets               []string                                       `json:"assets,omitempty"`
+	Category             *any                                           `json:"category,omitempty"`
 	Deprecation          *marketplacev2.ExtensionDeprecation            `json:"deprecation,omitempty"`
 	Description          *string                                        `json:"description,omitempty"`
 	DescriptionEn        *string                                        `json:"descriptionEn,omitempty"`

@@ -15,6 +15,9 @@ import (
 //
 // Delete a Certificate.
 //
+// Deletes the certificate. Ingresses that use it are switched to automatically
+// issued Let's Encrypt certificates.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ssl-delete-certificate
 type DeleteCertificateRequest struct {

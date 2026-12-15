@@ -15,6 +15,9 @@ import (
 //
 // Get a Mail RateLimit.
 //
+// Returns an outgoing mail rate limit, e.g. to resolve the `rateLimitId` of a
+// MailAddress.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-get-mail-rate-limit
 type GetMailRateLimitRequest struct {

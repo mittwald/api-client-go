@@ -15,6 +15,10 @@ import (
 //
 // Get a MailAddress.
 //
+// Returns a MailAddress with its mailbox settings, forward addresses,
+// autoresponder, catch-all and mail archive state. The storage usage is not
+// updated in real time and may lag behind slightly.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/mail/mail-get-mail-address
 type GetMailAddressRequest struct {
 	MailAddressID string

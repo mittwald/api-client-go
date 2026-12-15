@@ -16,6 +16,9 @@ import (
 //
 // List Domain-Migrations belonging to a Project.
 //
+// Lists the migrations that move domains from the Kundencenter into this project,
+// oldest first, including the state of each migrated domain.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/domain-migration-list-migrations-by-project-id
 type MigrationListMigrationsByProjectIDRequest struct {

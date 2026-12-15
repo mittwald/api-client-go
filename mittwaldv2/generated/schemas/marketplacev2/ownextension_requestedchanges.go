@@ -8,6 +8,7 @@ import "fmt"
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "category": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.ExtensionCategory"}
 //    "context": {"$ref": "#/components/schemas/de.mittwald.v1.marketplace.Context"}
 //    "purgeScopes":
 //        type: "boolean"
@@ -25,6 +26,7 @@ import "fmt"
 // additionalProperties: false
 
 type OwnExtensionRequestedChanges struct {
+	Category         *ExtensionCategory                       `json:"category,omitempty"`
 	Context          *Context                                 `json:"context,omitempty"`
 	PurgeScopes      *bool                                    `json:"purgeScopes,omitempty"`
 	PurgeWebhookUrls *bool                                    `json:"purgeWebhookUrls,omitempty"`
@@ -33,6 +35,14 @@ type OwnExtensionRequestedChanges struct {
 }
 
 func (o *OwnExtensionRequestedChanges) Validate() error {
+	if err := func() error {
+		if o.Category == nil {
+			return nil
+		}
+		return o.Category.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property category: %w", err)
+	}
 	if err := func() error {
 		if o.Context == nil {
 			return nil

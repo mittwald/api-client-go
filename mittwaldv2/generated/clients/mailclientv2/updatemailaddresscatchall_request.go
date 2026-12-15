@@ -17,6 +17,11 @@ import (
 //
 // Update the catch-all of a MailAddress.
 //
+// A catch-all address receives all emails sent to non-existent addresses of its
+// domain. Each domain can have only one catch-all address, and catch-all addresses
+// cannot have an autoresponder, so enabling the catch-all deactivates an active
+// autoresponder.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/mail/mail-update-mail-address-catch-all
 type UpdateMailAddressCatchAllRequest struct {

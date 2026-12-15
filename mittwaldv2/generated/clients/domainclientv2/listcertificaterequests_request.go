@@ -14,6 +14,11 @@ import (
 //
 // List CertificateRequests belonging to a Project or an Ingress.
 //
+// Lists the CertificateRequests of the projects the executing user has access to,
+// optionally filtered by `projectId`, or the requests matching the hostname of the
+// Ingress given in `ingressId`. Use `GET /v2/certificates` to list the
+// certificates themselves.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/domain/ssl-list-certificate-requests
 type ListCertificateRequestsRequest struct {

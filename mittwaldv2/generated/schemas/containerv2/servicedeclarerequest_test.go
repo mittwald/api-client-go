@@ -14,7 +14,7 @@ import (
 var _ = Describe("ServiceDeclareRequest", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"command\":[\"string\"],\"deploy\":{\"resources\":{\"limits\":{\"cpus\":\"0.5\",\"memory\":\"1gb\"}}},\"description\":\"MySQL DB\",\"entrypoint\":[\"string\"],\"environment\":{\"MYSQL_DATABASE\":\"my_db\",\"MYSQL_PASSWORD\":\"my_password\",\"MYSQL_ROOT_PASSWORD\":\"my_root_password\",\"MYSQL_USER\":\"my_user\"},\"envs\":{\"MYSQL_DATABASE\":\"my_db\",\"MYSQL_PASSWORD\":\"my_password\",\"MYSQL_ROOT_PASSWORD\":\"my_root_password\",\"MYSQL_USER\":\"my_user\"},\"image\":\"mysql:8.0\",\"ports\":[\"string\"],\"restart\":\"always\",\"restartPolicy\":\"always\",\"volumes\":[\"string\"],\"x-description\":\"MySQL DB\"}")
+			exampleJSON := []byte("{\"command\":[\"string\"],\"deploy\":{\"resources\":{\"limits\":{\"cpus\":\"0.5\",\"memory\":\"1gb\"}}},\"description\":\"MySQL DB\",\"entrypoint\":[\"string\"],\"environment\":{\"MYSQL_DATABASE\":\"my_db\",\"MYSQL_PASSWORD\":\"my_password\",\"MYSQL_ROOT_PASSWORD\":\"my_root_password\",\"MYSQL_USER\":\"my_user\"},\"envs\":{\"MYSQL_DATABASE\":\"my_db\",\"MYSQL_PASSWORD\":\"my_password\",\"MYSQL_ROOT_PASSWORD\":\"my_root_password\",\"MYSQL_USER\":\"my_user\"},\"healthcheck\":{\"disable\":true,\"interval\":\"30s\",\"retries\":3,\"start_interval\":\"5s\",\"start_period\":\"1m\",\"test\":\"string\",\"timeout\":\"10s\"},\"image\":\"mysql:8.0\",\"ports\":[\"string\"],\"post_start\":[{\"command\":[]}],\"pre_stop\":[{\"command\":[]}],\"restart\":\"always\",\"restartPolicy\":\"always\",\"volumes\":[\"string\"],\"x-description\":\"MySQL DB\"}")
 
 			sut := containerv2.ServiceDeclareRequest{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
