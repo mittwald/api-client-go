@@ -1294,6 +1294,14 @@ func (c *clientImpl) ListMembershipsForProject(
 }
 
 // Get the activities of a project.
+//
+// Chronological audit trail of a project: which create, update and delete actions were executed on its
+// resources, by whom and when. Only successfully executed actions are recorded, whether they came from
+// mStudio, the API or an extension. Impersonated actions keep both identities - the mittwald employee as
+// actor and the customer on whose behalf it ran - and the credential (for example an API token) that was
+// used. System-triggered actions have no user. The log is paginated (30 entries per page by default) and
+// sorted by `dateTime` descending by default; the query parameters narrow it to one aggregate, a time
+// range or a fulltext search.
 func (c *clientImpl) ListProjectActivities(
 	ctx context.Context,
 	req ListProjectActivitiesRequest,

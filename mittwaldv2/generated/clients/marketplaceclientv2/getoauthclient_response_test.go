@@ -14,7 +14,7 @@ import (
 var _ = Describe("GetOauthClientResponse", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"allowedGrantTypes\":[\"string\"],\"allowedRedirectUris\":[\"string\"],\"allowedScopes\":[\"string\"],\"description\":\"string\",\"humanReadableName\":\"string\",\"id\":\"string\",\"type\":\"public\"}")
+			exampleJSON := []byte("{\"allowedGrantTypes\":[\"string\"],\"allowedRedirectUris\":[\"string\"],\"allowedScopes\":[\"string\"],\"description\":\"string\",\"humanReadableName\":\"string\",\"id\":\"string\",\"managedBy\":{\"aggregate\":\"string\",\"domain\":\"string\",\"id\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\"},\"owner\":{\"aggregate\":\"string\",\"domain\":\"string\",\"id\":\"string\"},\"type\":\"public\"}")
 
 			sut := marketplaceclientv2.GetOauthClientResponse{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

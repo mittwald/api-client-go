@@ -15,6 +15,27 @@ import (
 //
 // Promote a staging AppInstallation.
 //
+// Replaces the source AppInstallation with the given staging AppInstallation. No
+// files or databases
+// are copied, and both AppInstallations keep their IDs. The source is renamed to
+// `Archiv: <description>`, the staging AppInstallation takes over the source's
+// description and
+// `host` user input (which reconfigures it), and all ingress paths pointing to the
+// source are
+// pointed to the staging AppInstallation. Ingress paths that pointed to the
+// staging AppInstallation
+// are reset to the default page. The source is kept as a regular AppInstallation
+// with its cronjobs
+// deactivated and has to be deleted separately.
+//
+// The promotion runs asynchronously. It has finished once `staging` of the
+// AppInstallation is
+// `false`. If it fails, the AppInstallation remains a staging AppInstallation and
+// the promotion can
+// be requested again. Returns `412` if the AppInstallation is not a staging
+// AppInstallation or if a
+// promotion, detachment or deletion of it is already in progress.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/app/app-promote-appinstallation-staging
 type PromoteAppinstallationStagingRequest struct {

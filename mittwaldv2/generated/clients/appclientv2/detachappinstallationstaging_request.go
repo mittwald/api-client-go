@@ -17,6 +17,16 @@ import (
 //
 // Detach a staging AppInstallation from its source.
 //
+// Turns the given staging AppInstallation into a regular AppInstallation named
+// `description`,
+// without changing the source AppInstallation. It keeps its files, databases,
+// cronjobs and ingress
+// paths. The detachment runs asynchronously and has finished once `staging` of the
+// AppInstallation
+// is `false`. Returns `412` if the AppInstallation is not a staging
+// AppInstallation or if a
+// promotion, detachment or deletion of it is already in progress.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/app/app-detach-appinstallation-staging
 type DetachAppinstallationStagingRequest struct {

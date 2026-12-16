@@ -174,6 +174,12 @@ func NewClient(client httpclient.RequestRunner) Client {
 }
 
 // Detach a staging AppInstallation from its source.
+//
+// Turns the given staging AppInstallation into a regular AppInstallation named `description`,
+// without changing the source AppInstallation. It keeps its files, databases, cronjobs and ingress
+// paths. The detachment runs asynchronously and has finished once `staging` of the AppInstallation
+// is `false`. Returns `412` if the AppInstallation is not a staging AppInstallation or if a
+// promotion, detachment or deletion of it is already in progress.
 func (c *clientImpl) DetachAppinstallationStaging(
 	ctx context.Context,
 	req DetachAppinstallationStagingRequest,
@@ -813,6 +819,19 @@ func (c *clientImpl) ListUpdateCandidatesForAppversion(
 }
 
 // Promote a staging AppInstallation.
+//
+// Replaces the source AppInstallation with the given staging AppInstallation. No files or databases
+// are copied, and both AppInstallations keep their IDs. The source is renamed to
+// `Archiv: <description>`, the staging AppInstallation takes over the source's description and
+// `host` user input (which reconfigures it), and all ingress paths pointing to the source are
+// pointed to the staging AppInstallation. Ingress paths that pointed to the staging AppInstallation
+// are reset to the default page. The source is kept as a regular AppInstallation with its cronjobs
+// deactivated and has to be deleted separately.
+//
+// The promotion runs asynchronously. It has finished once `staging` of the AppInstallation is
+// `false`. If it fails, the AppInstallation remains a staging AppInstallation and the promotion can
+// be requested again. Returns `412` if the AppInstallation is not a staging AppInstallation or if a
+// promotion, detachment or deletion of it is already in progress.
 func (c *clientImpl) PromoteAppinstallationStaging(
 	ctx context.Context,
 	req PromoteAppinstallationStagingRequest,
@@ -865,6 +884,16 @@ func (c *clientImpl) RequestAppinstallationCopy(
 }
 
 // Request a staging for an AppInstallation.
+//
+// Creates a staging AppInstallation as a copy of the given (source) AppInstallation in the same
+// project and returns its ID. The copy runs asynchronously; the staging AppInstallation is usable
+// once its `phase` is `ready`. Files, linked MySQL databases (as new databases), user inputs,
+// system software and cronjobs are copied. A source AppInstallation can have at most one staging
+// AppInstallation, and its App must have `stagingAllowed` set.
+//
+// `domain` replaces the `host` user input of the staging AppInstallation. No ingress is created:
+// if an ingress with this hostname already exists in the project, its root path is pointed to the
+// staging AppInstallation. If `installationPath` is omitted, it is generated from `description`.
 func (c *clientImpl) RequestAppinstallationStaging(
 	ctx context.Context,
 	req RequestAppinstallationStagingRequest,

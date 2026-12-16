@@ -27,6 +27,35 @@ import "fmt"
 //        type: "string"
 //    "id":
 //        type: "string"
+//    "managedBy":
+//        type: "object"
+//        properties:
+//            "aggregate":
+//                type: "string"
+//            "domain":
+//                type: "string"
+//            "id":
+//                type: "string"
+//                format: "uuid"
+//        required:
+//            - "domain"
+//            - "aggregate"
+//            - "id"
+//        description: "The Ingress whose login protection manages the OAuth2 client. A managed OAuth2 client\ncan't be changed or deleted, and gets no client secret. Not set for other OAuth2 clients.\n"
+//    "owner":
+//        type: "object"
+//        properties:
+//            "aggregate":
+//                type: "string"
+//            "domain":
+//                type: "string"
+//            "id":
+//                type: "string"
+//        required:
+//            - "domain"
+//            - "aggregate"
+//            - "id"
+//        description: "The Contributor, Customer or Project the OAuth2 client belongs to. Not set for some\nOAuth2 clients of a Contributor, which were created before owners were recorded.\n"
 //    "type":
 //        type: "string"
 //        enum:
@@ -37,13 +66,15 @@ import "fmt"
 //    - "humanReadableName"
 
 type GetOauthClientResponse struct {
-	AllowedGrantTypes   []string                    `json:"allowedGrantTypes,omitempty"`
-	AllowedRedirectUris []string                    `json:"allowedRedirectUris,omitempty"`
-	AllowedScopes       []string                    `json:"allowedScopes,omitempty"`
-	Description         *string                     `json:"description,omitempty"`
-	HumanReadableName   string                      `json:"humanReadableName"`
-	Id                  string                      `json:"id"`
-	Type                *GetOauthClientResponseType `json:"type,omitempty"`
+	AllowedGrantTypes   []string                         `json:"allowedGrantTypes,omitempty"`
+	AllowedRedirectUris []string                         `json:"allowedRedirectUris,omitempty"`
+	AllowedScopes       []string                         `json:"allowedScopes,omitempty"`
+	Description         *string                          `json:"description,omitempty"`
+	HumanReadableName   string                           `json:"humanReadableName"`
+	Id                  string                           `json:"id"`
+	ManagedBy           *GetOauthClientResponseManagedBy `json:"managedBy,omitempty"`
+	Owner               *GetOauthClientResponseOwner     `json:"owner,omitempty"`
+	Type                *GetOauthClientResponseType      `json:"type,omitempty"`
 }
 
 func (o *GetOauthClientResponse) Validate() error {
@@ -70,6 +101,22 @@ func (o *GetOauthClientResponse) Validate() error {
 		return nil
 	}(); err != nil {
 		return fmt.Errorf("invalid property allowedScopes: %w", err)
+	}
+	if err := func() error {
+		if o.ManagedBy == nil {
+			return nil
+		}
+		return o.ManagedBy.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property managedBy: %w", err)
+	}
+	if err := func() error {
+		if o.Owner == nil {
+			return nil
+		}
+		return o.Owner.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property owner: %w", err)
 	}
 	if err := func() error {
 		if o.Type == nil {

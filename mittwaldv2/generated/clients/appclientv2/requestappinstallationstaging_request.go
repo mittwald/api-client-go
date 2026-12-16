@@ -17,6 +17,23 @@ import (
 //
 // Request a staging for an AppInstallation.
 //
+// Creates a staging AppInstallation as a copy of the given (source)
+// AppInstallation in the same
+// project and returns its ID. The copy runs asynchronously; the staging
+// AppInstallation is usable
+// once its `phase` is `ready`. Files, linked MySQL databases (as new databases),
+// user inputs,
+// system software and cronjobs are copied. A source AppInstallation can have at
+// most one staging
+// AppInstallation, and its App must have `stagingAllowed` set.
+//
+// `domain` replaces the `host` user input of the staging AppInstallation. No
+// ingress is created:
+// if an ingress with this hostname already exists in the project, its root path is
+// pointed to the
+// staging AppInstallation. If `installationPath` is omitted, it is generated from
+// `description`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/app/app-request-appinstallation-staging
 type RequestAppinstallationStagingRequest struct {
