@@ -15,6 +15,12 @@ import (
 //
 // Get members of a support conversation.
 //
+// Lists the people with access to the conversation: its participants and the
+// members of the organisation
+// or project it is shared with. `active` marks whose access still exists; inactive
+// entries remain so that
+// older messages keep their author.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-get-conversation-members
 type GetConversationMembersRequest struct {

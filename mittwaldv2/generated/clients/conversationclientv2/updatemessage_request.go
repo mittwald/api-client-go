@@ -17,6 +17,14 @@ import (
 //
 // # Update the content of the message
 //
+// Replaces the text of an existing message. Only the author may edit their own
+// message; mittwald
+// employees may edit any message of a conversation they handle. Message type,
+// attachments and author stay
+// as they are, and mentions in the new text are resolved again, notifying the
+// mentioned users. Editing to
+// the content the message already has changes nothing.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-update-message
 type UpdateMessageRequest struct {

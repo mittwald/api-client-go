@@ -15,6 +15,14 @@ import (
 //
 // Get a support conversation.
 //
+// Returns the conversation's metadata: title, status, category, participants, the
+// aggregates it is shared
+// with and related to, and its notification roles. Messages are not part of the
+// response - fetch them
+// from `GET /v2/conversations/{conversationId}/messages`. Only conversations the
+// user has access to can
+// be read.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-get-conversation
 type GetConversationRequest struct {

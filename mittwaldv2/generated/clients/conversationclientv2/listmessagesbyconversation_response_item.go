@@ -16,11 +16,13 @@ import (
 // oneOf:
 //    - {"$ref": "#/components/schemas/de.mittwald.v1.conversation.Message"}
 //    - {"$ref": "#/components/schemas/de.mittwald.v1.conversation.StatusUpdate"}
+//    - {"$ref": "#/components/schemas/de.mittwald.v1.conversation.ArchivedMail"}
 //    - {"$ref": "#/components/schemas/de.mittwald.v1.conversation.ServiceRequest"}
 
 type ListMessagesByConversationResponseItem struct {
 	AlternativeMessage        *conversationv2.Message
 	AlternativeStatusUpdate   *conversationv2.StatusUpdate
+	AlternativeArchivedMail   *conversationv2.ArchivedMail
 	AlternativeServiceRequest *any
 }
 
@@ -30,6 +32,9 @@ func (a *ListMessagesByConversationResponseItem) MarshalJSON() ([]byte, error) {
 	}
 	if a.AlternativeStatusUpdate != nil {
 		return json.Marshal(a.AlternativeStatusUpdate)
+	}
+	if a.AlternativeArchivedMail != nil {
+		return json.Marshal(a.AlternativeArchivedMail)
 	}
 	if a.AlternativeServiceRequest != nil {
 		return json.Marshal(a.AlternativeServiceRequest)
@@ -64,6 +69,16 @@ func (a *ListMessagesByConversationResponseItem) UnmarshalJSON(input []byte) err
 	}
 
 	reader.Reset(input)
+	var alternativeArchivedMail conversationv2.ArchivedMail
+	if err := dec.Decode(&alternativeArchivedMail); err == nil {
+		//subtype: *generator.ReferenceType
+		if vErr := alternativeArchivedMail.Validate(); vErr == nil {
+			a.AlternativeArchivedMail = &alternativeArchivedMail
+			decodedAtLeastOnce = true
+		}
+	}
+
+	reader.Reset(input)
 	var alternativeServiceRequest any
 	if err := dec.Decode(&alternativeServiceRequest); err == nil {
 		//subtype: *generator.ReferenceType
@@ -83,6 +98,9 @@ func (a *ListMessagesByConversationResponseItem) Validate() error {
 	}
 	if a.AlternativeStatusUpdate != nil {
 		return a.AlternativeStatusUpdate.Validate()
+	}
+	if a.AlternativeArchivedMail != nil {
+		return a.AlternativeArchivedMail.Validate()
 	}
 	if a.AlternativeServiceRequest != nil {
 		return nil

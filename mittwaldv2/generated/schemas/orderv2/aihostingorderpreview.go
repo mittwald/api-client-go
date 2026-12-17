@@ -9,6 +9,10 @@ package orderv2
 //    "monthlyTokens":
 //        type: "integer"
 //        example: 2000000
+//    "promotionCode":
+//        type: "string"
+//        maxLength: 80
+//        example: "123456"
 //    "requestsPerMinute":
 //        type: "integer"
 //        example: 120
@@ -17,8 +21,9 @@ package orderv2
 //    - "monthlyTokens"
 
 type AIHostingOrderPreview struct {
-	MonthlyTokens     int64 `json:"monthlyTokens"`
-	RequestsPerMinute int64 `json:"requestsPerMinute"`
+	MonthlyTokens     int64   `json:"monthlyTokens"`
+	PromotionCode     *string `json:"promotionCode,omitempty"`
+	RequestsPerMinute int64   `json:"requestsPerMinute"`
 }
 
 func (o *AIHostingOrderPreview) Validate() error {

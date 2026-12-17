@@ -17,6 +17,14 @@ import (
 //
 // Request a file upload token for the conversation.
 //
+// Requests an upload token for a file that belongs to the conversation. The
+// returned `rules` (allowed MIME
+// types, maximum size, image dimensions) are what the file service enforces for
+// this upload; use the token
+// with `POST /v2/files` and attach the resulting fileId to a message. The token is
+// bound to this
+// conversation, so request one token per file.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-request-file-upload
 type RequestFileUploadRequest struct {

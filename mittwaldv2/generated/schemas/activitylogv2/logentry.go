@@ -44,6 +44,8 @@ import (
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.AppInstallationAppVersionSet"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.AppInstallationDesiredSystemSoftwareSet"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.AppInstallationDesiredSystemSoftwareDeleted"}
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.AppInstallationCustomDocumentRootSet"}
+//            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.AppInstallationCustomDocumentRootRemoved"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobCreated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobDescriptionUpdated"}
 //            - {"$ref": "#/components/schemas/de.mittwald.v1.activitylog.CronjobIntervalUpdated"}

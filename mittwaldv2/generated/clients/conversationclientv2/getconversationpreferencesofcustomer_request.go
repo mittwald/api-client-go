@@ -16,6 +16,16 @@ import (
 //
 // Get preferences for customer conversations.
 //
+// Returns who should be the customer-side contact for conversations of this
+// customer: a `fallback` user
+// and, per category, the user whose customer role matches the category (for
+// example the accountant for
+// billing topics). mStudio uses this to preselect the contact when a conversation
+// is created; it has no
+// effect on existing conversations. The values are derived from the customer's
+// memberships, so a customer
+// without members yields an empty fallback.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-get-conversation-preferences-of-customer
 type GetConversationPreferencesOfCustomerRequest struct {

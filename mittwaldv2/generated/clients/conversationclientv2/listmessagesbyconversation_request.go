@@ -16,6 +16,16 @@ import (
 //
 // Get all message of the conversation.
 //
+// Returns all messages of the conversation in chronological order. The list mixes
+// customer and employee
+// messages, status updates and service requests; `type` says which one a row is
+// (`MESSAGE`,
+// `STATUS_UPDATE`, `SERVICE_REQUEST`) and `meta` carries the type-specific data.
+// Attached files come with
+// their message. Internal messages employees write are not part of this list -
+// they are only available to
+// employees through the internal route.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-list-messages-by-conversation
 type ListMessagesByConversationRequest struct {

@@ -14,7 +14,7 @@ import (
 var _ = Describe("AIHostingOrderPreview", func() {
 	When("unmarshaling from JSON", func() {
 		It("should unmarshal", func() {
-			exampleJSON := []byte("{\"monthlyTokens\":2000000,\"requestsPerMinute\":120}")
+			exampleJSON := []byte("{\"monthlyTokens\":2000000,\"promotionCode\":\"123456\",\"requestsPerMinute\":120}")
 
 			sut := orderv2.AIHostingOrderPreview{}
 			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())

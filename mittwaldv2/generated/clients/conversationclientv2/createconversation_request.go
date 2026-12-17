@@ -17,6 +17,18 @@ import (
 //
 // Create a conversation.
 //
+// Creates a conversation and optionally its first message in one call, answering
+// 201 with the new
+// `conversationId`. `sharedWith` is the organisation or project the conversation
+// belongs to and thereby
+// determines who can see it, while `relatedTo` points at the concrete resource the
+// conversation is
+// about; without `sharedWith` it is derived from `relatedTo` or `mainUserId`.
+// `mainUserId` names the
+// customer-side contact, `categoryId` assigns a topic and `notificationRoles`
+// selects which roles are
+// notified about new messages.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-create-conversation
 type CreateConversationRequest struct {

@@ -17,6 +17,12 @@ import (
 //
 // Update the basic properties of the conversation.
 //
+// Changes the basic properties of a conversation: `title`, `categoryId` and the
+// `relatedTo` reference.
+// Fields that are not sent stay unchanged. Participants, sharing (`sharedWith`)
+// and status have their own
+// routes and are not affected.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-update-conversation
 type UpdateConversationRequest struct {

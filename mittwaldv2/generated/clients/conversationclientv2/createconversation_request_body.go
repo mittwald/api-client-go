@@ -12,6 +12,10 @@ import (
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "archivedMailId":
+//        type: "string"
+//        format: "uuid"
+//        description: "A mail of the executing user's mail archive (`/experimental-v2/archived-mails`). It becomes the first entry of the conversation, readable by everyone the conversation is shared with; its text is cut after 8000 characters. A mail that is not the user's answers 404."
 //    "categoryId":
 //        type: "string"
 //    "mainUserId":
@@ -31,6 +35,7 @@ import (
 
 // CreateConversationRequestBody models the JSON body of a 'conversation-create-conversation' request
 type CreateConversationRequestBody struct {
+	ArchivedMailId    *string                                     `json:"archivedMailId,omitempty"`
 	CategoryId        *string                                     `json:"categoryId,omitempty"`
 	MainUserId        *string                                     `json:"mainUserId,omitempty"`
 	MessageContent    *string                                     `json:"messageContent,omitempty"`

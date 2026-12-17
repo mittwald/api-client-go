@@ -94,6 +94,13 @@ func NewClient(client httpclient.RequestRunner) Client {
 }
 
 // Get all conversation the authenticated user has created or has access to.
+//
+// Lists the conversations the authenticated user created or has access to. The last message is included
+// in each row, so the overview needs no second call. `fullTextSearch` searches the content (quote a
+// phrase for an exact match) and `status` narrows the result to open or closed conversations; sorting
+// defaults to the most recent activity (`lastMessage.createdAt` descending) and the page size to 100.
+// Conversations shared with an organisation or project are visible to everyone with access to that
+// aggregate and carry `visibility: shared`; private ones are listed only for their participants.
 func (c *clientImpl) ListConversations(
 	ctx context.Context,
 	req ListConversationsRequest,
@@ -122,6 +129,13 @@ func (c *clientImpl) ListConversations(
 }
 
 // Create a conversation.
+//
+// Creates a conversation and optionally its first message in one call, answering 201 with the new
+// `conversationId`. `sharedWith` is the organisation or project the conversation belongs to and thereby
+// determines who can see it, while `relatedTo` points at the concrete resource the conversation is
+// about; without `sharedWith` it is derived from `relatedTo` or `mainUserId`. `mainUserId` names the
+// customer-side contact, `categoryId` assigns a topic and `notificationRoles` selects which roles are
+// notified about new messages.
 func (c *clientImpl) CreateConversation(
 	ctx context.Context,
 	req CreateConversationRequest,
@@ -150,6 +164,12 @@ func (c *clientImpl) CreateConversation(
 }
 
 // Get all message of the conversation.
+//
+// Returns all messages of the conversation in chronological order. The list mixes customer and employee
+// messages, status updates and service requests; `type` says which one a row is (`MESSAGE`,
+// `STATUS_UPDATE`, `SERVICE_REQUEST`) and `meta` carries the type-specific data. Attached files come with
+// their message. Internal messages employees write are not part of this list - they are only available to
+// employees through the internal route.
 func (c *clientImpl) ListMessagesByConversation(
 	ctx context.Context,
 	req ListMessagesByConversationRequest,
@@ -178,6 +198,11 @@ func (c *clientImpl) ListMessagesByConversation(
 }
 
 // Send a new message in the conversation.
+//
+// Adds a message to the conversation and returns its id. `messageContent` is plain text (at most 8000
+// characters); `fileIds` attaches files that were previously uploaded for this conversation. Sending a
+// message notifies the conversation's notification roles and reopens a closed conversation. The author
+// must have access to the conversation.
 func (c *clientImpl) CreateMessage(
 	ctx context.Context,
 	req CreateMessageRequest,
@@ -206,6 +231,9 @@ func (c *clientImpl) CreateMessage(
 }
 
 // Get a specific conversation category.
+//
+// Returns one category by id - for example to resolve the `categoryId` stored on a conversation without
+// loading the whole catalogue. Public, no authentication required.
 func (c *clientImpl) GetCategory(
 	ctx context.Context,
 	req GetCategoryRequest,
@@ -234,6 +262,10 @@ func (c *clientImpl) GetCategory(
 }
 
 // Get members of a support conversation.
+//
+// Lists the people with access to the conversation: its participants and the members of the organisation
+// or project it is shared with. `active` marks whose access still exists; inactive entries remain so that
+// older messages keep their author.
 func (c *clientImpl) GetConversationMembers(
 	ctx context.Context,
 	req GetConversationMembersRequest,
@@ -262,6 +294,12 @@ func (c *clientImpl) GetConversationMembers(
 }
 
 // Get preferences for customer conversations.
+//
+// Returns who should be the customer-side contact for conversations of this customer: a `fallback` user
+// and, per category, the user whose customer role matches the category (for example the accountant for
+// billing topics). mStudio uses this to preselect the contact when a conversation is created; it has no
+// effect on existing conversations. The values are derived from the customer's memberships, so a customer
+// without members yields an empty fallback.
 func (c *clientImpl) GetConversationPreferencesOfCustomer(
 	ctx context.Context,
 	req GetConversationPreferencesOfCustomerRequest,
@@ -290,6 +328,11 @@ func (c *clientImpl) GetConversationPreferencesOfCustomer(
 }
 
 // Get a support conversation.
+//
+// Returns the conversation's metadata: title, status, category, participants, the aggregates it is shared
+// with and related to, and its notification roles. Messages are not part of the response - fetch them
+// from `GET /v2/conversations/{conversationId}/messages`. Only conversations the user has access to can
+// be read.
 func (c *clientImpl) GetConversation(
 	ctx context.Context,
 	req GetConversationRequest,
@@ -318,6 +361,10 @@ func (c *clientImpl) GetConversation(
 }
 
 // Update the basic properties of the conversation.
+//
+// Changes the basic properties of a conversation: `title`, `categoryId` and the `relatedTo` reference.
+// Fields that are not sent stay unchanged. Participants, sharing (`sharedWith`) and status have their own
+// routes and are not affected.
 func (c *clientImpl) UpdateConversation(
 	ctx context.Context,
 	req UpdateConversationRequest,
@@ -346,6 +393,11 @@ func (c *clientImpl) UpdateConversation(
 }
 
 // Request an access token for the File belonging to the Conversation.
+//
+// Returns a short-lived download token for a file attached to the conversation: the file service accepts
+// it in place of an authenticated request, so a browser can fetch the file directly. Use it right before
+// downloading - `expiresAt` says how long it stays valid. A file that does not belong to this
+// conversation is not found.
 func (c *clientImpl) GetFileAccessToken(
 	ctx context.Context,
 	req GetFileAccessTokenRequest,
@@ -374,6 +426,11 @@ func (c *clientImpl) GetFileAccessToken(
 }
 
 // Get all conversation categories.
+//
+// Lists the categories a conversation can be assigned to, each with the kind of resource it belongs to
+// (`referenceType`, for example project, organisation or extension instance). Category names are
+// maintained by mittwald, so this list is the source for the category selection when creating or
+// filtering conversations. The catalogue is public and needs no authentication.
 func (c *clientImpl) ListCategories(
 	ctx context.Context,
 	req ListCategoriesRequest,
@@ -402,6 +459,11 @@ func (c *clientImpl) ListCategories(
 }
 
 // Request a file upload token for the conversation.
+//
+// Requests an upload token for a file that belongs to the conversation. The returned `rules` (allowed MIME
+// types, maximum size, image dimensions) are what the file service enforces for this upload; use the token
+// with `POST /v2/files` and attach the resulting fileId to a message. The token is bound to this
+// conversation, so request one token per file.
 func (c *clientImpl) RequestFileUpload(
 	ctx context.Context,
 	req RequestFileUploadRequest,
@@ -430,6 +492,11 @@ func (c *clientImpl) RequestFileUpload(
 }
 
 // Update the status of a conversation.
+//
+// Sets the conversation's status. `open` and `answered` both look unresolved to users; `answered` means the
+// ball is with the customer. `closed` marks the issue as solved and is reversible: setting `open` again,
+// or sending a new message, reopens the conversation. Every change is recorded as a status update in the
+// conversation history.
 func (c *clientImpl) SetConversationStatus(
 	ctx context.Context,
 	req SetConversationStatusRequest,
@@ -458,6 +525,11 @@ func (c *clientImpl) SetConversationStatus(
 }
 
 // Update the content of the message
+//
+// Replaces the text of an existing message. Only the author may edit their own message; mittwald
+// employees may edit any message of a conversation they handle. Message type, attachments and author stay
+// as they are, and mentions in the new text are resolved again, notifying the mentioned users. Editing to
+// the content the message already has changes nothing.
 func (c *clientImpl) UpdateMessage(
 	ctx context.Context,
 	req UpdateMessageRequest,

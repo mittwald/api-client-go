@@ -15,6 +15,10 @@ import (
 //
 // Get a specific conversation category.
 //
+// Returns one category by id - for example to resolve the `categoryId` stored on a
+// conversation without
+// loading the whole catalogue. Public, no authentication required.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-get-category
 type GetCategoryRequest struct {

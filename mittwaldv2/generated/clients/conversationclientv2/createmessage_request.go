@@ -17,6 +17,14 @@ import (
 //
 // Send a new message in the conversation.
 //
+// Adds a message to the conversation and returns its id. `messageContent` is plain
+// text (at most 8000
+// characters); `fileIds` attaches files that were previously uploaded for this
+// conversation. Sending a
+// message notifies the conversation's notification roles and reopens a closed
+// conversation. The author
+// must have access to the conversation.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-create-message
 type CreateMessageRequest struct {

@@ -29,6 +29,14 @@ var _ = Describe("ListMessagesByConversationResponseItem", func() {
 			Expect(sut.Validate()).To(Succeed())
 			Expect(sut.AlternativeStatusUpdate).NotTo(BeNil())
 		})
+		It("should unmarshal into AlternativeArchivedMail", func() {
+			exampleJSON := []byte("{\"archivedMail\":{\"id\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"sentAt\":\"2006-01-02T15:04:05Z\",\"subject\":\"string\"},\"conversationId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"createdAt\":\"2006-01-02T15:04:05Z\",\"messageContent\":\"string\",\"messageId\":\"7a9d8971-09b0-4c39-8c64-546b6e1875ce\",\"type\":\"ARCHIVED_MAIL\"}")
+
+			sut := conversationclientv2.ListMessagesByConversationResponseItem{}
+			Expect(json.Unmarshal(exampleJSON, &sut)).To(Succeed())
+			Expect(sut.Validate()).To(Succeed())
+			Expect(sut.AlternativeArchivedMail).NotTo(BeNil())
+		})
 		It("should unmarshal into AlternativeServiceRequest", func() {
 			exampleJSON := []byte("null")
 

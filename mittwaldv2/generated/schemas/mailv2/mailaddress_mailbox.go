@@ -20,6 +20,7 @@ import (
 //    "passwordUpdatedAt":
 //        type: "string"
 //        format: "date-time"
+//    "sendingDisabledReasonCategory": {"$ref": "#/components/schemas/de.mittwald.v1.mail.DisabledReasonCategory"}
 //    "sendingEnabled":
 //        type: "boolean"
 //    "spamProtection":
@@ -73,18 +74,27 @@ import (
 //    - "mailsystemSettings"
 
 type MailAddressMailbox struct {
-	AuthenticationDisabled bool                             `json:"authenticationDisabled"`
-	MailsystemSettings     MailsystemSettings               `json:"mailsystemSettings"`
-	Name                   string                           `json:"name"`
-	PasswordUpdatedAt      time.Time                        `json:"passwordUpdatedAt"`
-	SendingEnabled         bool                             `json:"sendingEnabled"`
-	SpamProtection         MailAddressMailboxSpamProtection `json:"spamProtection"`
-	StorageInBytes         MailAddressMailboxStorageInBytes `json:"storageInBytes"`
+	AuthenticationDisabled        bool                             `json:"authenticationDisabled"`
+	MailsystemSettings            MailsystemSettings               `json:"mailsystemSettings"`
+	Name                          string                           `json:"name"`
+	PasswordUpdatedAt             time.Time                        `json:"passwordUpdatedAt"`
+	SendingDisabledReasonCategory *DisabledReasonCategory          `json:"sendingDisabledReasonCategory,omitempty"`
+	SendingEnabled                bool                             `json:"sendingEnabled"`
+	SpamProtection                MailAddressMailboxSpamProtection `json:"spamProtection"`
+	StorageInBytes                MailAddressMailboxStorageInBytes `json:"storageInBytes"`
 }
 
 func (o *MailAddressMailbox) Validate() error {
 	if err := o.MailsystemSettings.Validate(); err != nil {
 		return fmt.Errorf("invalid property mailsystemSettings: %w", err)
+	}
+	if err := func() error {
+		if o.SendingDisabledReasonCategory == nil {
+			return nil
+		}
+		return o.SendingDisabledReasonCategory.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property sendingDisabledReasonCategory: %w", err)
 	}
 	if err := o.SpamProtection.Validate(); err != nil {
 		return fmt.Errorf("invalid property spamProtection: %w", err)

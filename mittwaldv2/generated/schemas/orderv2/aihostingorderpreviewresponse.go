@@ -6,6 +6,9 @@ package orderv2
 // This data type was generated from the following JSON schema:
 // type: "object"
 // properties:
+//    "possibleFreeTrialDays":
+//        type: "number"
+//        example: 10
 //    "totalPrice":
 //        type: "number"
 //        description: "Total net price per month in euro cents (EUR), so 2100 means EUR 21.00 per month."
@@ -14,7 +17,8 @@ package orderv2
 //    - "totalPrice"
 
 type AIHostingOrderPreviewResponse struct {
-	TotalPrice float64 `json:"totalPrice"`
+	PossibleFreeTrialDays *float64 `json:"possibleFreeTrialDays,omitempty"`
+	TotalPrice            float64  `json:"totalPrice"`
 }
 
 func (o *AIHostingOrderPreviewResponse) Validate() error {

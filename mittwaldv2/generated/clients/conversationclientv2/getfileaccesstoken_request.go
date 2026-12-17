@@ -15,6 +15,14 @@ import (
 //
 // Request an access token for the File belonging to the Conversation.
 //
+// Returns a short-lived download token for a file attached to the conversation:
+// the file service accepts
+// it in place of an authenticated request, so a browser can fetch the file
+// directly. Use it right before
+// downloading - `expiresAt` says how long it stays valid. A file that does not
+// belong to this
+// conversation is not found.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-get-file-access-token
 type GetFileAccessTokenRequest struct {

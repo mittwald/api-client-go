@@ -14,6 +14,14 @@ import (
 //
 // Get all conversation categories.
 //
+// Lists the categories a conversation can be assigned to, each with the kind of
+// resource it belongs to
+// (`referenceType`, for example project, organisation or extension instance).
+// Category names are
+// maintained by mittwald, so this list is the source for the category selection
+// when creating or
+// filtering conversations. The catalogue is public and needs no authentication.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-list-categories
 type ListCategoriesRequest struct {

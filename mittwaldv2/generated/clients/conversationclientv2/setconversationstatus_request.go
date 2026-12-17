@@ -17,6 +17,14 @@ import (
 //
 // Update the status of a conversation.
 //
+// Sets the conversation's status. `open` and `answered` both look unresolved to
+// users; `answered` means the
+// ball is with the customer. `closed` marks the issue as solved and is reversible:
+// setting `open` again,
+// or sending a new message, reopens the conversation. Every change is recorded as
+// a status update in the
+// conversation history.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-set-conversation-status
 type SetConversationStatusRequest struct {

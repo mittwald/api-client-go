@@ -15,6 +15,19 @@ import (
 //
 // Get all conversation the authenticated user has created or has access to.
 //
+// Lists the conversations the authenticated user created or has access to. The
+// last message is included
+// in each row, so the overview needs no second call. `fullTextSearch` searches the
+// content (quote a
+// phrase for an exact match) and `status` narrows the result to open or closed
+// conversations; sorting
+// defaults to the most recent activity (`lastMessage.createdAt` descending) and
+// the page size to 100.
+// Conversations shared with an organisation or project are visible to everyone
+// with access to that
+// aggregate and carry `visibility: shared`; private ones are listed only for their
+// participants.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/conversation/conversation-list-conversations
 type ListConversationsRequest struct {

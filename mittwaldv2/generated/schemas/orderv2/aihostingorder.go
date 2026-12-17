@@ -16,6 +16,10 @@ package orderv2
 //    "name":
 //        type: "string"
 //        example: "Managed AI Hosting"
+//    "promotionCode":
+//        type: "string"
+//        maxLength: 80
+//        example: "123456"
 //    "requestsPerMinute":
 //        type: "integer"
 //        description: "Has to match the requestsPerMinute of an available AI Hosting Article exactly. Reachable via the /articles endpoint."
@@ -31,6 +35,7 @@ type AIHostingOrder struct {
 	CustomerId        string  `json:"customerId"`
 	MonthlyTokens     int64   `json:"monthlyTokens"`
 	Name              *string `json:"name,omitempty"`
+	PromotionCode     *string `json:"promotionCode,omitempty"`
 	RequestsPerMinute int64   `json:"requestsPerMinute"`
 	UseFreeTrial      *bool   `json:"useFreeTrial,omitempty"`
 }

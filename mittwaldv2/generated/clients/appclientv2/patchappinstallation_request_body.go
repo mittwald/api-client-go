@@ -20,7 +20,9 @@ import (
 //        description: "Enabling automatic updates may first update the AppInstallation to the newest permitted app version."
 //    "customDocumentRoot":
 //        type: "string"
-//        description: "Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`.\n"
+//        maxLength: 255
+//        pattern: "^[A-Za-z0-9._/-]*$"
+//        description: "Document root relative to the `installationPath` of the AppInstallation, for example `/public` for `/html/my-app/public`. A leading slash is optional and trailing slashes are removed. The path may only contain letters, digits, `.`, `_`, `-` and `/` and must not contain `..` segments. An empty string removes the custom document root, so the default `docRoot` of the AppVersion applies again. Only allowed if `docRootUserEditable` of the AppVersion is `true`. A stored document root with characters that are no longer allowed must be replaced or removed first; until then, other changes requested on behalf of a user are rejected with `412` (system callers without an executing user are not affected). Removing such a value is allowed even if `docRootUserEditable` is `false`, but not while a conversion is pending.\n"
 //    "databases":
 //        type: "object"
 //        additionalProperties: {"$ref": "#/components/schemas/de.mittwald.v1.app.PatchLinkedDatabase"}

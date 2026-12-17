@@ -74,6 +74,7 @@ import (
 //            "passwordUpdatedAt":
 //                type: "string"
 //                format: "date-time"
+//            "sendingDisabledReasonCategory": {"$ref": "#/components/schemas/de.mittwald.v1.mail.DisabledReasonCategory"}
 //            "sendingEnabled":
 //                type: "boolean"
 //            "spamProtection":
@@ -141,6 +142,7 @@ import (
 //            - "rateLimitId"
 //    "receivingDisabled":
 //        type: "boolean"
+//    "receivingDisabledReasonCategory": {"$ref": "#/components/schemas/de.mittwald.v1.mail.DisabledReasonCategory"}
 //    "updatedAt":
 //        type: "string"
 //        format: "date-time"
@@ -158,20 +160,21 @@ import (
 //    - "archive"
 
 type MailAddress struct {
-	Address                string                             `json:"address"`
-	Archive                MailAddressArchive                 `json:"archive"`
-	AutoResponder          MailAddressAutoResponder           `json:"autoResponder"`
-	ForwardAddresses       []string                           `json:"forwardAddresses"`
-	Id                     string                             `json:"id"`
-	IsArchived             bool                               `json:"isArchived"`
-	IsBackupInProgress     bool                               `json:"isBackupInProgress"`
-	IsCatchAll             bool                               `json:"isCatchAll"`
-	Mailbox                *MailAddressMailbox                `json:"mailbox,omitempty"`
-	OriginalAddress        *string                            `json:"originalAddress,omitempty"`
-	ProjectId              string                             `json:"projectId"`
-	RateLimitChangeRequest *MailAddressRateLimitChangeRequest `json:"rateLimitChangeRequest,omitempty"`
-	ReceivingDisabled      bool                               `json:"receivingDisabled"`
-	UpdatedAt              time.Time                          `json:"updatedAt"`
+	Address                         string                             `json:"address"`
+	Archive                         MailAddressArchive                 `json:"archive"`
+	AutoResponder                   MailAddressAutoResponder           `json:"autoResponder"`
+	ForwardAddresses                []string                           `json:"forwardAddresses"`
+	Id                              string                             `json:"id"`
+	IsArchived                      bool                               `json:"isArchived"`
+	IsBackupInProgress              bool                               `json:"isBackupInProgress"`
+	IsCatchAll                      bool                               `json:"isCatchAll"`
+	Mailbox                         *MailAddressMailbox                `json:"mailbox,omitempty"`
+	OriginalAddress                 *string                            `json:"originalAddress,omitempty"`
+	ProjectId                       string                             `json:"projectId"`
+	RateLimitChangeRequest          *MailAddressRateLimitChangeRequest `json:"rateLimitChangeRequest,omitempty"`
+	ReceivingDisabled               bool                               `json:"receivingDisabled"`
+	ReceivingDisabledReasonCategory *DisabledReasonCategory            `json:"receivingDisabledReasonCategory,omitempty"`
+	UpdatedAt                       time.Time                          `json:"updatedAt"`
 }
 
 func (o *MailAddress) Validate() error {
@@ -199,6 +202,14 @@ func (o *MailAddress) Validate() error {
 		return o.RateLimitChangeRequest.Validate()
 	}(); err != nil {
 		return fmt.Errorf("invalid property rateLimitChangeRequest: %w", err)
+	}
+	if err := func() error {
+		if o.ReceivingDisabledReasonCategory == nil {
+			return nil
+		}
+		return o.ReceivingDisabledReasonCategory.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property receivingDisabledReasonCategory: %w", err)
 	}
 	return nil
 }
