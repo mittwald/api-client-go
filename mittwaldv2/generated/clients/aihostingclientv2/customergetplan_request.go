@@ -15,6 +15,14 @@ import (
 //
 // Get ai hosting plan and usages of a customer by planId.
 //
+// Returns a single plan with its usage for the current billing period.
+// `topUsageCount` includes the
+// top-consuming keys. Use the billing-periods and usage routes to look at past
+// periods or a per-day,
+// per-model breakdown; the project variant of this route shows a project's share
+// instead of the customer's
+// totals.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-get-plan
 type CustomerGetPlanRequest struct {

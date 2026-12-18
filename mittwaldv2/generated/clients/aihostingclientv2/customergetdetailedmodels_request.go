@@ -16,6 +16,14 @@ import (
 //
 // Get a list of currently active models.
 //
+// The same catalogue as `GET /v2/ai-hosting-models`, scoped to a customer. Because
+// accepting per-model
+// terms is switched off for legal reasons, every model is reported as available;
+// the route stays for
+// clients that still call it. Prefer the public catalogue - its lifecycle data is
+// global and needs no
+// customer id.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-get-detailed-models
 type CustomerGetDetailedModelsRequest struct {

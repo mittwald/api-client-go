@@ -14,6 +14,16 @@ import (
 //
 // Get a list of currently active models.
 //
+// The public AI hosting model catalogue: every model a key can use, with display
+// name, links to the
+// documentation and the model terms, token factor and lifecycle. `status:
+// deprecated` models keep working
+// until `removalAt`; `replacesModelNames` and `replacedBy` describe successions so
+// a client can suggest a
+// migration. The route needs no authentication. The catalogue is cached for up to
+// a minute, so a newly
+// deployed or retired model appears with a short delay.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-get-models
 type GetModelsRequest struct {

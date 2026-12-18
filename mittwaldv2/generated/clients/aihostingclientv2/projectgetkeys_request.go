@@ -15,6 +15,13 @@ import (
 //
 // Get a list of keys of a project.
 //
+// Lists the AI hosting keys linked to this project. A key is always issued for one
+// of the customer's plans
+// and can optionally be linked to a project; this list contains those links.
+// `planId` filters by contract,
+// and the route is paginated (200 keys per page by default). The secret `key`
+// field is deprecated.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-project-get-keys
 type ProjectGetKeysRequest struct {

@@ -15,6 +15,12 @@ import (
 //
 // Get ai hosting plan and usages of a project by planId.
 //
+// Returns a single plan from the project's point of view: only the usage of keys
+// linked to this project,
+// and without contract data such as the rate limit. Use the customer route when
+// the full contract
+// matters.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-project-get-plan
 type ProjectGetPlanRequest struct {

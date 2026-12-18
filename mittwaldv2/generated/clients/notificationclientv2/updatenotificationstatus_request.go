@@ -18,6 +18,12 @@ import (
 //
 // Update a notification's read status.
 //
+// Marks one frontend notification as `read` or `unread` for the authenticated
+// user. The read state is
+// tracked per user, so a notification addressed to a group stays unread for the
+// other members. Setting
+// the status a notification already has changes nothing and still answers 200.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/notification/notifications-update-notification-status
 type UpdateNotificationStatusRequest struct {

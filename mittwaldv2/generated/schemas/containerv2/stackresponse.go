@@ -21,7 +21,7 @@ import (
 //        format: "uuid"
 //    "prefix":
 //        type: "string"
-//        description: "Generated, immutable identifier of the Stack: `st-XXXXXX` for Stacks created through the API; the legacy default Stack of a Project (whose `id` equals the Project's `id`) uses the Project's short ID (`p-XXXXXX`) instead. Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).\n"
+//        description: "Generated, immutable identifier of the Stack (`st-XXXXXX`). Legacy default Stacks (whose `id` equals the Project's `id`) keep the Project's short ID (`p-XXXXXX`). Managed apps in the same project can resolve a container of this Stack as `<serviceName>.<prefix>`; containers of the same Stack can use the service name alone, and containers of other Stacks cannot communicate with it. The prefix is also the directory of the Stack's service log files (`/var/log/container/<prefix>/` in the project file system).\n"
 //    "projectId":
 //        type: "string"
 //        format: "uuid"

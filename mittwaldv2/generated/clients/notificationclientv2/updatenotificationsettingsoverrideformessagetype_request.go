@@ -20,6 +20,16 @@ import (
 //
 // Update the notification settings override of a message type.
 //
+// Changes the notification settings of the authenticated user for a single message
+// type. Only the
+// channels contained in the body are changed; all others keep their current value.
+// The values are stored
+// as an override on top of the defaults from `GET /v2/notification-settings`,
+// which is also where the
+// per-type default and the `editable` flag come from. Unknown message types are
+// rejected, as is changing
+// a channel that is not editable for that type.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/notification/notifications-update-notification-settings-override-for-message-type
 type UpdateNotificationSettingsOverrideForMessageTypeRequest struct {

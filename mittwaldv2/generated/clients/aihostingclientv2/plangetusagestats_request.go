@@ -16,6 +16,16 @@ import (
 //
 // Get aggregated token usage statistics for an ai hosting plan of a customer.
 //
+// Token usage of a plan for a timeframe, broken down by day, model and key.
+// `startDate` and `endDate` are
+// required and normally come from the billing-periods route; only the date part is
+// used, so the response
+// reports whole UTC days. The figures are read live and also cover usage booked
+// under the customer id from
+// before the plan migration. `keyId` narrows every figure to one key (its daily
+// values and share) while
+// the key list stays complete; a key of another plan answers 404.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-plan-get-usage-stats
 type PlanGetUsageStatsRequest struct {

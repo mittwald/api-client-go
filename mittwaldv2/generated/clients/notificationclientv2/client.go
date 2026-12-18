@@ -338,6 +338,12 @@ func (c *clientImpl) ReadAllNotifications(
 }
 
 // Update the notification settings override of a message type.
+//
+// Changes the notification settings of the authenticated user for a single message type. Only the
+// channels contained in the body are changed; all others keep their current value. The values are stored
+// as an override on top of the defaults from `GET /v2/notification-settings`, which is also where the
+// per-type default and the `editable` flag come from. Unknown message types are rejected, as is changing
+// a channel that is not editable for that type.
 func (c *clientImpl) UpdateNotificationSettingsOverrideForMessageType(
 	ctx context.Context,
 	req UpdateNotificationSettingsOverrideForMessageTypeRequest,
@@ -362,6 +368,10 @@ func (c *clientImpl) UpdateNotificationSettingsOverrideForMessageType(
 }
 
 // Update a notification's read status.
+//
+// Marks one frontend notification as `read` or `unread` for the authenticated user. The read state is
+// tracked per user, so a notification addressed to a group stays unread for the other members. Setting
+// the status a notification already has changes nothing and still answers 200.
 func (c *clientImpl) UpdateNotificationStatus(
 	ctx context.Context,
 	req UpdateNotificationStatusRequest,

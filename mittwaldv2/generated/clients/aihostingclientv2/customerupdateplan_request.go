@@ -17,6 +17,12 @@ import (
 //
 // Renames an AI hosting plan.
 //
+// Changes the plan's `description`, the name shown to the customer. Everything
+// else about the contract -
+// tariff, limits, suspension and cancellation - belongs to the order workflow and
+// has its own internal
+// routes.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-update-plan
 type CustomerUpdatePlanRequest struct {

@@ -17,6 +17,12 @@ import (
 //
 // Update a key for a project.
 //
+// Renames a key linked to the project or starts creating its WebUI container.
+// Deliberately narrower than
+// the customer route: a project user cannot set or raise the key's own
+// `tokenLimit`, because that cap is
+// the customer's cost control. Fields that are not sent stay unchanged.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-project-update-key
 type ProjectUpdateKeyRequest struct {

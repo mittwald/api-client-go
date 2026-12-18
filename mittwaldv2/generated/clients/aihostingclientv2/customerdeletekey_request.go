@@ -15,6 +15,13 @@ import (
 //
 // Delete a key for a customer.
 //
+// Deletes a key. Its secret stops working immediately; the key itself is removed
+// at the plan's next token
+// reset, so its usage keeps counting in the running billing period. Until then it
+// is reported as deleted
+// and can neither be used nor changed. A key of a suspended plan cannot be
+// deleted.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-delete-key
 type CustomerDeleteKeyRequest struct {

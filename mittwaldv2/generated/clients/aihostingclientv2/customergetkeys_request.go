@@ -15,6 +15,14 @@ import (
 //
 // Get a list of already created keys.
 //
+// Lists the customer's AI hosting keys. `planId` narrows the result to one
+// contract. The route is
+// paginated (`limit`, `skip`, `page`; 200 keys per page by default) and takes
+// usage from the read model,
+// which the hourly usage sync can lag behind - the single-key route reads it live.
+// The secret `key` field
+// is deprecated and will stop being returned.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-get-keys
 type CustomerGetKeysRequest struct {

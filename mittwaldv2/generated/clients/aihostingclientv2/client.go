@@ -195,6 +195,11 @@ func (c *clientImpl) CustomerAcceptModelTerms(
 }
 
 // Get a list of already created keys.
+//
+// Lists the customer's AI hosting keys. `planId` narrows the result to one contract. The route is
+// paginated (`limit`, `skip`, `page`; 200 keys per page by default) and takes usage from the read model,
+// which the hourly usage sync can lag behind - the single-key route reads it live. The secret `key` field
+// is deprecated and will stop being returned.
 func (c *clientImpl) CustomerGetKeys(
 	ctx context.Context,
 	req CustomerGetKeysRequest,
@@ -253,6 +258,11 @@ func (c *clientImpl) CustomerCreateKey(
 }
 
 // Get all ai hosting plans of a customer.
+//
+// Lists the customer's AI hosting plans, each with its current billing period, token consumption, rate
+// limit and next reset. `topUsageCount` adds that many highest-consuming keys per plan (`topUsages`). A
+// plan that is suspended or already marked for deletion says so; `modelTermsApprovalRequired` is always
+// false while accepting model terms is switched off. Paginated, 100 plans per page by default.
 func (c *clientImpl) CustomerGetPlans(
 	ctx context.Context,
 	req CustomerGetPlansRequest,
@@ -281,6 +291,10 @@ func (c *clientImpl) CustomerGetPlans(
 }
 
 // Creates an AI hosting profile and accepts the current model terms.
+//
+// Declares the customer's AI hosting profile, the prerequisite for ordering AI hosting plans. It only
+// records the declaration: model terms are not accepted here (that is switched off for legal reasons)
+// and models are not restricted. The order workflow creates the actual plans afterwards.
 func (c *clientImpl) CustomerDeclareProfile(
 	ctx context.Context,
 	req CustomerDeclareProfileRequest,
@@ -305,6 +319,11 @@ func (c *clientImpl) CustomerDeclareProfile(
 }
 
 // Get a key of a customer.
+//
+// Returns one key with its current usage. Unlike the list, `tokenUsage.used` is read live and merged with
+// the read model - the higher value wins - so a key that has already exhausted its budget does not appear
+// to still have room. `containerMeta` is present when a WebUI container was created for the key. The
+// secret `key` field is deprecated and will stop being returned.
 func (c *clientImpl) CustomerGetKey(
 	ctx context.Context,
 	req CustomerGetKeyRequest,
@@ -333,6 +352,12 @@ func (c *clientImpl) CustomerGetKey(
 }
 
 // Update a key for a customer.
+//
+// Changes an existing key. Only the fields present in the body are updated: `name` renames it, `projectId`
+// links it to another project (an empty string unlinks it), `createWebuiContainer: true` starts creating
+// a WebUI container for it, and `tokenLimit` sets the key's own budget for the running billing period
+// (0 removes the limit, so the key shares the plan's limit again). The secret cannot be changed here -
+// use the rotate action for that.
 func (c *clientImpl) CustomerUpdateKey(
 	ctx context.Context,
 	req CustomerUpdateKeyRequest,
@@ -361,6 +386,10 @@ func (c *clientImpl) CustomerUpdateKey(
 }
 
 // Delete a key for a customer.
+//
+// Deletes a key. Its secret stops working immediately; the key itself is removed at the plan's next token
+// reset, so its usage keeps counting in the running billing period. Until then it is reported as deleted
+// and can neither be used nor changed. A key of a suspended plan cannot be deleted.
 func (c *clientImpl) CustomerDeleteKey(
 	ctx context.Context,
 	req CustomerDeleteKeyRequest,
@@ -385,6 +414,11 @@ func (c *clientImpl) CustomerDeleteKey(
 }
 
 // Get a list of currently active models.
+//
+// The same catalogue as `GET /v2/ai-hosting-models`, scoped to a customer. Because accepting per-model
+// terms is switched off for legal reasons, every model is reported as available; the route stays for
+// clients that still call it. Prefer the public catalogue - its lifecycle data is global and needs no
+// customer id.
 func (c *clientImpl) CustomerGetDetailedModels(
 	ctx context.Context,
 	req CustomerGetDetailedModelsRequest,
@@ -413,6 +447,11 @@ func (c *clientImpl) CustomerGetDetailedModels(
 }
 
 // Get ai hosting plan and usages of a customer by planId.
+//
+// Returns a single plan with its usage for the current billing period. `topUsageCount` includes the
+// top-consuming keys. Use the billing-periods and usage routes to look at past periods or a per-day,
+// per-model breakdown; the project variant of this route shows a project's share instead of the customer's
+// totals.
 func (c *clientImpl) CustomerGetPlan(
 	ctx context.Context,
 	req CustomerGetPlanRequest,
@@ -441,6 +480,10 @@ func (c *clientImpl) CustomerGetPlan(
 }
 
 // Renames an AI hosting plan.
+//
+// Changes the plan's `description`, the name shown to the customer. Everything else about the contract -
+// tariff, limits, suspension and cancellation - belongs to the order workflow and has its own internal
+// routes.
 func (c *clientImpl) CustomerUpdatePlan(
 	ctx context.Context,
 	req CustomerUpdatePlanRequest,
@@ -525,6 +568,12 @@ func (c *clientImpl) CustomerRotateKey(
 }
 
 // Get a list of currently active models.
+//
+// The public AI hosting model catalogue: every model a key can use, with display name, links to the
+// documentation and the model terms, token factor and lifecycle. `status: deprecated` models keep working
+// until `removalAt`; `replacesModelNames` and `replacedBy` describe successions so a client can suggest a
+// migration. The route needs no authentication. The catalogue is cached for up to a minute, so a newly
+// deployed or retired model appears with a short delay.
 func (c *clientImpl) GetModels(
 	ctx context.Context,
 	req GetModelsRequest,
@@ -553,6 +602,12 @@ func (c *clientImpl) GetModels(
 }
 
 // List the contract months of an ai hosting plan.
+//
+// Lists the plan's contract months, oldest first, together with the next token reset. Periods are calendar
+// months anchored on the plan's start - the same grid the token reset walks, so each period ends at the
+// following reset. An upgrade cuts the running period short because the key budget is reset immediately;
+// later boundaries stay on the original anchor. A downgrade only takes effect at the next boundary. Pass a
+// period's start and end to the usage route.
 func (c *clientImpl) PlanGetBillingPeriods(
 	ctx context.Context,
 	req PlanGetBillingPeriodsRequest,
@@ -581,6 +636,12 @@ func (c *clientImpl) PlanGetBillingPeriods(
 }
 
 // Get aggregated token usage statistics for an ai hosting plan of a customer.
+//
+// Token usage of a plan for a timeframe, broken down by day, model and key. `startDate` and `endDate` are
+// required and normally come from the billing-periods route; only the date part is used, so the response
+// reports whole UTC days. The figures are read live and also cover usage booked under the customer id from
+// before the plan migration. `keyId` narrows every figure to one key (its daily values and share) while
+// the key list stays complete; a key of another plan answers 404.
 func (c *clientImpl) PlanGetUsageStats(
 	ctx context.Context,
 	req PlanGetUsageStatsRequest,
@@ -609,6 +670,10 @@ func (c *clientImpl) PlanGetUsageStats(
 }
 
 // Get a list of keys of a project.
+//
+// Lists the AI hosting keys linked to this project. A key is always issued for one of the customer's plans
+// and can optionally be linked to a project; this list contains those links. `planId` filters by contract,
+// and the route is paginated (200 keys per page by default). The secret `key` field is deprecated.
 func (c *clientImpl) ProjectGetKeys(
 	ctx context.Context,
 	req ProjectGetKeysRequest,
@@ -667,6 +732,10 @@ func (c *clientImpl) ProjectCreateKey(
 }
 
 // Get a key of a project.
+//
+// Returns one key linked to the project, with the same live usage figures as the customer route. Project
+// members can read the key's state without customer-level rights, but cannot change its own `tokenLimit` -
+// that cap belongs to the customer.
 func (c *clientImpl) ProjectGetKey(
 	ctx context.Context,
 	req ProjectGetKeyRequest,
@@ -695,6 +764,10 @@ func (c *clientImpl) ProjectGetKey(
 }
 
 // Update a key for a project.
+//
+// Renames a key linked to the project or starts creating its WebUI container. Deliberately narrower than
+// the customer route: a project user cannot set or raise the key's own `tokenLimit`, because that cap is
+// the customer's cost control. Fields that are not sent stay unchanged.
 func (c *clientImpl) ProjectUpdateKey(
 	ctx context.Context,
 	req ProjectUpdateKeyRequest,
@@ -723,6 +796,10 @@ func (c *clientImpl) ProjectUpdateKey(
 }
 
 // Delete a key for a project.
+//
+// Deletes a key linked to the project, with the same lifecycle as the customer route: the secret is
+// blocked immediately and the key is removed at the contract's next token reset. A key of a suspended plan
+// cannot be deleted.
 func (c *clientImpl) ProjectDeleteKey(
 	ctx context.Context,
 	req ProjectDeleteKeyRequest,
@@ -747,6 +824,10 @@ func (c *clientImpl) ProjectDeleteKey(
 }
 
 // Get a list of currently active models.
+//
+// The same catalogue as `GET /v2/ai-hosting-models`, scoped to the customer that owns the project. Every
+// model is reported as available because per-model terms are not enforced; the route stays for clients
+// that still call it. Prefer the public catalogue.
 func (c *clientImpl) ProjectGetDetailedModels(
 	ctx context.Context,
 	req ProjectGetDetailedModelsRequest,
@@ -775,6 +856,10 @@ func (c *clientImpl) ProjectGetDetailedModels(
 }
 
 // Get ai hosting plan and usages of a project by planId.
+//
+// Returns a single plan from the project's point of view: only the usage of keys linked to this project,
+// and without contract data such as the rate limit. Use the customer route when the full contract
+// matters.
 func (c *clientImpl) ProjectGetPlan(
 	ctx context.Context,
 	req ProjectGetPlanRequest,
@@ -803,6 +888,11 @@ func (c *clientImpl) ProjectGetPlan(
 }
 
 // Get all ai hosting plans and usages of a project.
+//
+// Lists every active plan of the customer that owns the project, rendered from the project's point of
+// view: usage covers only the keys linked to this project, and the contract's rate limit and total
+// consumption are left out. A plan belongs to the customer, so the list is not limited to plans that
+// already have keys in this project. Paginated, 100 plans per page by default.
 func (c *clientImpl) ProjectGetPlans(
 	ctx context.Context,
 	req ProjectGetPlansRequest,

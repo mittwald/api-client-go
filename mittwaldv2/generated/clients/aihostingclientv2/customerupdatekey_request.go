@@ -17,6 +17,16 @@ import (
 //
 // Update a key for a customer.
 //
+// Changes an existing key. Only the fields present in the body are updated: `name`
+// renames it, `projectId`
+// links it to another project (an empty string unlinks it), `createWebuiContainer:
+// true` starts creating
+// a WebUI container for it, and `tokenLimit` sets the key's own budget for the
+// running billing period
+// (0 removes the limit, so the key shares the plan's limit again). The secret
+// cannot be changed here -
+// use the rotate action for that.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-update-key
 type CustomerUpdateKeyRequest struct {

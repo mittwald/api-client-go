@@ -15,6 +15,12 @@ import (
 //
 // Get a key of a project.
 //
+// Returns one key linked to the project, with the same live usage figures as the
+// customer route. Project
+// members can read the key's state without customer-level rights, but cannot
+// change its own `tokenLimit` -
+// that cap belongs to the customer.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-project-get-key
 type ProjectGetKeyRequest struct {

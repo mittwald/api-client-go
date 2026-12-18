@@ -15,6 +15,14 @@ import (
 //
 // Get all ai hosting plans and usages of a project.
 //
+// Lists every active plan of the customer that owns the project, rendered from the
+// project's point of
+// view: usage covers only the keys linked to this project, and the contract's rate
+// limit and total
+// consumption are left out. A plan belongs to the customer, so the list is not
+// limited to plans that
+// already have keys in this project. Paginated, 100 plans per page by default.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-project-get-plans
 type ProjectGetPlansRequest struct {

@@ -15,6 +15,12 @@ import (
 //
 // Delete a key for a project.
 //
+// Deletes a key linked to the project, with the same lifecycle as the customer
+// route: the secret is
+// blocked immediately and the key is removed at the contract's next token reset. A
+// key of a suspended plan
+// cannot be deleted.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-project-delete-key
 type ProjectDeleteKeyRequest struct {

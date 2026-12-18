@@ -15,6 +15,14 @@ import (
 //
 // Get a key of a customer.
 //
+// Returns one key with its current usage. Unlike the list, `tokenUsage.used` is
+// read live and merged with
+// the read model - the higher value wins - so a key that has already exhausted its
+// budget does not appear
+// to still have room. `containerMeta` is present when a WebUI container was
+// created for the key. The
+// secret `key` field is deprecated and will stop being returned.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-get-key
 type CustomerGetKeyRequest struct {

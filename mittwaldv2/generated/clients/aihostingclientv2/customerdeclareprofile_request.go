@@ -15,6 +15,13 @@ import (
 //
 // Creates an AI hosting profile and accepts the current model terms.
 //
+// Declares the customer's AI hosting profile, the prerequisite for ordering AI
+// hosting plans. It only
+// records the declaration: model terms are not accepted here (that is switched off
+// for legal reasons)
+// and models are not restricted. The order workflow creates the actual plans
+// afterwards.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-declare-profile
 type CustomerDeclareProfileRequest struct {

@@ -15,6 +15,15 @@ import (
 //
 // Get all ai hosting plans of a customer.
 //
+// Lists the customer's AI hosting plans, each with its current billing period,
+// token consumption, rate
+// limit and next reset. `topUsageCount` adds that many highest-consuming keys per
+// plan (`topUsages`). A
+// plan that is suspended or already marked for deletion says so;
+// `modelTermsApprovalRequired` is always
+// false while accepting model terms is switched off. Paginated, 100 plans per page
+// by default.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-customer-get-plans
 type CustomerGetPlansRequest struct {

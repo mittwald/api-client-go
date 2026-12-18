@@ -15,6 +15,16 @@ import (
 //
 // List the contract months of an ai hosting plan.
 //
+// Lists the plan's contract months, oldest first, together with the next token
+// reset. Periods are calendar
+// months anchored on the plan's start - the same grid the token reset walks, so
+// each period ends at the
+// following reset. An upgrade cuts the running period short because the key budget
+// is reset immediately;
+// later boundaries stay on the original anchor. A downgrade only takes effect at
+// the next boundary. Pass a
+// period's start and end to the usage route.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/ai
 // hosting/ai-hosting-plan-get-billing-periods
 type PlanGetBillingPeriodsRequest struct {
