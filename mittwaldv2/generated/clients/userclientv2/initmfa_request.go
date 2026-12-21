@@ -15,8 +15,12 @@ import (
 // InitMFARequest models a request for the 'user-init-mfa' operation. See [1] for
 // more information.
 //
-// Initialize Multi Factor Authentication. If successful, it needs to be confirmed,
-// before usage of mfa.
+// Initialize Multi Factor Authentication.
+//
+// Starts setting up multi factor authentication with an authenticator app (TOTP)
+// and returns the secret as QR code and as `otpauth://` URL to add to the app. It
+// only becomes active once you confirmed a code from the app with `POST
+// /v2/users/self/credentials/mfa`. Requires a verified email address.
 //
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-init-mfa
 type InitMFARequest struct {

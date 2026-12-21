@@ -17,6 +17,10 @@ import (
 //
 // Update an existing `ApiToken`.
 //
+// Changes the description and the expiry date of an ApiToken; its roles cannot be
+// changed. To get other roles, create a new ApiToken with `POST
+// /v2/users/self/api-tokens` and delete the old one.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-edit-api-token
 type EditAPITokenRequest struct {
 	Body       EditAPITokenRequestBody

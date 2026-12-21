@@ -14,6 +14,11 @@ import (
 //
 // Get your registered passkeys.
 //
+// Lists the passkeys registered for your user, which you can use to log in without
+// a password and as a second factor. Register a new passkey with `POST
+// /v2/users/self/passkey-registration-challenges` and `POST
+// /v2/users/self/passkeys`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-list-passkeys
 type ListPasskeysRequest struct {
 }

@@ -17,6 +17,10 @@ import (
 //
 // Edit a stored ssh-key.
 //
+// Changes the comment and the expiry date of a stored SSH key; the key itself
+// cannot be changed. To replace a key, store the new one with `POST
+// /v2/users/self/ssh-keys` and remove the old one.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-edit-ssh-key
 type EditSSHKeyRequest struct {
 	Body     EditSSHKeyRequestBody

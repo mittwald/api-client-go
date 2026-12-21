@@ -637,6 +637,8 @@ func (c *clientImpl) GetLoginLink(
 }
 
 // Get a specific OAuth2 client.
+//
+// Returns an OAuth2 client with its grant types, scopes, redirect URIs and owner, which is a Contributor, a Customer or a Project. Client secrets are never returned.
 func (c *clientImpl) GetOauthClient(
 	ctx context.Context,
 	req GetOauthClientRequest,
@@ -1332,7 +1334,7 @@ func (c *clientImpl) GetOwnExtension(
 
 // Delete an Extension.
 //
-// Start the deletion period of the Extension.
+// Start the deletion period of the Extension. Fails with 412 while the Extension still has a paid price plan: make the Extension free first, which ends every subscription at once, then delete it.
 func (c *clientImpl) DeleteExtension(
 	ctx context.Context,
 	req DeleteExtensionRequest,

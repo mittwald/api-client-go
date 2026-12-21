@@ -17,6 +17,10 @@ import (
 //
 // Register with email and password.
 //
+// Creates a new user account with email address, password and name, and sends a
+// verification code to the email address. The account can only be used after the
+// registration has been verified with `POST /v2/verify-registration`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-register
 type RegisterRequest struct {
 	Body RegisterRequestBody

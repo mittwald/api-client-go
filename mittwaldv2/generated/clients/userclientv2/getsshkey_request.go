@@ -15,6 +15,9 @@ import (
 //
 // Get a specific stored ssh-key.
 //
+// Returns a single SSH key stored in your user account. Use `GET
+// /v2/users/self/ssh-keys` to list all of your SSH keys.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-get-ssh-key
 type GetSSHKeyRequest struct {
 	SSHKeyID string

@@ -15,6 +15,10 @@ import (
 //
 // List the ScopedTokens of a Project.
 //
+// Lists the ScopedTokens of a Project with their description, scopes and expiry
+// date; the token values themselves are not returned. Revoked ScopedTokens are not
+// listed.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-list-scoped-tokens
 type ListScopedTokensRequest struct {

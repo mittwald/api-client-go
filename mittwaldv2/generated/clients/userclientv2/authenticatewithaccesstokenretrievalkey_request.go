@@ -16,7 +16,14 @@ import (
 // 'user-authenticate-with-access-token-retrieval-key' operation. See [1] for more
 // information.
 //
-// Authenticate an user with an access token retrieval key.
+// Authenticate a user with an access token retrieval key.
+//
+// Exchanges an access token retrieval key for an access token and a refresh token
+// of the user. Extensions use this to act on behalf of a user: the key is created
+// with `POST
+// /v2/extension-instances/{extensionInstanceId}/actions/create-access-token-retrieval-key`,
+// can be exchanged once, and the resulting token is limited to the scopes of the
+// ExtensionInstance. Refresh the token with `PUT /v2/users/self/sessions`.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-authenticate-with-access-token-retrieval-key

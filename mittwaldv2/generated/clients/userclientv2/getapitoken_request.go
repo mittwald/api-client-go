@@ -15,6 +15,10 @@ import (
 //
 // Get a specific ApiToken.
 //
+// Returns a single ApiToken of your user with its description, roles and expiry
+// date; the token value itself cannot be retrieved again. Use `GET
+// /v2/users/self/api-tokens` to list all of your ApiTokens.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-get-api-token
 type GetAPITokenRequest struct {
 	APITokenID string

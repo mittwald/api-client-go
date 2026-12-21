@@ -17,6 +17,12 @@ import (
 //
 // Confirm Multi Factor Authentication.
 //
+// Activates multi factor authentication by confirming a code from your
+// authenticator app, after you started the setup with `POST
+// /v2/users/self/credentials/init-mfa`. The response contains your recovery codes;
+// they are only shown once, so store them safely. From then on, logins require a
+// second factor.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-confirm-mfa
 type ConfirmMFARequest struct {
 	Body ConfirmMFARequestBody

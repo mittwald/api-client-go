@@ -15,6 +15,10 @@ import (
 //
 // List all sessions.
 //
+// Lists the login sessions of your user with device and location information, e.g.
+// to spot logins you do not recognize. ApiTokens are not listed here, see `GET
+// /v2/users/self/api-tokens`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-list-sessions
 type ListSessionsRequest struct {
 	Limit *int64

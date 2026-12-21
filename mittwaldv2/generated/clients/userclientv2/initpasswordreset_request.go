@@ -17,6 +17,12 @@ import (
 //
 // Initialize password reset process.
 //
+// Starts a password reset for a forgotten password: an email with a reset token is
+// sent to the given address if it belongs to a user account. The response is the
+// same whether or not the address is registered. Complete the reset with `POST
+// /v2/users/self/credentials/password/confirm-reset`; to change a password you
+// know, use `PUT /v2/users/self/credentials/password` instead.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-init-password-reset
 type InitPasswordResetRequest struct {

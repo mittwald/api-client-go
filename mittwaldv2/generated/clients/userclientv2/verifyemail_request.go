@@ -17,6 +17,11 @@ import (
 //
 // Verify an added Email-Address.
 //
+// Verifies an email address added with `PUT /v2/users/self/credentials/email`,
+// using the code from the verification email. The verified address then replaces
+// your previous email address, which is removed from your account. To complete a
+// new registration, use `POST /v2/verify-registration` instead.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-verify-email
 type VerifyEmailRequest struct {
 	Body VerifyEmailRequestBody

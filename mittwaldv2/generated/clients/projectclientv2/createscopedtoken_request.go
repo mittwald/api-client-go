@@ -17,6 +17,12 @@ import (
 //
 // Create a ScopedToken for a Project.
 //
+// Creates a ScopedToken: an access token bound to the Project that only grants the
+// given scopes there, e.g. for a deployment pipeline. Unlike an ApiToken (`POST
+// /v2/users/self/api-tokens`), it cannot access anything outside the Project.
+// Requires owner permissions on the Project, and the token is only returned in
+// this response.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-create-scoped-token
 type CreateScopedTokenRequest struct {

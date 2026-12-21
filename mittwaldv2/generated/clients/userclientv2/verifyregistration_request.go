@@ -17,6 +17,11 @@ import (
 //
 // Verify your registration.
 //
+// Completes a registration started with `POST /v2/register`, using the code from
+// the verification email. Afterwards you can log in with `POST /v2/authenticate`.
+// To verify a new email address of an existing account, use `POST
+// /v2/users/self/credentials/email/actions/verify-email` instead.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-verify-registration
 type VerifyRegistrationRequest struct {

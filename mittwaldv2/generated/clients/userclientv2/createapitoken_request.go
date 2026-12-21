@@ -17,6 +17,12 @@ import (
 //
 // Create a new ApiToken.
 //
+// Creates an ApiToken for automated API access as your user, e.g. from a script or
+// a CI pipeline: with `api_read` it can only read, with `api_write` it can also
+// change resources you have access to. The token is only returned in this
+// response, so store it right away. To give access to a single Project only,
+// create a ScopedToken with `POST /v2/projects/{projectId}/scoped-tokens` instead.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-create-api-token
 type CreateAPITokenRequest struct {
 	Body CreateAPITokenRequestBody

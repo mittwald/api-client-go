@@ -15,6 +15,10 @@ import (
 //
 // Deletes an ApiToken.
 //
+// Deletes an ApiToken, so it can no longer be used to access the API. This cannot
+// be undone; tools using it need a new ApiToken from `POST
+// /v2/users/self/api-tokens`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-delete-api-token
 type DeleteAPITokenRequest struct {
 	APITokenID string

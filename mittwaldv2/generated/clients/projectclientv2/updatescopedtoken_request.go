@@ -17,6 +17,10 @@ import (
 //
 // Update a ScopedToken of a Project.
 //
+// Changes the description of a ScopedToken. Its scopes and expiry date cannot be
+// changed; for other scopes, create a new ScopedToken with `POST
+// /v2/projects/{projectId}/scoped-tokens` and revoke the old one.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-update-scoped-token
 type UpdateScopedTokenRequest struct {

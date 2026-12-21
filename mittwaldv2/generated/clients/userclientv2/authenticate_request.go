@@ -18,6 +18,13 @@ import (
 //
 // Authenticate yourself to get an access token.
 //
+// Logs you in with email address and password and returns an access token and a
+// refresh token, or only sets the authentication cookie with `cookieOnly`. If a
+// second factor is required, the response is `202` and you complete the login with
+// `POST /v2/authenticate-mfa`. To log in with a passkey instead of a password, use
+// `POST /v2/passkey-challenges` and `POST /v2/authenticate-passkey`; to get a new
+// access token later, use `PUT /v2/users/self/sessions`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-authenticate
 type AuthenticateRequest struct {
 	Body       AuthenticateRequestBody

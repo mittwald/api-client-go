@@ -15,6 +15,10 @@ import (
 //
 // Request a support code.
 //
+// Returns a short-lived code with which you identify yourself to the mittwald
+// support, e.g. on the phone. While a valid code exists, the same code is
+// returned; set `forceRecreate` to get a new one.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-support-code-request
 type SupportCodeRequestRequest struct {

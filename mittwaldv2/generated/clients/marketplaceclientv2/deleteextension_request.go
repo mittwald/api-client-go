@@ -17,7 +17,9 @@ import (
 //
 // Delete an Extension.
 //
-// Start the deletion period of the Extension.
+// Start the deletion period of the Extension. Fails with 412 while the Extension
+// still has a paid price plan: make the Extension free first, which ends every
+// subscription at once, then delete it.
 //
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/marketplace/extension-delete-extension

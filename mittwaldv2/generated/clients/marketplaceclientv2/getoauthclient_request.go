@@ -15,6 +15,10 @@ import (
 //
 // Get a specific OAuth2 client.
 //
+// Returns an OAuth2 client with its grant types, scopes, redirect URIs and owner,
+// which is a Contributor, a Customer or a Project. Client secrets are never
+// returned.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/marketplace/contributor-get-oauth-client
 type GetOauthClientRequest struct {

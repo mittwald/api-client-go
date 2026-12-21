@@ -17,6 +17,9 @@ import (
 //
 // Update your account information.
 //
+// Older path of `PUT /v2/users/self/personal-information`, which you should use
+// instead.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/deprecated-user-update-account
 type DeprecatedUpdateAccountRequest struct {

@@ -15,6 +15,9 @@ import (
 //
 // Get a specific session.
 //
+// Returns a single login session of your user with device and location
+// information. Use `GET /v2/users/self/sessions` to list all of your sessions.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-get-session
 type GetSessionRequest struct {
 	TokenID string

@@ -17,6 +17,12 @@ import (
 //
 // Confirm password reset.
 //
+// Completes a password reset started with `POST
+// /v2/users/self/credentials/actions/init-password-reset` and sets the new
+// password, using the user ID and the token from the password reset email.
+// Afterwards all your sessions are logged out and you log in with the new
+// password.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-confirm-password-reset
 type ConfirmPasswordResetRequest struct {

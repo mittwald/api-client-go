@@ -17,6 +17,11 @@ import (
 //
 // Change your Email-Address.
 //
+// Adds a new email address to your account and sends a verification code to it.
+// The new address only replaces your current one after you confirmed it with `POST
+// /v2/users/self/credentials/email/actions/verify-email`; until then you keep
+// logging in with your current address.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-change-email
 type ChangeEmailRequest struct {
 	Body ChangeEmailRequestBody

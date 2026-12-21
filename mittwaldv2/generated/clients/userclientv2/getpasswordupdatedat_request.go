@@ -17,6 +17,9 @@ import (
 //
 // The timestamp of your latest password change.
 //
+// Returns when your password was last changed, e.g. to remind you to renew an old
+// password. Change the password with `PUT /v2/users/self/credentials/password`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-get-password-updated-at
 type GetPasswordUpdatedAtRequest struct {

@@ -14,6 +14,10 @@ import (
 //
 // Terminate all sessions, except the current session.
 //
+// Logs out all of your sessions except the one of the access token used for this
+// request, e.g. after you lost a device. ApiTokens are not affected; delete them
+// with `DELETE /v2/users/self/api-tokens/{apiTokenId}`.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-terminate-all-sessions
 type TerminateAllSessionsRequest struct {

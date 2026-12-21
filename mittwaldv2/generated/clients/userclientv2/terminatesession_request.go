@@ -15,6 +15,10 @@ import (
 //
 // Terminate a specific Session.
 //
+// Logs out a single session, so its tokens can no longer be used. Get the
+// `tokenId` from `GET /v2/users/self/sessions`; to log out the session of the
+// current request, use `PUT /v2/logout`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-terminate-session
 type TerminateSessionRequest struct {
 	TokenID string

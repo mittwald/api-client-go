@@ -17,6 +17,10 @@ import (
 //
 // Rename a passkey.
 //
+// Changes the display name of a passkey, e.g. to tell several passkeys apart; the
+// passkey itself stays unchanged. To remove a passkey, use `DELETE
+// /v2/users/self/passkeys/{passkeyId}`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-update-passkey
 type UpdatePasskeyRequest struct {
 	Body      UpdatePasskeyRequestBody

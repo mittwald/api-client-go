@@ -17,6 +17,11 @@ import (
 //
 // Refresh a session.
 //
+// Exchanges a refresh token for a new access token and a new refresh token, e.g.
+// when the access token has expired. The refresh token sent in the request becomes
+// invalid. You get the first refresh token from a login, e.g. `POST
+// /v2/authenticate` or `POST /v2/authenticate-mfa`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-refresh-session
 type RefreshSessionRequest struct {
 	Body RefreshSessionRequestBody

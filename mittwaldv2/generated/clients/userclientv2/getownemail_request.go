@@ -14,6 +14,10 @@ import (
 //
 // Get your verified Email-Address.
 //
+// Returns the verified email address of your user account, which is the address
+// you log in with. An address added with `PUT /v2/users/self/credentials/email` is
+// only returned once it has been verified.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-get-own-email
 type GetOwnEmailRequest struct {
 }

@@ -15,6 +15,11 @@ import (
 //
 // List all of your ApiTokens.
 //
+// Lists the ApiTokens of your user with their description, roles and expiry date;
+// the token values themselves are not returned. ApiTokens give scripts and other
+// tools API access as you, unlike sessions, which come from interactive logins
+// (`GET /v2/users/self/sessions`).
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-list-api-tokens
 type ListAPITokensRequest struct {
 	Limit *int64

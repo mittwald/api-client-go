@@ -17,6 +17,10 @@ import (
 //
 // Store a new ssh-key.
 //
+// Stores an SSH public key in your user account, so you can log in via SSH and
+// SFTP with your mStudio user using the matching private key. With `expiresAt`,
+// the key stops working after that date.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-create-ssh-key
 type CreateSSHKeyRequest struct {
 	Body CreateSSHKeyRequestBody

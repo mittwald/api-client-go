@@ -17,6 +17,11 @@ import (
 //
 // Terminate session and invalidate access token.
 //
+// Ends the session of the access token used for this request and removes the
+// authentication cookie; the access token can no longer be used afterwards. To end
+// your other sessions, use `DELETE /v2/users/self/sessions` or `DELETE
+// /v2/users/self/sessions/{tokenId}`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-logout
 type LogoutRequest struct {
 	Body LogoutRequestBody

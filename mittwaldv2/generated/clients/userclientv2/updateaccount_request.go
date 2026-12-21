@@ -17,6 +17,10 @@ import (
 //
 // Update your account information.
 //
+// Changes the personal information of your user account: first name, last name and
+// title. Your email address and your password are changed with `PUT
+// /v2/users/self/credentials/email` and `PUT /v2/users/self/credentials/password`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-update-account
 type UpdateAccountRequest struct {
 	Body UpdateAccountRequestBody

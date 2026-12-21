@@ -602,6 +602,8 @@ func (c *clientImpl) CreateProject(
 }
 
 // List the ScopedTokens of a Project.
+//
+// Lists the ScopedTokens of a Project with their description, scopes and expiry date; the token values themselves are not returned. Revoked ScopedTokens are not listed.
 func (c *clientImpl) ListScopedTokens(
 	ctx context.Context,
 	req ListScopedTokensRequest,
@@ -630,6 +632,8 @@ func (c *clientImpl) ListScopedTokens(
 }
 
 // Create a ScopedToken for a Project.
+//
+// Creates a ScopedToken: an access token bound to the Project that only grants the given scopes there, e.g. for a deployment pipeline. Unlike an ApiToken (`POST /v2/users/self/api-tokens`), it cannot access anything outside the Project. Requires owner permissions on the Project, and the token is only returned in this response.
 func (c *clientImpl) CreateScopedToken(
 	ctx context.Context,
 	req CreateScopedTokenRequest,
@@ -940,6 +944,8 @@ func (c *clientImpl) UpdateProject(
 }
 
 // Get a ScopedToken of a Project.
+//
+// Returns a single ScopedToken of the Project with its description, scopes, creator and expiry date; the token value itself cannot be retrieved again. Use `GET /v2/projects/{projectId}/scoped-tokens` to list all ScopedTokens of the Project.
 func (c *clientImpl) GetScopedToken(
 	ctx context.Context,
 	req GetScopedTokenRequest,
@@ -968,6 +974,8 @@ func (c *clientImpl) GetScopedToken(
 }
 
 // Revoke a ScopedToken of a Project.
+//
+// Revokes a ScopedToken, so it can no longer be used to access the API. This cannot be undone; create a new ScopedToken with `POST /v2/projects/{projectId}/scoped-tokens` if needed.
 func (c *clientImpl) DeleteScopedToken(
 	ctx context.Context,
 	req DeleteScopedTokenRequest,
@@ -992,6 +1000,8 @@ func (c *clientImpl) DeleteScopedToken(
 }
 
 // Update a ScopedToken of a Project.
+//
+// Changes the description of a ScopedToken. Its scopes and expiry date cannot be changed; for other scopes, create a new ScopedToken with `POST /v2/projects/{projectId}/scoped-tokens` and revoke the old one.
 func (c *clientImpl) UpdateScopedToken(
 	ctx context.Context,
 	req UpdateScopedTokenRequest,

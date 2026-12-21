@@ -22,7 +22,7 @@ import (
 //        type: "string"
 //        maxLength: 255
 //        pattern: "^[A-Za-z0-9._/-]*$"
-//        description: "Directory of the AppInstallation directly below `/html`, for example `/my-app`. A leading slash or `html/` prefix and a trailing slash are optional. May only contain letters, digits, `.`, `_`, `-` and `/`, must not start with `.` and must not contain subdirectories.\n"
+//        description: "Directory of the AppInstallation directly below `/html`, for example `/my-app`. A leading slash or `html/` prefix and a trailing slash are optional. May only contain letters, digits, `.`, `_`, `-` and `/`, must not start with `.`, must not contain subdirectories and must not name `/html` itself.\n"
 //    "systemSoftware":
 //        type: "object"
 //        additionalProperties: {"$ref": "#/components/schemas/de.mittwald.v1.app.DesiredSystemSoftware"}

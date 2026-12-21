@@ -15,6 +15,10 @@ import (
 //
 // Revoke a ScopedToken of a Project.
 //
+// Revokes a ScopedToken, so it can no longer be used to access the API. This
+// cannot be undone; create a new ScopedToken with `POST
+// /v2/projects/{projectId}/scoped-tokens` if needed.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-delete-scoped-token
 type DeleteScopedTokenRequest struct {

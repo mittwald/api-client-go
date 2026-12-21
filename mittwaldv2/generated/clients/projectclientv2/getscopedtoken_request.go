@@ -15,6 +15,11 @@ import (
 //
 // Get a ScopedToken of a Project.
 //
+// Returns a single ScopedToken of the Project with its description, scopes,
+// creator and expiry date; the token value itself cannot be retrieved again. Use
+// `GET /v2/projects/{projectId}/scoped-tokens` to list all ScopedTokens of the
+// Project.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/project/project-get-scoped-token
 type GetScopedTokenRequest struct {

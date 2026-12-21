@@ -747,6 +747,8 @@ func (c *clientImpl) DeprecatedDisableMFA(
 }
 
 // Update your account information.
+//
+// Older path of `PUT /v2/users/self/personal-information`, which you should use instead.
 func (c *clientImpl) DeprecatedUpdateAccount(
 	ctx context.Context,
 	req DeprecatedUpdateAccountRequest,
@@ -799,6 +801,8 @@ func (c *clientImpl) DeprecatedGetOwnAccount(
 }
 
 // Update your account information.
+//
+// Changes the personal information of your user account: first name, last name and title. Your email address and your password are changed with `PUT /v2/users/self/credentials/email` and `PUT /v2/users/self/credentials/password`.
 func (c *clientImpl) UpdateAccount(
 	ctx context.Context,
 	req UpdateAccountRequest,
@@ -1501,6 +1505,8 @@ func (c *clientImpl) AuthenticatePasskey(
 }
 
 // Authenticate yourself to get an access token.
+//
+// Logs you in with email address and password and returns an access token and a refresh token, or only sets the authentication cookie with `cookieOnly`. If a second factor is required, the response is `202` and you complete the login with `POST /v2/authenticate-mfa`. To log in with a passkey instead of a password, use `POST /v2/passkey-challenges` and `POST /v2/authenticate-passkey`; to get a new access token later, use `PUT /v2/users/self/sessions`.
 func (c *clientImpl) Authenticate(
 	ctx context.Context,
 	req AuthenticateRequest,
@@ -1532,7 +1538,9 @@ func (c *clientImpl) Authenticate(
 	return &response, httpRes, nil
 }
 
-// Authenticate an user with an access token retrieval key.
+// Authenticate a user with an access token retrieval key.
+//
+// Exchanges an access token retrieval key for an access token and a refresh token of the user. Extensions use this to act on behalf of a user: the key is created with `POST /v2/extension-instances/{extensionInstanceId}/actions/create-access-token-retrieval-key`, can be exchanged once, and the resulting token is limited to the scopes of the ExtensionInstance. Refresh the token with `PUT /v2/users/self/sessions`.
 func (c *clientImpl) AuthenticateWithAccessTokenRetrievalKey(
 	ctx context.Context,
 	req AuthenticateWithAccessTokenRetrievalKeyRequest,
@@ -1561,6 +1569,8 @@ func (c *clientImpl) AuthenticateWithAccessTokenRetrievalKey(
 }
 
 // Get your verified Email-Address.
+//
+// Returns the verified email address of your user account, which is the address you log in with. An address added with `PUT /v2/users/self/credentials/email` is only returned once it has been verified.
 func (c *clientImpl) GetOwnEmail(
 	ctx context.Context,
 	req GetOwnEmailRequest,
@@ -1589,6 +1599,8 @@ func (c *clientImpl) GetOwnEmail(
 }
 
 // Change your Email-Address.
+//
+// Adds a new email address to your account and sends a verification code to it. The new address only replaces your current one after you confirmed it with `POST /v2/users/self/credentials/email/actions/verify-email`; until then you keep logging in with your current address.
 func (c *clientImpl) ChangeEmail(
 	ctx context.Context,
 	req ChangeEmailRequest,
@@ -1704,6 +1716,8 @@ func (c *clientImpl) ResetRecoverycodes(
 }
 
 // Confirm Multi Factor Authentication.
+//
+// Activates multi factor authentication by confirming a code from your authenticator app, after you started the setup with `POST /v2/users/self/credentials/init-mfa`. The response contains your recovery codes; they are only shown once, so store them safely. From then on, logins require a second factor.
 func (c *clientImpl) ConfirmMFA(
 	ctx context.Context,
 	req ConfirmMFARequest,
@@ -1758,6 +1772,8 @@ func (c *clientImpl) DisableMFA(
 }
 
 // Confirm password reset.
+//
+// Completes a password reset started with `POST /v2/users/self/credentials/actions/init-password-reset` and sets the new password, using the user ID and the token from the password reset email. Afterwards all your sessions are logged out and you log in with the new password.
 func (c *clientImpl) ConfirmPasswordReset(
 	ctx context.Context,
 	req ConfirmPasswordResetRequest,
@@ -1782,6 +1798,8 @@ func (c *clientImpl) ConfirmPasswordReset(
 }
 
 // List all of your ApiTokens.
+//
+// Lists the ApiTokens of your user with their description, roles and expiry date; the token values themselves are not returned. ApiTokens give scripts and other tools API access as you, unlike sessions, which come from interactive logins (`GET /v2/users/self/sessions`).
 func (c *clientImpl) ListAPITokens(
 	ctx context.Context,
 	req ListAPITokensRequest,
@@ -1810,6 +1828,8 @@ func (c *clientImpl) ListAPITokens(
 }
 
 // Create a new ApiToken.
+//
+// Creates an ApiToken for automated API access as your user, e.g. from a script or a CI pipeline: with `api_read` it can only read, with `api_write` it can also change resources you have access to. The token is only returned in this response, so store it right away. To give access to a single Project only, create a ScopedToken with `POST /v2/projects/{projectId}/scoped-tokens` instead.
 func (c *clientImpl) CreateAPIToken(
 	ctx context.Context,
 	req CreateAPITokenRequest,
@@ -1956,6 +1976,8 @@ func (c *clientImpl) CreatePasskeyRegistrationChallenge(
 }
 
 // Get your registered passkeys.
+//
+// Lists the passkeys registered for your user, which you can use to log in without a password and as a second factor. Register a new passkey with `POST /v2/users/self/passkey-registration-challenges` and `POST /v2/users/self/passkeys`.
 func (c *clientImpl) ListPasskeys(
 	ctx context.Context,
 	req ListPasskeysRequest,
@@ -2014,6 +2036,8 @@ func (c *clientImpl) CreatePasskey(
 }
 
 // Get your stored ssh-keys.
+//
+// Lists the SSH public keys stored in your user account, which you can use to log in via SSH and SFTP with your mStudio user. SSH users of a Project and their keys are separate, see `GET /v2/projects/{projectId}/ssh-users`.
 func (c *clientImpl) ListSSHKeys(
 	ctx context.Context,
 	req ListSSHKeysRequest,
@@ -2042,6 +2066,8 @@ func (c *clientImpl) ListSSHKeys(
 }
 
 // Store a new ssh-key.
+//
+// Stores an SSH public key in your user account, so you can log in via SSH and SFTP with your mStudio user using the matching private key. With `expiresAt`, the key stops working after that date.
 func (c *clientImpl) CreateSSHKey(
 	ctx context.Context,
 	req CreateSSHKeyRequest,
@@ -2070,6 +2096,8 @@ func (c *clientImpl) CreateSSHKey(
 }
 
 // Get a specific ApiToken.
+//
+// Returns a single ApiToken of your user with its description, roles and expiry date; the token value itself cannot be retrieved again. Use `GET /v2/users/self/api-tokens` to list all of your ApiTokens.
 func (c *clientImpl) GetAPIToken(
 	ctx context.Context,
 	req GetAPITokenRequest,
@@ -2098,6 +2126,8 @@ func (c *clientImpl) GetAPIToken(
 }
 
 // Update an existing `ApiToken`.
+//
+// Changes the description and the expiry date of an ApiToken; its roles cannot be changed. To get other roles, create a new ApiToken with `POST /v2/users/self/api-tokens` and delete the old one.
 func (c *clientImpl) EditAPIToken(
 	ctx context.Context,
 	req EditAPITokenRequest,
@@ -2122,6 +2152,8 @@ func (c *clientImpl) EditAPIToken(
 }
 
 // Deletes an ApiToken.
+//
+// Deletes an ApiToken, so it can no longer be used to access the API. This cannot be undone; tools using it need a new ApiToken from `POST /v2/users/self/api-tokens`.
 func (c *clientImpl) DeleteAPIToken(
 	ctx context.Context,
 	req DeleteAPITokenRequest,
@@ -2172,6 +2204,8 @@ func (c *clientImpl) DeletePasskey(
 }
 
 // Rename a passkey.
+//
+// Changes the display name of a passkey, e.g. to tell several passkeys apart; the passkey itself stays unchanged. To remove a passkey, use `DELETE /v2/users/self/passkeys/{passkeyId}`.
 func (c *clientImpl) UpdatePasskey(
 	ctx context.Context,
 	req UpdatePasskeyRequest,
@@ -2196,6 +2230,8 @@ func (c *clientImpl) UpdatePasskey(
 }
 
 // Get a specific stored ssh-key.
+//
+// Returns a single SSH key stored in your user account. Use `GET /v2/users/self/ssh-keys` to list all of your SSH keys.
 func (c *clientImpl) GetSSHKey(
 	ctx context.Context,
 	req GetSSHKeyRequest,
@@ -2224,6 +2260,8 @@ func (c *clientImpl) GetSSHKey(
 }
 
 // Edit a stored ssh-key.
+//
+// Changes the comment and the expiry date of a stored SSH key; the key itself cannot be changed. To replace a key, store the new one with `POST /v2/users/self/ssh-keys` and remove the old one.
 func (c *clientImpl) EditSSHKey(
 	ctx context.Context,
 	req EditSSHKeyRequest,
@@ -2247,7 +2285,9 @@ func (c *clientImpl) EditSSHKey(
 	return httpRes, nil
 }
 
-// Remove a ssh-key.
+// Remove an ssh-key.
+//
+// Removes an SSH key from your user account, so it can no longer be used to log in. This cannot be undone; store the key again with `POST /v2/users/self/ssh-keys` if needed.
 func (c *clientImpl) DeleteSSHKey(
 	ctx context.Context,
 	req DeleteSSHKeyRequest,
@@ -2306,6 +2346,8 @@ func (c *clientImpl) DeleteUser(
 }
 
 // Check status of the current session.
+//
+// Returns information about the access token used for this request: the user it belongs to, its token ID and whether it is an impersonation or an employee session. Use it to find out as whom you are authenticated.
 func (c *clientImpl) GetCurrentSessionStatus(
 	ctx context.Context,
 	req GetCurrentSessionStatusRequest,
@@ -2334,6 +2376,8 @@ func (c *clientImpl) GetCurrentSessionStatus(
 }
 
 // The timestamp of your latest password change.
+//
+// Returns when your password was last changed, e.g. to remind you to renew an old password. Change the password with `PUT /v2/users/self/credentials/password`.
 func (c *clientImpl) GetPasswordUpdatedAt(
 	ctx context.Context,
 	req GetPasswordUpdatedAtRequest,
@@ -2470,6 +2514,8 @@ func (c *clientImpl) PostPollStatus(
 }
 
 // Get a specific session.
+//
+// Returns a single login session of your user with device and location information. Use `GET /v2/users/self/sessions` to list all of your sessions.
 func (c *clientImpl) GetSession(
 	ctx context.Context,
 	req GetSessionRequest,
@@ -2498,6 +2544,8 @@ func (c *clientImpl) GetSession(
 }
 
 // Terminate a specific Session.
+//
+// Logs out a single session, so its tokens can no longer be used. Get the `tokenId` from `GET /v2/users/self/sessions`; to log out the session of the current request, use `PUT /v2/logout`.
 func (c *clientImpl) TerminateSession(
 	ctx context.Context,
 	req TerminateSessionRequest,
@@ -2625,7 +2673,9 @@ func (c *clientImpl) UpdatePersonalInformation(
 	return httpRes, nil
 }
 
-// Initialize Multi Factor Authentication. If successful, it needs to be confirmed, before usage of mfa.
+// Initialize Multi Factor Authentication.
+//
+// Starts setting up multi factor authentication with an authenticator app (TOTP) and returns the secret as QR code and as `otpauth://` URL to add to the app. It only becomes active once you confirmed a code from the app with `POST /v2/users/self/credentials/mfa`. Requires a verified email address.
 func (c *clientImpl) InitMFA(
 	ctx context.Context,
 	req InitMFARequest,
@@ -2654,6 +2704,8 @@ func (c *clientImpl) InitMFA(
 }
 
 // Initialize password reset process.
+//
+// Starts a password reset for a forgotten password: an email with a reset token is sent to the given address if it belongs to a user account. The response is the same whether or not the address is registered. Complete the reset with `POST /v2/users/self/credentials/password/confirm-reset`; to change a password you know, use `PUT /v2/users/self/credentials/password` instead.
 func (c *clientImpl) InitPasswordReset(
 	ctx context.Context,
 	req InitPasswordResetRequest,
@@ -2710,6 +2762,8 @@ func (c *clientImpl) ListFeedback(
 }
 
 // List all sessions.
+//
+// Lists the login sessions of your user with device and location information, e.g. to spot logins you do not recognize. ApiTokens are not listed here, see `GET /v2/users/self/api-tokens`.
 func (c *clientImpl) ListSessions(
 	ctx context.Context,
 	req ListSessionsRequest,
@@ -2738,6 +2792,8 @@ func (c *clientImpl) ListSessions(
 }
 
 // Refresh a session.
+//
+// Exchanges a refresh token for a new access token and a new refresh token, e.g. when the access token has expired. The refresh token sent in the request becomes invalid. You get the first refresh token from a login, e.g. `POST /v2/authenticate` or `POST /v2/authenticate-mfa`.
 func (c *clientImpl) RefreshSession(
 	ctx context.Context,
 	req RefreshSessionRequest,
@@ -2766,6 +2822,8 @@ func (c *clientImpl) RefreshSession(
 }
 
 // Terminate all sessions, except the current session.
+//
+// Logs out all of your sessions except the one of the access token used for this request, e.g. after you lost a device. ApiTokens are not affected; delete them with `DELETE /v2/users/self/api-tokens/{apiTokenId}`.
 func (c *clientImpl) TerminateAllSessions(
 	ctx context.Context,
 	req TerminateAllSessionsRequest,
@@ -2790,6 +2848,8 @@ func (c *clientImpl) TerminateAllSessions(
 }
 
 // Terminate session and invalidate access token.
+//
+// Ends the session of the access token used for this request and removes the authentication cookie; the access token can no longer be used afterwards. To end your other sessions, use `DELETE /v2/users/self/sessions` or `DELETE /v2/users/self/sessions/{tokenId}`.
 func (c *clientImpl) Logout(
 	ctx context.Context,
 	req LogoutRequest,
@@ -2874,6 +2934,8 @@ func (c *clientImpl) OauthRetrieveAccessToken(
 }
 
 // Register with email and password.
+//
+// Creates a new user account with email address, password and name, and sends a verification code to the email address. The account can only be used after the registration has been verified with `POST /v2/verify-registration`.
 func (c *clientImpl) Register(
 	ctx context.Context,
 	req RegisterRequest,
@@ -2954,6 +3016,8 @@ func (c *clientImpl) RemoveAvatar(
 }
 
 // Resend the Email-Address verification email.
+//
+// Sends the verification email for an email address that has not been verified yet once more, e.g. when the first email did not arrive after a registration or an email address change. A request sent too soon after the previous email is rejected.
 func (c *clientImpl) ResendVerificationEmail(
 	ctx context.Context,
 	req ResendVerificationEmailRequest,
@@ -3036,6 +3100,8 @@ func (c *clientImpl) SpotlightFeedback(
 }
 
 // Request a support code.
+//
+// Returns a short-lived code with which you identify yourself to the mittwald support, e.g. on the phone. While a valid code exists, the same code is returned; set `forceRecreate` to get a new one.
 func (c *clientImpl) SupportCodeRequest(
 	ctx context.Context,
 	req SupportCodeRequestRequest,
@@ -3064,6 +3130,8 @@ func (c *clientImpl) SupportCodeRequest(
 }
 
 // Verify an added Email-Address.
+//
+// Verifies an email address added with `PUT /v2/users/self/credentials/email`, using the code from the verification email. The verified address then replaces your previous email address, which is removed from your account. To complete a new registration, use `POST /v2/verify-registration` instead.
 func (c *clientImpl) VerifyEmail(
 	ctx context.Context,
 	req VerifyEmailRequest,
@@ -3112,6 +3180,8 @@ func (c *clientImpl) VerifyPhoneNumber(
 }
 
 // Verify your registration.
+//
+// Completes a registration started with `POST /v2/register`, using the code from the verification email. Afterwards you can log in with `POST /v2/authenticate`. To verify a new email address of an existing account, use `POST /v2/users/self/credentials/email/actions/verify-email` instead.
 func (c *clientImpl) VerifyRegistration(
 	ctx context.Context,
 	req VerifyRegistrationRequest,

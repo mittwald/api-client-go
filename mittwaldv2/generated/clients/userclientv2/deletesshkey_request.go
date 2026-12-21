@@ -13,7 +13,11 @@ import (
 // DeleteSSHKeyRequest models a request for the 'user-delete-ssh-key' operation.
 // See [1] for more information.
 //
-// Remove a ssh-key.
+// Remove an ssh-key.
+//
+// Removes an SSH key from your user account, so it can no longer be used to log
+// in. This cannot be undone; store the key again with `POST
+// /v2/users/self/ssh-keys` if needed.
 //
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-delete-ssh-key
 type DeleteSSHKeyRequest struct {

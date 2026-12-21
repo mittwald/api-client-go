@@ -14,6 +14,10 @@ import (
 //
 // Check status of the current session.
 //
+// Returns information about the access token used for this request: the user it
+// belongs to, its token ID and whether it is an impersonation or an employee
+// session. Use it to find out as whom you are authenticated.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-get-current-session-status
 type GetCurrentSessionStatusRequest struct {

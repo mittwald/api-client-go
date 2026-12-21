@@ -17,6 +17,11 @@ import (
 //
 // Resend the Email-Address verification email.
 //
+// Sends the verification email for an email address that has not been verified yet
+// once more, e.g. when the first email did not arrive after a registration or an
+// email address change. A request sent too soon after the previous email is
+// rejected.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/user/user-resend-verification-email
 type ResendVerificationEmailRequest struct {

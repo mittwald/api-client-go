@@ -15,6 +15,10 @@ import (
 //
 // Get your stored ssh-keys.
 //
+// Lists the SSH public keys stored in your user account, which you can use to log
+// in via SSH and SFTP with your mStudio user. SSH users of a Project and their
+// keys are separate, see `GET /v2/projects/{projectId}/ssh-users`.
+//
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-list-ssh-keys
 type ListSSHKeysRequest struct {
 	Limit *int64
