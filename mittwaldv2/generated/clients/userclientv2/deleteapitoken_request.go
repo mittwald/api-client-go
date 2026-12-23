@@ -16,8 +16,9 @@ import (
 // Deletes an ApiToken.
 //
 // Deletes an ApiToken, so it can no longer be used to access the API. This cannot
-// be undone; tools using it need a new ApiToken from `POST
-// /v2/users/self/api-tokens`.
+// be undone; tools using it need a new ApiToken. Cannot be called with an
+// ApiToken, not even with `api_write`: the request is then rejected with `403`.
+// Delete ApiTokens in the mStudio instead.
 //
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-delete-api-token
 type DeleteAPITokenRequest struct {

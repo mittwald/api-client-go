@@ -19,7 +19,9 @@ import (
 //
 // Changes the description and the expiry date of an ApiToken; its roles cannot be
 // changed. To get other roles, create a new ApiToken with `POST
-// /v2/users/self/api-tokens` and delete the old one.
+// /v2/users/self/api-tokens` and delete the old one. Cannot be called with an
+// ApiToken, not even with `api_write`: the request is then rejected with `403`.
+// Edit ApiTokens in the mStudio instead.
 //
 // [1]: https://developer.mittwald.de/docs/v2/reference/user/user-edit-api-token
 type EditAPITokenRequest struct {

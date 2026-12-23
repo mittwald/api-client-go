@@ -1829,7 +1829,7 @@ func (c *clientImpl) ListAPITokens(
 
 // Create a new ApiToken.
 //
-// Creates an ApiToken for automated API access as your user, e.g. from a script or a CI pipeline: with `api_read` it can only read, with `api_write` it can also change resources you have access to. The token is only returned in this response, so store it right away. To give access to a single Project only, create a ScopedToken with `POST /v2/projects/{projectId}/scoped-tokens` instead.
+// Creates an ApiToken for automated API access as your user, e.g. from a script or a CI pipeline: with `api_read` it can only read, with `api_write` it can also change resources you have access to. The token is only returned in this response, so store it right away. Cannot be called with an ApiToken, not even with `api_write`: the request is then rejected with `403`. Create ApiTokens in the mStudio instead. To give access to a single Project only, create a ScopedToken with `POST /v2/projects/{projectId}/scoped-tokens` instead.
 func (c *clientImpl) CreateAPIToken(
 	ctx context.Context,
 	req CreateAPITokenRequest,
@@ -2127,7 +2127,7 @@ func (c *clientImpl) GetAPIToken(
 
 // Update an existing `ApiToken`.
 //
-// Changes the description and the expiry date of an ApiToken; its roles cannot be changed. To get other roles, create a new ApiToken with `POST /v2/users/self/api-tokens` and delete the old one.
+// Changes the description and the expiry date of an ApiToken; its roles cannot be changed. To get other roles, create a new ApiToken with `POST /v2/users/self/api-tokens` and delete the old one. Cannot be called with an ApiToken, not even with `api_write`: the request is then rejected with `403`. Edit ApiTokens in the mStudio instead.
 func (c *clientImpl) EditAPIToken(
 	ctx context.Context,
 	req EditAPITokenRequest,
@@ -2153,7 +2153,7 @@ func (c *clientImpl) EditAPIToken(
 
 // Deletes an ApiToken.
 //
-// Deletes an ApiToken, so it can no longer be used to access the API. This cannot be undone; tools using it need a new ApiToken from `POST /v2/users/self/api-tokens`.
+// Deletes an ApiToken, so it can no longer be used to access the API. This cannot be undone; tools using it need a new ApiToken. Cannot be called with an ApiToken, not even with `api_write`: the request is then rejected with `403`. Delete ApiTokens in the mStudio instead.
 func (c *clientImpl) DeleteAPIToken(
 	ctx context.Context,
 	req DeleteAPITokenRequest,
