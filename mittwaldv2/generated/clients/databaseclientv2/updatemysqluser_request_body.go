@@ -10,7 +10,8 @@ import "fmt"
 // properties:
 //    "accessIpMask":
 //        type: "string"
-//        description: "This field currently has no effect."
+//        description: "Deprecated: has no effect, the value is stored but not evaluated."
+//        deprecated: true
 //    "accessLevel":
 //        type: "string"
 //        enum:

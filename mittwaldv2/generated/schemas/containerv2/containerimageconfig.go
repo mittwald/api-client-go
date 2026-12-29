@@ -36,6 +36,7 @@ import "fmt"
 //        type: "boolean"
 //        description: "Whether the image config has ai generated data."
 //        example: true
+//    "healthcheck": {"$ref": "#/components/schemas/de.mittwald.v1.container.ContainerImageConfigHealthcheck"}
 //    "isAiAvailable":
 //        type: "boolean"
 //        description: "Whether ai generation is available for the image reference."
@@ -76,6 +77,7 @@ type ContainerImageConfig struct {
 	Env                []ContainerImageConfigEnv         `json:"env,omitempty"`
 	ExposedPorts       []ContainerImageConfigExposedPort `json:"exposedPorts,omitempty"`
 	HasAiGeneratedData bool                              `json:"hasAiGeneratedData"`
+	Healthcheck        *ContainerImageConfigHealthcheck  `json:"healthcheck,omitempty"`
 	IsAiAvailable      bool                              `json:"isAiAvailable"`
 	IsUserRoot         bool                              `json:"isUserRoot"`
 	OverwritingUser    *int64                            `json:"overwritingUser,omitempty"`
@@ -130,6 +132,14 @@ func (o *ContainerImageConfig) Validate() error {
 		}()
 	}(); err != nil {
 		return fmt.Errorf("invalid property exposedPorts: %w", err)
+	}
+	if err := func() error {
+		if o.Healthcheck == nil {
+			return nil
+		}
+		return o.Healthcheck.Validate()
+	}(); err != nil {
+		return fmt.Errorf("invalid property healthcheck: %w", err)
 	}
 	if err := func() error {
 		if o.Volumes == nil {

@@ -13,8 +13,9 @@ import (
 // properties:
 //    "accessIpMask":
 //        type: "string"
-//        description: "An IP range (in CIDR notation) for which access should be allowed. This field currently has no effect."
+//        description: "Deprecated: has no effect, the value is stored but not evaluated."
 //        example: "203.0.113.123/32"
+//        deprecated: true
 //    "accessLevel":
 //        type: "string"
 //        enum:
