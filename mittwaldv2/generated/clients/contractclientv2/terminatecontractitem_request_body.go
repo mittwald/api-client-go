@@ -15,7 +15,7 @@ import "time"
 //    "terminationTargetDate":
 //        type: "string"
 //        format: "date-time"
-//        description: "The termination date has to be a valid date according to activation and contract period of the ContractItem. If none given, the next possible termination date will be used."
+//        description: "The termination date has to be a valid date according to activation and contract period of the ContractItem and has to keep the notice period of 30 days. Domains, LeadFyndr, legacy storage articles, free ContractItems, ContractItems without contract period and Contracts that have not started yet have no notice period. If none given, the next possible termination date will be used."
 // description: TerminateContractItemRequestBody models the JSON body of a 'contract-terminate-contract-item' request
 
 // TerminateContractItemRequestBody models the JSON body of a 'contract-terminate-contract-item' request

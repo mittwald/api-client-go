@@ -17,6 +17,16 @@ import (
 //
 // Authenticate your external application using the extensionInstanceSecret.
 //
+// Exchanges the secret of an ExtensionInstance for a short-lived access token, so
+// that your backend can call the API on behalf of the ExtensionInstance, e.g. in
+// reaction to a webhook. The secret is sent to your backend with the lifecycle
+// webhooks `ExtensionAddedToContext` and `ExtensionInstanceSecretRotated`; always
+// use the latest one. The access token is limited to the scopes consented for the
+// ExtensionInstance and expires after ten minutes; request a new one when it has
+// expired. Disabled or removed ExtensionInstances cannot authenticate. To act on
+// behalf of the user who opened your frontend fragment, use `POST
+// /v2/authenticate-session-token` instead.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/marketplace/extension-authenticate-instance
 type AuthenticateInstanceRequest struct {

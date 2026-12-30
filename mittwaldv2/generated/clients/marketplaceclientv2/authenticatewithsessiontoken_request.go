@@ -19,6 +19,16 @@ import (
 // Authenticate your external application using a session token and an extension
 // secret
 //
+// Exchanges a session token for an access token of the mStudio user who opened
+// your frontend fragment. mStudio hands the session token to the fragment (see
+// `POST /v2/extension-instances/{extensionInstanceId}/sessions/{sessionId}`); your
+// backend sends it here together with a secret of your Extension. The access token
+// acts on behalf of that user, is limited to the scopes consented for the
+// ExtensionInstance and expires after about one minute. Disabled or removed
+// ExtensionInstances cannot authenticate. To act as the ExtensionInstance itself,
+// without a user, use `POST /v2/extension-instances/{extensionInstanceId}/tokens`
+// instead.
+//
 // [1]:
 // https://developer.mittwald.de/docs/v2/reference/marketplace/extension-authenticate-with-session-token
 type AuthenticateWithSessionTokenRequest struct {

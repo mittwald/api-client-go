@@ -891,6 +891,8 @@ func (c *clientImpl) DeprecatedDryRunWebhook(
 }
 
 // Authenticate your external application using the extensionInstanceSecret.
+//
+// Exchanges the secret of an ExtensionInstance for a short-lived access token, so that your backend can call the API on behalf of the ExtensionInstance, e.g. in reaction to a webhook. The secret is sent to your backend with the lifecycle webhooks `ExtensionAddedToContext` and `ExtensionInstanceSecretRotated`; always use the latest one. The access token is limited to the scopes consented for the ExtensionInstance and expires after ten minutes; request a new one when it has expired. Disabled or removed ExtensionInstances cannot authenticate. To act on behalf of the user who opened your frontend fragment, use `POST /v2/authenticate-session-token` instead.
 func (c *clientImpl) AuthenticateInstance(
 	ctx context.Context,
 	req AuthenticateInstanceRequest,
@@ -919,6 +921,8 @@ func (c *clientImpl) AuthenticateInstance(
 }
 
 // Authenticate your external application using a session token and an extension secret
+//
+// Exchanges a session token for an access token of the mStudio user who opened your frontend fragment. mStudio hands the session token to the fragment (see `POST /v2/extension-instances/{extensionInstanceId}/sessions/{sessionId}`); your backend sends it here together with a secret of your Extension. The access token acts on behalf of that user, is limited to the scopes consented for the ExtensionInstance and expires after about one minute. Disabled or removed ExtensionInstances cannot authenticate. To act as the ExtensionInstance itself, without a user, use `POST /v2/extension-instances/{extensionInstanceId}/tokens` instead.
 func (c *clientImpl) AuthenticateWithSessionToken(
 	ctx context.Context,
 	req AuthenticateWithSessionTokenRequest,
